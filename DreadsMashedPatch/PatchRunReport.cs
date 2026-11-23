@@ -40,12 +40,14 @@ internal sealed class PatchDiagnostics : IDisposable
     private static readonly AsyncLocal<PatchDiagnostics?> Current = new();
     private readonly PatchDiagnostics? _parent;
     private readonly FormKey? _record;
+    private readonly ModKey? _outputMod;
     public PatchRunReport Report { get; } = new();
 
-    public PatchDiagnostics(FormKey? record = null)
+    public PatchDiagnostics(FormKey? record = null, ModKey? outputMod = null)
     {
         _parent = Current.Value;
         _record = record;
+        _outputMod = outputMod;
         Current.Value = this;
     }
 
@@ -70,6 +72,16 @@ internal sealed class PatchDiagnostics : IDisposable
         }
     }
 
+    internal static ModKey? CurrentOutputMod
+    {
+        get
+        {
+            for (var scope = Current.Value; scope != null; scope = scope._parent)
+                if (scope._outputMod.HasValue) return scope._outputMod;
+            return null;
+        }
+    }
+
     // Output validation has already removed this override. It is a warning-level
     // omission, not a recovered processing exception or a fatal pipeline failure.
     public static void OmitInvalidOutput(FormKey record, string recordType, string reason)
@@ -82,6 +94,7 @@ internal sealed class PatchDiagnostics : IDisposable
     // can accept a skip, after transactional application has returned or unwound.
     public void SkipRecord(string recordType, Exception exception)
     {
+        SourceRecordReadException.ThrowIfPresent(exception);
         if (_record == null) throw new InvalidOperationException("Only a record scope can recover a skipped record.");
         var failure = Report.Errors.FirstOrDefault();
         Error("Record", "Record was skipped", exception);

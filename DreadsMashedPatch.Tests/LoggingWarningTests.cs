@@ -13,7 +13,6 @@ public sealed class LoggingWarningTests
     [InlineData("Output validation completed: 42 override(s) retained; 0 omitted.")]
     [InlineData("Partial patch: skipped 1 record(s). Successful records will be published if output writing succeeds.")]
     [InlineData("Skipped 1 record(s). Fatal errors prevent publication.")]
-    [InlineData("Skipped 2 malformed Weapon context(s) during load.")]
     public void ProgressAndSummariesReachRunLogWithoutIncreasingWarningCounts(string line)
     {
         var fullLog = new System.Text.StringBuilder();
@@ -99,40 +98,6 @@ public sealed class LoggingWarningTests
         Assert.Equal(2, writer.WarningCount);
         Assert.Equal(0, writer.ErrorCount);
         Assert.Equal($"{message}{Environment.NewLine}{message}{Environment.NewLine}", runLog.ToString());
-    }
-
-    [Theory]
-    [InlineData(1)]
-    [InlineData(2)]
-    public void MalformedContextsCountEachWarningWithoutCountingTheLoadSummary(int count)
-    {
-        PatcherSettings.Apply(new PatcherConfiguration());
-        var contexts = Enumerable.Range(0, count)
-            .Select<int, Mutagen.Bethesda.Plugins.Cache.IModContext<
-                Mutagen.Bethesda.Skyrim.ISkyrimMod, Mutagen.Bethesda.Skyrim.ISkyrimModGetter,
-                Mutagen.Bethesda.Skyrim.IWeapon, Mutagen.Bethesda.Skyrim.IWeaponGetter>>(
-                _ => throw new InvalidDataException("Malformed context"));
-        var loader = typeof(Program).GetMethod("LoadContextsSafely",
-            System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!
-            .MakeGenericMethod(typeof(Mutagen.Bethesda.Skyrim.IWeapon), typeof(Mutagen.Bethesda.Skyrim.IWeaponGetter));
-        var runLog = new System.Text.StringBuilder();
-        var writer = new DreadsMashedPatch.App.Services.UiTextWriter(_ => { }, text => runLog.Append(text));
-        var previous = Console.Out;
-        try
-        {
-            Console.SetOut(writer);
-            var loaded = Assert.IsAssignableFrom<Array>(loader.Invoke(null, [contexts, "Weapon"]));
-            Assert.Empty(loaded);
-        }
-        finally
-        {
-            Console.SetOut(previous);
-            writer.Dispose();
-            PatcherSettings.Apply(new PatcherConfiguration());
-        }
-        Assert.Contains($"Skipped {count} malformed Weapon context(s) during load.", runLog.ToString());
-        Assert.Equal(count, writer.WarningCount);
-        Assert.Equal(0, writer.ErrorCount);
     }
 
     [Theory]

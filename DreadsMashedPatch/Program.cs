@@ -163,7 +163,7 @@ namespace DreadsMashedPatch
 
         /// <summary>
         /// Determines if processing can be skipped early based on optimization checks.
-        /// Uses try-catch to handle potential data corruption issues gracefully.
+        /// Non-source optimization failures may fall back to ordinary processing.
         /// </summary>
         /// <param name="winningContext">The winning context for the record</param>
         /// <param name="state">The patcher state</param>
@@ -188,6 +188,7 @@ namespace DreadsMashedPatch
             }
             catch (Exception ex)
             {
+                SourceRecordReadException.ThrowIfPresent(ex);
                 LogCollector.AddWarning(
                     "EarlyBreakOptimization",
                     $"Early-break optimization failed for {winningContext.Record.FormKey} " +
@@ -215,22 +216,12 @@ namespace DreadsMashedPatch
                 return [];
             }
 
-            var skippedCount = 0;
-            var loaded = contexts
-                .Catch(ex =>
-                {
-                    skippedCount++;
-                    Console.WriteLine($"[Warning] Skipping malformed {contextName} context: {ex.GetType().Name}: {ex.Message}");
-                })
-                .ToArray();
-
-            if (skippedCount > 0)
+            try { return contexts.ToArray(); }
+            catch (Exception ex)
             {
-                // Each malformed context already emitted its actionable warning.
-                Console.WriteLine($"Skipped {skippedCount} malformed {contextName} context(s) during load.");
+                Console.WriteLine($"Source read failed during {contextName} discovery.");
+                throw SourceRecordReadException.FromDiscovery(ex);
             }
-
-            return loaded;
         }
 
         internal static bool IsRecordTypeQueryEnabled(Type queryGetterType)
@@ -294,9 +285,19 @@ namespace DreadsMashedPatch
 
         public static PatchRunReport RunPatchWithReport(IPatcherState<ISkyrimMod, ISkyrimModGetter> state)
         {
-            using var diagnostics = new PatchDiagnostics();
-            RunPatchCore(state);
-            if (diagnostics.Report.Succeeded) OutputPatchValidator.Validate(state);
+            using var diagnostics = new PatchDiagnostics(outputMod: state.PatchMod.ModKey);
+            try
+            {
+                RunPatchCore(state);
+                if (diagnostics.Report.Succeeded) OutputPatchValidator.Validate(state);
+            }
+            catch (Exception ex)
+            {
+                if (SourceRecordReadException.Find(ex, state.PatchMod.ModKey) is not { } failure) throw;
+                LogCollector.Clear();
+                if (ReferenceEquals(ex, failure)) throw;
+                throw failure;
+            }
             if (diagnostics.Report.IsPartial)
             {
                 Console.WriteLine(diagnostics.Report.Succeeded
@@ -1643,6 +1644,7 @@ namespace DreadsMashedPatch
                 }
                 catch (Exception ex)
                 {
+                    SourceRecordReadException.ThrowIfPresent(ex);
                     PatchDiagnostics.Error(RecordTypeCatalog.GetSignature(recordType), "Record type processing failed", ex);
                     Console.WriteLine(
                         $"Error processing {RecordTypeCatalog.GetSignature(recordType)} - " +

@@ -58,6 +58,7 @@ namespace DreadsMashedPatch
         /// <summary>Adds an actionable warning regardless of the configured verbosity.</summary>
         public static void AddWarning(string identifier, string message, Exception? exception = null)
         {
+            SourceRecordReadException.ThrowIfPresent(exception);
             lock (_sync)
             {
                 if (PatchDiagnostics.CurrentRecord is { } record && !message.Contains(record.ToString(), StringComparison.Ordinal))
@@ -75,6 +76,7 @@ namespace DreadsMashedPatch
         /// <summary>Adds an error regardless of the configured verbosity.</summary>
         public static void AddError(string identifier, string message, Exception? exception = null)
         {
+            SourceRecordReadException.ThrowIfPresent(exception);
             lock (_sync)
             {
                 PatchDiagnostics.Error(identifier, message, exception);

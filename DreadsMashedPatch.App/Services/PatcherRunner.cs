@@ -109,16 +109,24 @@ public sealed class PatcherRunner
                 var writer = new UiTextWriter(writeLog, writeUiLog);
                 Console.SetOut(writer);
                 Console.SetError(writer);
+                var patchStarted = false;
 
                 try
                 {
                     var pipeline = SynthesisPipeline.Instance
                         .AddPatch<ISkyrimMod, ISkyrimModGetter>(state =>
                         {
+                            patchStarted = true;
                             patchReport = Program.RunPatchWithReport(state);
                             patchReport.ThrowIfFailed();
                         });
                     await pipeline.Run(arguments);
+                }
+                catch (Exception ex) when (!patchStarted)
+                {
+                    if (SourceRecordReadException.Find(ex, outputModKey, sourceReadBoundary: true) is { } failure)
+                        throw failure;
+                    throw;
                 }
                 finally
                 {
