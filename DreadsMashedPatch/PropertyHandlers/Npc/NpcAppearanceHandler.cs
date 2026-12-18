@@ -60,11 +60,22 @@ public sealed class NpcAppearanceHandler : AbstractPropertyHandler<NpcAppearance
                     (a, b) => TintLayerMixIn.Equals(a, b))
                 && AppearanceFlags.AreValuesEqual(left.AppearanceFlags, right.AppearanceFlags);
 
-    public override string FormatValue(object? value) => value is NpcAppearanceValue appearance
-        ? $"Race={appearance.Snapshot.Race.FormKey}, HeadParts=[{string.Join(", ", appearance.Snapshot.HeadParts.Select(part => part.FormKey))}], " +
-          $"TintLayers={DiagnosticValueFormatter.Format(appearance.Snapshot.TintLayers)}, " +
-          $"FaceMorph={DiagnosticValueFormatter.Format(appearance.Snapshot.FaceMorph)}, " +
-          $"FaceParts={DiagnosticValueFormatter.Format(appearance.Snapshot.FaceParts)}, Weight={appearance.Snapshot.Weight}, " +
-          $"{AppearanceFlags.FormatValue(appearance.AppearanceFlags)}"
-        : "null";
+    public override string FormatValue(object? value)
+    {
+        if (value is not NpcAppearanceValue appearance) return "null";
+
+        var npc = appearance.Snapshot;
+        var textureLighting = npc.TextureLighting is { } color
+            ? $"RGB({color.R}, {color.G}, {color.B})"
+            : "null";
+        var female = (appearance.AppearanceFlags & NpcConfiguration.Flag.Female) != 0;
+        return $"Race={npc.Race.FormKey}, HeadParts=[{string.Join(", ", npc.HeadParts.Select(part => part.FormKey))}], " +
+               $"TintLayers={DiagnosticValueFormatter.Format(npc.TintLayers)}, " +
+               $"FaceMorph={DiagnosticValueFormatter.Format(npc.FaceMorph)}, " +
+               $"FaceParts={DiagnosticValueFormatter.Format(npc.FaceParts)}, " +
+               $"HeadTexture={DiagnosticValueFormatter.Format(npc.HeadTexture.FormKeyNullable)}, " +
+               $"TextureLighting (QNAM)={textureLighting}, Weight={DiagnosticValueFormatter.Format(npc.Weight)}, " +
+               $"WornArmor={DiagnosticValueFormatter.Format(npc.WornArmor.FormKeyNullable)}, " +
+               $"Female={DiagnosticValueFormatter.Format(female)}";
+    }
 }

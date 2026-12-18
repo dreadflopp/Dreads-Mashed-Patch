@@ -76,9 +76,9 @@ public static class AssetForwardingPolicy
                 if (!values.TryAdd(member.Key, member.Value))
                     throw new InvalidOperationException($"Overlapping coordination ownership for {recordHandlerType.Name}.{member.Key}.");
             }
-            audit.Add($"{group.Name} [{group.Family}]: {(allow ? "forward coherent group" : "preserve effective winner")}");
+            audit.Add($"{group.Name} ({group.Family}): {(allow ? "select as a group" : "use winning values")}");
         }
-        return new PropertyForwardingCoordination(values, string.Join("; ", audit), "Assets");
+        return new PropertyForwardingCoordination(values, $"Group selection policy: {string.Join("; ", audit)}", "Assets");
     }
 
     private static IReadOnlyDictionary<string, object?> SelectSnapshot(AssetGroup group,

@@ -125,6 +125,7 @@ public sealed class PatcherConfiguration
         Rule("Immersive Sounds - Compendium.esp", "Audio Overhaul Skyrim.esp"),
         Rule("Aspens Ablaze.esp", "Nature of the Wild Lands.esp"),
         Rule("GodsAndWorship.esp", "Unofficial Skyrim Special Edition Patch.esp"),
+        Rule("Oregon - Diseases of Skyrim.esp", "SurvivalModeImproved.esp"),
     ];
 
     private static VirtualMasterRule Rule(string targetMod, params string[] virtualMasters) => new()
