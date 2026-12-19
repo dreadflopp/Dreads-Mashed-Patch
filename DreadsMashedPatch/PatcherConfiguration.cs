@@ -47,7 +47,6 @@ public sealed class PatcherConfiguration
 
     public static List<VirtualMasterRule> CreateDefaultCompatibilityRules() =>
     [
-        Rule("imp_helm_legend.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("Navigator-NavFixes.esl", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("SurvivalModeImproved.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("King-Priest.esp", "Unofficial Skyrim Special Edition Patch.esp"),
