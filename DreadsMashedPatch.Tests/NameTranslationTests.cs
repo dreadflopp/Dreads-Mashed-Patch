@@ -193,6 +193,58 @@ public sealed class NameTranslationTests : IDisposable
         }
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void EmptyTranslatedTextComparesEqualAcrossRepresentations(bool defaultOnly)
+    {
+        TranslatedString.DefaultLanguageComparisonOnly = defaultOnly;
+        var handler = new ArmorRecordHandler().PropertyHandlers["Description"];
+        var localizedEmpty = new TranslatedString(Language.English);
+        var inlineEmpty = new TranslatedString(Language.English, string.Empty);
+        var multilingualEmpty = Name(string.Empty, string.Empty);
+
+        Assert.True(handler.AreValuesEqual(localizedEmpty, inlineEmpty));
+        Assert.True(handler.AreValuesEqual(inlineEmpty, localizedEmpty));
+        Assert.True(handler.AreValuesEqual(localizedEmpty, multilingualEmpty));
+        Assert.True(handler.AreValuesEqual(localizedEmpty,
+            new TranslatedString(Language.English, Array.Empty<KeyValuePair<Language, string>>())));
+        Assert.False(handler.AreValuesEqual(localizedEmpty, null));
+        Assert.False(handler.AreValuesEqual(localizedEmpty, new TranslatedString(Language.English, " ")));
+        Assert.False(handler.AreValuesEqual(localizedEmpty, new TranslatedString(Language.English, "Description")));
+        Assert.Equal(defaultOnly, handler.AreValuesEqual(localizedEmpty, Name(string.Empty, "Texte")));
+        Assert.Equal(!defaultOnly, handler.AreValuesEqual(localizedEmpty,
+            new TranslatedString(Language.German, string.Empty)));
+    }
+
+    [Theory]
+    [InlineData(true, false, true)]
+    [InlineData(true, true, true)]
+    [InlineData(false, false, true)]
+    [InlineData(false, true, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, false, false)]
+    public void FullRunRespectsReversionPermissionForEmptyArmorDescription(bool defaultOnly, bool authorized, bool originalEmpty)
+    {
+        TranslatedString.DefaultLanguageComparisonOnly = defaultOnly;
+        Configure(authorized);
+        var selected = Name("Selected description", "Description sélectionnée");
+        var original = originalEmpty ? new TranslatedString(Language.English) : new TranslatedString(Language.English, "Original description");
+        SkyrimMod[] mods = [new(OriginalKey, SkyrimRelease.SkyrimSE), new(EarlierKey, SkyrimRelease.SkyrimSE), new(WinnerKey, SkyrimRelease.SkyrimSE)];
+        TranslatedString[] descriptions = [original, selected, new(Language.English, string.Empty)];
+        for (var i = 0; i < mods.Length; i++)
+        {
+            if (i > 0) mods[i].ModHeader.MasterReferences.Add(new MasterReference { Master = OriginalKey });
+            mods[i].Armors.Add(new Armor(RecordKey, SkyrimRelease.SkyrimSE) { Description = descriptions[i] });
+        }
+
+        using var state = CreateState(mods);
+        Program.RunPatch(state);
+
+        if (authorized || !originalEmpty) Assert.Empty(state.PatchMod.Armors);
+        else AssertName(Assert.Single(state.PatchMod.Armors).Description!, "Selected description", "Description sélectionnée");
+    }
+
     private static TranslatedString Name(string english, string french, Language target = Language.English)
         => new(target, new Dictionary<Language, string>
         {

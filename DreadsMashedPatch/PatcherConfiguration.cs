@@ -71,6 +71,7 @@ public sealed class PatcherConfiguration
             "ccQDRSSE001-SurvivalMode.esl",
             "SurvivalModeImproved.esp"),
         Rule("Reliquary of Myth.esp", "Unofficial Skyrim Special Edition Patch.esp"),
+        Rule("RoM - Dragon Priest Masks Pack.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("CraftingRevamped.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("BBNoKillmoves.esp",
             "Unofficial Skyrim Special Edition Patch.esp",
@@ -81,7 +82,6 @@ public sealed class PatcherConfiguration
         Rule("AI Overhaul.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("water mod.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("PathsOfEmpyrean.esp", "Unofficial Skyrim Special Edition Patch.esp"),
-
         Rule("Creation Club Rebalancing.esp", "Unofficial Skyrim Creation Club Content Patch.esl"),
         Rule("Masterwork - Bittercup.esp", "Unofficial Skyrim Creation Club Content Patch.esl"),
         Rule("Masterwork - Chrysamere.esp", "Unofficial Skyrim Creation Club Content Patch.esl"),

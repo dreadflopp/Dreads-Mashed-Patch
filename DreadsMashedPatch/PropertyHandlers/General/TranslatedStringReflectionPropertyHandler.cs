@@ -30,8 +30,20 @@ public sealed class TranslatedStringReflectionPropertyHandler<TRecord, TRecordGe
     private static bool AreTranslatedStringsEqual(
         ITranslatedStringGetter left,
         ITranslatedStringGetter right)
-        => (TranslatedString.DefaultLanguageComparisonOnly
-                ? TranslatedString.OnlyDefaultComparer
-                : TranslatedString.AllLanguageComparer)
-            .Equals(left, right);
+    {
+        // Localized string ID zero and an empty inline string represent the same blank text.
+        if (TranslatedString.DefaultLanguageComparisonOnly)
+        {
+            return left.TargetLanguage == right.TargetLanguage
+                && string.Equals(left.String ?? string.Empty, right.String ?? string.Empty);
+        }
+
+        if (left.All(entry => string.IsNullOrEmpty(entry.Value)) &&
+            right.All(entry => string.IsNullOrEmpty(entry.Value)))
+        {
+            return true;
+        }
+
+        return TranslatedString.AllLanguageComparer.Equals(left, right);
+    }
 }
