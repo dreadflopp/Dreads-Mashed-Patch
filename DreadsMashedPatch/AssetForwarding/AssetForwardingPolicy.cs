@@ -87,37 +87,19 @@ public static class AssetForwardingPolicy
         IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> winner,
         IPatcherState<ISkyrimMod, ISkyrimModGetter> state)
     {
-        var selector = new SnapshotSelectionHandler(group, handlers);
         var context = new SimplePropertyContext<Snapshot>();
+        var selector = new SnapshotSelectionHandler(group, handlers, context);
         ((IPropertyHandler)selector).InitializeContext(history[0], winner, context);
-        var bounds = group.Members.Where(key => handlers[key] is ModelBoundsHandler)
-            .ToDictionary(key => key, key => ((ModelBoundsValue)handlers[key].GetValue(history[0].Record)!).Bounds);
         foreach (var current in history.Skip(1))
-        {
-            var before = context.ForwardValueContext!.Value!;
             selector.UpdatePropertyContext(current, state, context);
-            var after = context.ForwardValueContext!.Value!;
-            if (ReferenceEquals(before, after)) continue;
-            foreach (var key in bounds.Keys.ToArray())
-            {
-                var modelHandler = (ModelBoundsHandler)handlers[key];
-                var left = (ModelBoundsValue)before.Values[key]!;
-                var right = (ModelBoundsValue)after.Values[key]!;
-                if (!Equals(modelHandler.FilenameIdentity(left), modelHandler.FilenameIdentity(right)))
-                    bounds[key] = right.Bounds;
-            }
-        }
+
         var result = new Dictionary<string, object?>(context.ForwardValueContext!.Value!.Values);
-        foreach (var (key, sourceBounds) in bounds)
+        foreach (var key in group.Members)
         {
-            var handler = (ModelBoundsHandler)handlers[key];
+            if (handlers[key] is not ModelBoundsHandler handler) continue;
             var selected = (ModelBoundsValue)result[key]!;
             var winning = (ModelBoundsValue)handler.GetValue(winner.Record);
-            result[key] = selected with
-            {
-                Bounds = Equals(handler.FilenameIdentity(selected), handler.FilenameIdentity(winning))
-                    ? winning.Bounds : sourceBounds
-            };
+            result[key] = handler.WithMatchingBounds(selected, winning);
         }
         return result;
     }
@@ -127,11 +109,21 @@ public static class AssetForwardingPolicy
     // Selection-only adapter reuses ordinary addition/reversion permissions. It is never
     // registered as a writer: each member still has exactly one registered setter.
     private sealed class SnapshotSelectionHandler(AssetGroup group,
-        IReadOnlyDictionary<string, IPropertyHandler> handlers) : AbstractPropertyHandler<Snapshot>
+        IReadOnlyDictionary<string, IPropertyHandler> handlers, SimplePropertyContext<Snapshot> context)
+        : AbstractPropertyHandler<Snapshot>
     {
         public override string PropertyName => group.Name;
         public override Snapshot GetValue(IMajorRecordGetter record) => new(
-            group.Members.ToDictionary(key => key, key => handlers[key].GetValue(record)));
+            group.Members.ToDictionary(key => key, key =>
+            {
+                var value = handlers[key].GetValue(record);
+                // Keep the bounds from the last accepted filename change inside each
+                // snapshot. Restoring a metadata edit must restore those same bounds.
+                if (handlers[key] is ModelBoundsHandler models && value is ModelBoundsValue next
+                    && context.ForwardValueContext?.Value?.Values[key] is ModelBoundsValue previous)
+                    return models.WithMatchingBounds(next, previous);
+                return value;
+            }));
         public override void SetValue(IMajorRecord record, Snapshot? value) =>
             throw new InvalidOperationException("Asset snapshots are written through their registered member handlers.");
         public override bool AreValuesEqual(Snapshot? left, Snapshot? right) =>

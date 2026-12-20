@@ -1,5 +1,6 @@
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.Contexts.Interfaces;
+using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Armor;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Mutagen.Bethesda.Plugins.Cache;
@@ -62,11 +63,15 @@ public sealed class ModelBoundsHandler : IPropertyHandler
 
     // Group coordination reuses the same model identity/comparison without letting
     // bounds-only edits claim a multi-property geometry snapshot.
-    internal object? FilenameIdentity(ModelBoundsValue value) => _filenameIdentity(value.Model);
+    internal ModelBoundsValue WithMatchingBounds(ModelBoundsValue model, ModelBoundsValue source) =>
+        Equals(_filenameIdentity(model.Model), _filenameIdentity(source.Model))
+            ? model with { Bounds = source.Bounds }
+            : model;
+
     internal bool AreModelPayloadsEqual(ModelBoundsValue left, ModelBoundsValue right) =>
         _modelHandler.AreValuesEqual(left.Model, right.Model);
 
-    public IPropertyContext CreatePropertyContext() => new ModelBoundsPropertyContext();
+    public IPropertyContext CreatePropertyContext() => new ModelBoundsPropertyContext(this);
 
     public void InitializeContext(
         IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> originalContext,
@@ -74,15 +79,9 @@ public sealed class ModelBoundsHandler : IPropertyHandler
         IPropertyContext propertyContext)
     {
         var context = RequireContext(propertyContext);
-        var original = (ModelBoundsValue)GetValue(originalContext.Record);
-        var winning = (ModelBoundsValue)GetValue(winningContext.Record);
-        context.OriginalModel = original.Model;
-        context.ForwardModel = original.Model;
-        context.ModelOwner = originalContext.ModKey.ToString();
-        context.SelectedFilenameIdentity = _filenameIdentity(original.Model);
-        context.WinningFilenameIdentity = _filenameIdentity(winning.Model);
-        context.ModelBounds = original.Bounds;
-        context.WinningBounds = winning.Bounds;
+        context.Selection.ForwardValueContext = null;
+        context.Selector.InitializeContext(originalContext, winningContext, context.Selection);
+        context.Winning = (ModelBoundsValue)GetValue(winningContext.Record);
         context.IsResolved = false;
     }
 
@@ -92,34 +91,7 @@ public sealed class ModelBoundsHandler : IPropertyHandler
         IPropertyContext propertyContext)
     {
         var context = RequireContext(propertyContext);
-        var current = (ModelBoundsValue)GetValue(recordContext.Record);
-        var filenameIdentity = _filenameIdentity(current.Model);
-        var filenameChanged = !Equals(context.SelectedFilenameIdentity, filenameIdentity);
-
-        var modelAccepted = TryUpdateValue(
-            current.Model,
-            context.OriginalModel,
-            context.ForwardModel,
-            context.ModelOwner,
-            recordContext,
-            state,
-            _modelHandler.AreValuesEqual,
-            out var nextModel,
-            out var nextModelOwner);
-
-        if (modelAccepted)
-        {
-            context.ForwardModel = nextModel;
-            context.ModelOwner = nextModelOwner;
-        }
-
-        if (modelAccepted && filenameChanged)
-        {
-            context.SelectedFilenameIdentity = filenameIdentity;
-            context.ModelBounds = current.Bounds;
-            LogCollector.Add(PropertyName,
-                $"[{PropertyName}] {recordContext.ModKey}: Model filenames changed; source bounds follow when the selected filenames differ from the winner");
-        }
+        context.Selector.UpdatePropertyContext(recordContext, state, context.Selection);
     }
 
     public string FormatValue(object? value)
@@ -128,41 +100,42 @@ public sealed class ModelBoundsHandler : IPropertyHandler
         return $"Model=({_modelHandler.FormatValue(combined.Model)}), Bounds=({_boundsHandler.FormatValue(combined.Bounds)})";
     }
 
-    private static bool TryUpdateValue(
-        object? current,
-        object? original,
-        object? forward,
-        string forwardOwner,
-        IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> recordContext,
-        IPatcherState<ISkyrimMod, ISkyrimModGetter> state,
-        Func<object?, object?, bool> equals,
-        out object? next,
-        out string nextOwner)
+    private sealed class ModelBoundsPropertyContext : IPropertyContext
     {
-        next = forward;
-        nextOwner = forwardOwner;
+        private readonly ModelBoundsHandler _handler;
+        public SimplePropertyContext<ModelBoundsValue> Selection { get; } = new();
+        public IPropertyHandler Selector { get; }
+        public ModelBoundsValue? Winning { get; set; }
+        public bool IsResolved { get; set; }
 
-        if (!equals(current, original) && !equals(current, forward))
+        public ModelBoundsPropertyContext(ModelBoundsHandler handler)
         {
-            next = current;
-            nextOwner = recordContext.ModKey.ToString();
-            return true;
+            _handler = handler;
+            Selector = new ModelSelectionHandler(handler, Selection);
         }
 
-        if (!equals(current, original) || equals(current, forward))
+        public object GetForwardValue() =>
+            _handler.WithMatchingBounds(Selection.ForwardValueContext!.Value!, Winning!);
+    }
+
+    // Select on model content alone, but retain the effective bounds in each saved value.
+    private sealed class ModelSelectionHandler(ModelBoundsHandler handler, SimplePropertyContext<ModelBoundsValue> selection)
+        : AbstractPropertyHandler<ModelBoundsValue>
+    {
+        public override string PropertyName => handler.PropertyName;
+        public override ModelBoundsValue GetValue(IMajorRecordGetter record)
         {
-            return false;
+            var next = (ModelBoundsValue)handler.GetValue(record);
+            return selection.ForwardValueContext?.Value is { } previous
+                ? handler.WithMatchingBounds(next, previous)
+                : next;
         }
 
-        var mod = state.LoadOrder[recordContext.ModKey].Mod;
-        if (mod == null || !PatcherSettings.HasMasterOrVirtualMaster(mod, forwardOwner))
-        {
-            return false;
-        }
+        public override bool AreValuesEqual(ModelBoundsValue? left, ModelBoundsValue? right) =>
+            left == null || right == null ? left == right : handler.AreModelPayloadsEqual(left, right);
 
-        next = current;
-        nextOwner = recordContext.ModKey.ToString();
-        return true;
+        public override void SetValue(IMajorRecord record, ModelBoundsValue? value) => handler.SetValue(record, value);
+        public override string FormatValue(object? value) => handler.FormatValue(value);
     }
 
     private static object? GetModelFilenameIdentity(object? value) => value is IModelGetter model

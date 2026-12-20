@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.Contexts.Interfaces;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Mutagen.Bethesda.Plugins;
@@ -305,6 +306,7 @@ internal sealed class ImpactDataMergeContext : IPropertyContext
             if (HasPermission(currentMod, masterKeys, slot.OwnerMod))
             {
                 var oldOwner = slot.OwnerMod;
+                slot.History = default;
                 slot.IsRemoved = true;
                 slot.OwnerMod = currentMod;
                 log?.Invoke($"Removing material {slot.Material} (was owned by {oldOwner}, new owner: {currentMod}) Success");
@@ -354,16 +356,30 @@ internal sealed class ImpactDataMergeContext : IPropertyContext
             }
 
             var isReversion = slot.WasOriginal && recordValue.Impact.Equals(slot.OriginalImpact);
-            if (isReversion && !HasPermission(currentMod, masterKeys, slot.OwnerMod))
-            {
-                log?.Invoke($"Reversion for material {recordValue.Material}: {slot.Impact} -> {recordValue.Impact} Permission denied (owned by {slot.OwnerMod})");
-                continue;
-            }
-
             var previousImpact = slot.Impact;
-            slot.Impact = recordValue.Impact;
-            slot.OwnerMod = currentMod;
-            log?.Invoke($"{(isReversion ? "Reversion" : "Replacement")} for material {recordValue.Material}: {previousImpact} -> {recordValue.Impact} Success");
+            if (isReversion)
+            {
+                List<ModKey>? removedOwners = LogCollector.IsDetailedMode || LogCollector.IsDeepDiveMode ? [] : null;
+                var restored = slot.History.Revert(slot.OwnerMod, recordValue.Impact, currentMod,
+                    owner => HasPermission(currentMod, masterKeys, owner), removedOwners);
+                if (restored == null)
+                {
+                    log?.Invoke($"Reversion for material {recordValue.Material}: {slot.Impact} -> {recordValue.Impact} Permission denied (owned by {slot.OwnerMod})");
+                    continue;
+                }
+
+                (slot.Impact, slot.OwnerMod) = restored.Value;
+                if (removedOwners != null)
+                    log?.Invoke($"Material {slot.Material} removed {string.Join(", ", removedOwners)}, selected {slot.OwnerMod}");
+            }
+            else
+            {
+                if (slot.WasOriginal && !slot.Impact.Equals(slot.OriginalImpact))
+                    slot.History.Remember(slot.Impact, slot.OwnerMod);
+                slot.Impact = recordValue.Impact;
+                slot.OwnerMod = currentMod;
+            }
+            log?.Invoke($"{(isReversion ? "Reversion" : "Replacement")} for material {recordValue.Material}: {previousImpact} -> {slot.Impact} Success (selected {slot.OwnerMod})");
         }
     }
 
@@ -405,6 +421,7 @@ internal sealed class ImpactDataMergeContext : IPropertyContext
         bool wasOriginal,
         ModKey ownerMod)
     {
+        public ReversionHistory<FormKey, ModKey> History;
         public FormKey Material { get; } = material;
         public FormKey Impact { get; set; } = impact;
         public FormKey OriginalImpact { get; } = originalImpact;

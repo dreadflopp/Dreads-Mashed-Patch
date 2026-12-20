@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using DreadsMashedPatch.Contexts.Interfaces;
 
 namespace DreadsMashedPatch.Contexts
@@ -8,7 +6,20 @@ namespace DreadsMashedPatch.Contexts
     {
         public T Value { get; set; } = item;
         public string OwnerMod { get; set; } = ownerMod;
-        public bool IsRemoved { get; set; } = false;
+        // Keep duplicate keyed occurrences tied to their own baseline across sorts.
+        internal T? KeyedOriginal { get; init; }
+        internal ReversionHistory<T, string> History;
+
+        public bool IsRemoved
+        {
+            get;
+            set
+            {
+                if (value) History = default;
+                field = value;
+            }
+        }
+
         public int? AlignmentRowId { get; set; }
         public string? AlignmentOwnerMod { get; set; } = ownerMod;
     }

@@ -82,6 +82,37 @@ PACK PackageIdles and NPC animation gender. Combat/movement tuning and IDLE lega
 DATA keep ordinary handlers. The [animation architecture](ASSET_FORWARDING.md#animation-and-skeleton-boundaries)
 records generic side copying, nullable flags, exact source provenance and regressions.
 
+### Reversion history
+
+[AbstractPropertyHandler](../DreadsMashedPatch/PropertyHandlers/Abstracts/AbstractPropertyHandler.cs)
+uses [ReversionHistory](../DreadsMashedPatch/Contexts/ReversionHistory.cs) for ordinary values
+and atomic snapshots. Compare against the oldest eligible value since the last
+ownership reset. Use the registered comparer for nulls, normalized values and
+complete groups.
+
+- Equal input leaves the selection and owner intact. A different non-original
+  value takes ownership, even if it matches an earlier edit.
+- Only a return to the comparison original can undo changes. Check the current
+  owner and each exposed owner against the same source's declared or virtual
+  masters. Stop at the first protected edit and restore its value and owner.
+  For O → A → B → O, permission over B alone restores A. Permission over A
+  alone leaves B in place. A later O checks the surviving owner again.
+- Discard undone edits. After a full reset, retain the incoming representation
+  and owner. Interior LocationReference can compare against a global original
+  while selecting only eligible sources in the chosen cell.
+- Keep the stack local to one selection and allocate it only for overlapping
+  edits. Store the earlier value and owner together, never the mutable wrapper.
+  Structural resets discard prior history. Priority copies, filtered contexts,
+  resolved properties and subtype boundaries retain their existing scope.
+
+[Row replacements](COLLECTION_SEMANTICS.md#replacement-ownership) and IPDS
+share the rollback operation with their own permission checks. Model selection
+retains [filename-source bounds](ASSET_FORWARDING.md#structural-reset-and-model-bounds).
+Individual flag bits and nullable presence have binary state and keep their
+approved handlers. NPC protection uses history only with StandardForwarding.
+Ranked policies retain their downgrade and resolution rules. See the
+[profile cases](record-patching/REVIEW.md#reversion-history-regressions).
+
 ### TREE Smart Forwarding design
 
 TREE has one TreeAssets group under ForwardingRule.Trees. ForwardTreeGroups defaults

@@ -201,7 +201,7 @@ unregistered bits retain the winner’s state.
 EditorID retains its shared setting. For example, if an earlier mod changes the
 mesh/wind group and a later harvesting mod carries the original group, enabling
 tree forwarding can preserve the earlier group alongside the harvesting edit.
-Returning the group to its original value requires permission from its current owner.
+A reversion preserves the first protected version of the group under the [shared rules](README.md#how-a-value-is-selected).
 
 The patcher does not inspect physical tree assets. Different mods can install
 different files at the same path, so selecting a coherent plugin group cannot

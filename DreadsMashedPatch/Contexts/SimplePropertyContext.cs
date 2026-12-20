@@ -4,6 +4,8 @@ namespace DreadsMashedPatch.Contexts
 {
     public class SimplePropertyContext<T> : IPropertyContext
     {
+        internal ReversionHistory<T?, string> History;
+
         public bool IsResolved { get; set; }
         public SimplePropertyValueContext<T>? OriginalValueContext { get; set; }
         public SimplePropertyValueContext<T>? ForwardValueContext { get; set; }

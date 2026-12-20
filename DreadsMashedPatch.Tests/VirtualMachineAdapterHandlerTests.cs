@@ -356,7 +356,7 @@ public sealed class VirtualMachineAdapterHandlerTests
             var forwardContext = new DreadsMashedPatch.Contexts.ListPropertyValueContext<IScriptEntryGetter>(
                 forwardScript,
                 forwardOwner);
-            ApplyAtomicScriptChange(
+            ReplacePayload(
                 forwardContext,
                 recordScript,
                 originalScript,

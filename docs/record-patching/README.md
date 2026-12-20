@@ -17,11 +17,15 @@ Use the [record index](INDEX.md) to find a record by its four-letter signature a
 
 ## How a value is selected
 
-The original is the oldest eligible version. Each selected value has an owner: the plugin supplying it. A later value different from both the original and the current selection normally becomes the new selection. Returning to the original value requires the current owner to be a declared master or configured virtual master of the later plugin. A virtual-master rule supplies the same permission relationship without changing plugin files.
+The original is the oldest eligible version. For ordinary values and groups, a plugin that changes the selection to a different, non-original value becomes its owner. Copying the selected value leaves ownership unchanged.
+
+When a plugin supplies the original value, the patcher checks whether the current owner is one of its declared or configured virtual masters. If so, it removes that edit and checks the previous owner. It stops at the first edit the plugin lacks permission to remove, preserving that value and its owner. If all edits can be removed, the original value wins. Virtual masters grant the same permission without changing plugin files.
+
+For example, one mod raises an armor rating from 10 to 20 and a second raises it to 30. A later patch that supplies 10 and depends only on the second mod restores **20**. Permission over both mods restores **10**. Without permission over the second mod, **30** survives.
 
 For GLOB and GMST records, the effective winner determines the value type. The latest eligible change to that type starts a new baseline for all registered properties; earlier types are not converted or merged back in. Ordinary short-history rules apply to the versions remaining after this boundary. Priority Mods can still select a complete record of another type. A preserved official GMST EditorID must have a prefix matching the selected value type, because that prefix determines how the game setting is read from the plugin.
 
-For example, if a value is originally 10, one mod changes it to 20, and an unrelated later mod carries 10, the change to 20 can survive. If the later mod depends on the owner of 20, it can restore 10. A newly different value such as 30 can replace the earlier selection. Special protection, collection and ownership-reset rules can modify this behavior.
+The same rule applies to model changes and to complete edits of an existing list entry. For example, reverting one weather chance can restore its earlier value without changing the other weather entries. Removing an entry clears its saved edits. Flags, NPC protection and some record-specific lists have their own rules. An ownership reset starts a new history.
 
 Resource and appearance [property groups](assets.md) always use normal forwarding. Their members select together using the shared selection rules and each record's documented exceptions. The UI has no asset or appearance switches. **Forward tree changes as a group** is the only option for these groups and defaults off. Grouping does not verify deployed resources.
 
@@ -57,7 +61,7 @@ Null and empty are not interchangeable everywhere. Some handlers track presence;
 | Text | Many plain-string comparisons ignore trailing whitespace. Translated names and other text using the same handler select and copy one complete source value, retaining its target language and all available translations. Comparison follows Mutagen’s default-language/all-language setting without trimming text. An empty localized string and an explicit empty string compare equal when the compared languages contain no text. Optional null names remove the value; required null names become empty. MATT Name remains a plain string. |
 | Numbers | Ordinary reflection floats use a 0.0001 comparison tolerance; the specialized Weight handler uses 0.001. Not every numeric or grouped value shares that tolerance. |
 | Models and icons | Use normal [grouped forwarding](assets.md). Whole values, including ordered alternate textures/model data or icon paths. ARMA keeps each gender’s first/third-person meshes with alternate textures and its weight-slider flag. Asset paths use path-aware comparison. |
-| ModelAndBounds | Keep the effective winner's bounds when the selected model filename matches the winner, ignoring path case and slash direction. When selecting a different filename, carry bounds from the source that supplied that filename. Bounds-only edits are not forwarded. |
+| ModelAndBounds | Keep the effective winner's bounds when the selected model filename matches the winner, ignoring path case and slash direction. Otherwise, use the bounds from the last accepted filename change. Restoring an earlier model restores those bounds even if another plugin edited its metadata. |
 | WorldModelAndBounds | ARMO’s equivalent rule, with male/female mesh models together on the model side. Icons have independent forwarding rules. Keep winning bounds when both selected filenames match the winner; otherwise carry bounds with the selected filename pair. |
 | ObjectBounds | Standalone bounds stay with the effective winner. They are not independently forwarded. |
 | Destructible | Health, stage structure, flags and gameplay references remain one ordinary value. Stage models use their separate mesh-reference decision and cannot restore removed stages. |

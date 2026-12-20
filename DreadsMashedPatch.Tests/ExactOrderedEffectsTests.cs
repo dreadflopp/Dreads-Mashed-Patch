@@ -45,6 +45,31 @@ public sealed class ExactOrderedEffectsTests
     }
 
     [Fact]
+    public void ProtectedPayloadAtAnExactPositionKeepsItsOwner()
+    {
+        var context = Context("A", "A");
+        Handler.ProcessColumn(UssepModKey, ["B", "A"], context);
+        Handler.ProcessColumn(MysticismModKey, ["C", "C"], context);
+        Handler.ProcessColumn(ModKey.FromNameAndExtension("Reset.esp"), ["A", "A"], context, MysticismModKey);
+
+        Assert.Equal(["B", "A"], ActiveValues(context));
+        Assert.Equal(UssepModKey.ToString(), context.ForwardValueContexts![0].OwnerMod);
+    }
+
+    [Fact]
+    public void RemovedPositionStartsFreshAfterRestoration()
+    {
+        var context = Context("A");
+        Handler.ProcessColumn(UssepModKey, ["B"], context);
+        Handler.ProcessColumn(MysticismModKey, ["C"], context);
+        Handler.ProcessColumn(MysticismModKey, [], context);
+        Handler.ProcessColumn(MysticismModKey, ["D"], context);
+        Handler.ProcessColumn(ModKey.FromNameAndExtension("Reset.esp"), ["A"], context, MysticismModKey);
+
+        Assert.Equal(["A"], ActiveValues(context));
+    }
+
+    [Fact]
     public void OwnerCanRemoveItsTrailingPositionalItem()
     {
         var context = Context("A", "B");
@@ -134,13 +159,18 @@ public sealed class ExactOrderedEffectsTests
         public void ProcessColumn(
             ModKey modKey,
             IReadOnlyList<string> declaredItems,
-            ListPropertyContext<TestValue> context)
-            => ProcessExactOrderedItems(
+            ListPropertyContext<TestValue> context,
+            params ModKey[] masters)
+        {
+            var mod = new SkyrimMod(modKey, SkyrimRelease.SkyrimSE);
+            foreach (var master in masters) mod.ModHeader.MasterReferences.Add(new MasterReference { Master = master });
+            ProcessExactOrderedItems(
                 modKey.ToString(),
-                new SkyrimMod(modKey, SkyrimRelease.SkyrimSE),
+                mod,
                 declaredItems.Select(value => new TestValue(value)).ToList(),
                 context,
                 context.ForwardValueContexts!);
+        }
 
         public override void SetValue(IMajorRecord record, List<TestValue>? value)
             => throw new NotSupportedException();

@@ -103,12 +103,7 @@ public abstract class AbstractListPropertyHandler<T> : IPropertyHandler<List<T>>
 
         if (Semantics is not (ListSemantics.AlignedOrdered or ListSemantics.ExactOrdered))
         {
-            ProcessSameIdentityReplacements(
-                context,
-                recordMod,
-                recordItems,
-                listPropertyContext,
-                forwardValueContexts);
+            ProcessSameIdentityReplacements(context.ModKey.ToString(), recordMod, recordItems, forwardValueContexts);
         }
 
         if (Semantics == ListSemantics.SortedKeyed)
@@ -141,25 +136,8 @@ public abstract class AbstractListPropertyHandler<T> : IPropertyHandler<List<T>>
 
             if (activeItem != null)
             {
-                if (IsItemContentEqual(activeItem.Value, declaredItem)) continue;
-
-                var returnsToOriginal = originalItem != null
-                    && IsItemContentEqual(originalItem.Value, declaredItem);
-                if (returnsToOriginal && !HasPermissionsToModify(recordMod, activeItem.OwnerMod))
-                {
-                    LogCollector.Add(
-                        PropertyName,
-                        $"[{PropertyName}] {modName}: Cannot revert positional item at index {position} to {FormatItem(declaredItem)} - no permission. Current owner: {activeItem.OwnerMod}");
-                    continue;
-                }
-
-                var oldOwner = activeItem.OwnerMod;
-                activeItem.Value = declaredItem;
-                activeItem.OwnerMod = modName;
-                activeItem.AlignmentOwnerMod = modName;
-                LogCollector.Add(
-                    PropertyName,
-                    $"[{PropertyName}] {modName}: Replacing positional item at index {position} with {FormatItem(declaredItem)} (was owned by {oldOwner}, new owner: {activeItem.OwnerMod}) Success");
+                ReplacePayload(activeItem, declaredItem, originalItem?.Value, modName,
+                    owner => HasPermissionsToModify(recordMod, owner));
                 continue;
             }
 
@@ -581,29 +559,59 @@ public abstract class AbstractListPropertyHandler<T> : IPropertyHandler<List<T>>
         ListPropertyValueContext<T> forwardItem,
         ListPropertyContext<T> listPropertyContext)
     {
-        if (IsItemContentEqual(forwardItem.Value, declaredItem)) return;
-
         var originalItem = originalRowId == null
             ? null
             : listPropertyContext.OriginalValueContexts?.FirstOrDefault(item =>
                 item.AlignmentRowId == originalRowId);
-        var returnsToOriginal = originalItem != null
-            && IsItemContentEqual(originalItem.Value, declaredItem);
-        if (returnsToOriginal && !HasPermissionsToModify(recordMod, forwardItem.OwnerMod))
+        ReplacePayload(forwardItem, declaredItem, originalItem?.Value, modName,
+            owner => HasPermissionsToModify(recordMod, owner));
+        if (originalRowId != forwardItem.AlignmentRowId)
+            forwardItem.History = default;
+    }
+
+    protected void ReplacePayload(
+        ListPropertyValueContext<T> selected,
+        T incoming,
+        T? original,
+        string modName,
+        Func<string?, bool> hasPermission)
+    {
+        if (IsItemContentEqual(selected.Value, incoming)) return;
+
+        var oldOwner = selected.OwnerMod;
+        List<string>? removedOwners = null;
+        if (original != null && IsItemContentEqual(original, incoming))
         {
-            LogCollector.Add(
-                PropertyName,
-                $"[{PropertyName}] {modName}: Cannot revert aligned row {FormatItem(declaredItem)} - no permission. Current owner: {forwardItem.OwnerMod}");
-            return;
+            if (LogCollector.IsDetailedMode || LogCollector.IsDeepDiveMode) removedOwners = [];
+            var restored = selected.History.Revert(oldOwner, incoming, modName, hasPermission, removedOwners);
+            if (restored == null)
+            {
+                LogCollector.Add(PropertyName,
+                    $"[{PropertyName}] {modName}: Cannot revert item {FormatItem(incoming)} - no permission. Current owner: {oldOwner}");
+                return;
+            }
+
+            (incoming, selected.OwnerMod) = restored.Value;
+        }
+        else
+        {
+            // A re-added row already belongs to this source. Its stale payload
+            // from before removal must not become an independent contribution.
+            if (original != null && oldOwner != modName && !IsItemContentEqual(selected.Value, original))
+                selected.History.Remember(selected.Value, oldOwner);
+            selected.OwnerMod = modName;
         }
 
-        var oldOwner = forwardItem.OwnerMod;
-        forwardItem.Value = declaredItem;
-        forwardItem.OwnerMod = modName;
-        LogCollector.Add(
-            PropertyName,
-            $"[{PropertyName}] {modName}: Replacing aligned row value {FormatItem(declaredItem)} (was owned by {oldOwner}, new owner: {forwardItem.OwnerMod}) Success");
+        selected.Value = CopyReplacement(incoming, selected.Value);
+        // Aligned row placement has its own owner. Exact positions follow the payload.
+        if (Semantics == ListSemantics.ExactOrdered)
+            selected.AlignmentOwnerMod = selected.OwnerMod;
+        var action = removedOwners == null ? $"replaced {oldOwner}" : $"removed {string.Join(", ", removedOwners)}";
+        LogCollector.Add(PropertyName,
+            $"[{PropertyName}] {modName}: Selected {FormatItem(selected.Value)} ({action}, selected {selected.OwnerMod}) Success");
     }
+
+    protected virtual T CopyReplacement(T incoming, T previous) => incoming;
 
     private static void OrderActiveItemsByAlignmentRows(
         ListPropertyContext<T> listPropertyContext,
@@ -643,15 +651,12 @@ public abstract class AbstractListPropertyHandler<T> : IPropertyHandler<List<T>>
     }
 
     private void ProcessSameIdentityReplacements(
-        IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> context,
+        string modName,
         ISkyrimModGetter recordMod,
         IReadOnlyList<T> recordItems,
-        ListPropertyContext<T> listPropertyContext,
         List<ListPropertyValueContext<T>> forwardItems)
     {
-        var originalItems = listPropertyContext.OriginalValueContexts?
-            .Select(item => item.Value)
-            .ToList() ?? [];
+        Func<string?, bool> hasPermission = owner => HasPermissionsToModify(recordMod, owner);
         var consumed = new HashSet<ListPropertyValueContext<T>>(ReferenceEqualityComparer.Instance);
 
         foreach (var recordItem in recordItems)
@@ -663,26 +668,7 @@ public abstract class AbstractListPropertyHandler<T> : IPropertyHandler<List<T>>
             if (forwardItem == null) continue;
             consumed.Add(forwardItem);
 
-            if (IsItemContentEqual(forwardItem.Value, recordItem)) continue;
-
-            var originalItem = originalItems.FirstOrDefault(item =>
-                IsItemIdentityEqual(item, recordItem));
-            var returnsToOriginal = originalItem != null
-                && IsItemContentEqual(originalItem, recordItem);
-            if (returnsToOriginal && !HasPermissionsToModify(recordMod, forwardItem.OwnerMod))
-            {
-                LogCollector.Add(
-                    PropertyName,
-                    $"[{PropertyName}] {context.ModKey}: Cannot revert keyed item {FormatItem(recordItem)} - no permission. Current owner: {forwardItem.OwnerMod}");
-                continue;
-            }
-
-            var oldOwner = forwardItem.OwnerMod;
-            forwardItem.Value = recordItem;
-            forwardItem.OwnerMod = context.ModKey.ToString();
-            LogCollector.Add(
-                PropertyName,
-                $"[{PropertyName}] {context.ModKey}: Replacing keyed item {FormatItem(recordItem)} (was owned by {oldOwner}, new owner: {forwardItem.OwnerMod}) Success");
+            ReplacePayload(forwardItem, recordItem, forwardItem.KeyedOriginal, modName, hasPermission);
         }
     }
 
@@ -818,6 +804,7 @@ public abstract class AbstractListPropertyHandler<T> : IPropertyHandler<List<T>>
                 CopyItemForForwardContext(item.Value),
                 item.OwnerMod)
             {
+                KeyedOriginal = item.AlignmentRowId == null ? item.Value : null,
                 AlignmentRowId = item.AlignmentRowId,
                 AlignmentOwnerMod = item.AlignmentOwnerMod
             })

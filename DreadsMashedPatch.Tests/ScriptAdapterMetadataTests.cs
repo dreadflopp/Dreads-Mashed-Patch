@@ -123,6 +123,29 @@ public sealed class ScriptAdapterMetadataTests : IDisposable
     }
 
     [Fact]
+    public void ProtectedPayloadRestoresTheWholeScriptWithWinningAdapterMetadata()
+    {
+        PatcherSettings.Apply(new PatcherConfiguration());
+        var reset = new SkyrimMod(ModKey.FromNameAndExtension("Reset.esp"), SkyrimRelease.SkyrimSE);
+        reset.ModHeader.MasterReferences.Add(new MasterReference { Master = OriginalKey });
+        reset.ModHeader.MasterReferences.Add(new MasterReference { Master = WinnerKey });
+        SkyrimMod[] mods = [.. CreateMods(), reset];
+        AddWeapons(mods, [Adapter(4, 1, 1), Adapter(5, 2, 2), Adapter(5, 2, 3), Adapter(4, 1, 1)]);
+        using var state = CreateState(mods);
+
+        Program.RunPatch(state);
+
+        RoundTrip(state.PatchMod, mod =>
+        {
+            var adapter = Assert.Single(mod.Weapons).VirtualMachineAdapter!;
+            AssertMetadata(adapter, 4, 1);
+            var script = Assert.Single(adapter.Scripts);
+            Assert.Equal(2, Assert.IsAssignableFrom<IScriptIntPropertyGetter>(script.Properties[0]).Data);
+            Assert.Equal(ObjectKey, Assert.IsAssignableFrom<IScriptObjectPropertyGetter>(script.Properties[1]).Object.FormKey);
+        });
+    }
+
+    [Fact]
     public void MetadataOnlyDifferencesDoNotCreateAnIndependentMergeDecision()
     {
         PatcherSettings.Apply(new PatcherConfiguration());

@@ -94,6 +94,33 @@ public sealed class ImpactDataSetRecordHandlerTests
     }
 
     [Fact]
+    public void ProtectedPayloadSurvivesForTheSameMaterial()
+    {
+        var original = new ImpactDataValue(Key(OriginalMod, 0x100), Key(OriginalMod, 0x200));
+        var earlier = new ImpactDataValue(original.Material, Key(FirstMod, 0x201));
+        var context = CreateContext(original);
+        context.Apply(FirstMod, [OriginalMod], [earlier]);
+        context.Apply(SecondMod, [OriginalMod], [new ImpactDataValue(original.Material, Key(SecondMod, 0x202))]);
+        context.Apply(ModKey.FromNameAndExtension("Reset.esp"), [OriginalMod, SecondMod], [original]);
+
+        Assert.Equal(earlier, Assert.Single(context.GetForwardValues()));
+    }
+
+    [Fact]
+    public void RestoredMaterialCannotRecoverAnEditFromBeforeRemoval()
+    {
+        var original = new ImpactDataValue(Key(OriginalMod, 0x100), Key(OriginalMod, 0x200));
+        var context = CreateContext(original);
+        context.Apply(FirstMod, [OriginalMod], [new ImpactDataValue(original.Material, Key(FirstMod, 0x201))]);
+        context.Apply(SecondMod, [OriginalMod], [new ImpactDataValue(original.Material, Key(SecondMod, 0x202))]);
+        context.Apply(SecondMod, [OriginalMod], []);
+        context.Apply(SecondMod, [OriginalMod], [new ImpactDataValue(original.Material, Key(SecondMod, 0x203))]);
+        context.Apply(ModKey.FromNameAndExtension("Reset.esp"), [OriginalMod, SecondMod], [original]);
+
+        Assert.Equal(original, Assert.Single(context.GetForwardValues()));
+    }
+
+    [Fact]
     public void ComparisonUsesMaterialAsKeyAndIgnoresOrder()
     {
         var handler = new ImpactsHandler();

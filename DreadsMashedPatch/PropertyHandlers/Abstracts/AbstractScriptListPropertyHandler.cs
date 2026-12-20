@@ -1,9 +1,4 @@
-using DreadsMashedPatch.Contexts;
-using DreadsMashedPatch.Contexts.Interfaces;
-using Mutagen.Bethesda.Plugins.Cache;
-using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
-using Mutagen.Bethesda.Synthesis;
 
 namespace DreadsMashedPatch.PropertyHandlers.Abstracts;
 
@@ -20,61 +15,10 @@ public abstract class AbstractScriptListPropertyHandler : AbstractListPropertyHa
 
     protected override IReadOnlyList<object?> GetSortKey(IScriptEntryGetter item) => [item.Name];
 
-    public override bool AreValuesEqual(
-        List<IScriptEntryGetter>? value1,
-        List<IScriptEntryGetter>? value2)
-    {
-        if (value1 == null && value2 == null) return true;
-        if (value1 == null || value2 == null) return false;
-
-        return AreScriptCollectionsEqual(value1, value2);
-    }
-
     protected internal static bool AreScriptCollectionsEqual(
         IReadOnlyList<IScriptEntryGetter> value1,
-        IReadOnlyList<IScriptEntryGetter> value2)
-    {
-        if (value1.Count != value2.Count) return false;
-
-        var unmatched = value2.ToList();
-        foreach (var script in value1)
-        {
-            var matchIndex = unmatched.FindIndex(candidate => AreScriptsEqual(script, candidate));
-            if (matchIndex < 0) return false;
-            unmatched.RemoveAt(matchIndex);
-        }
-
-        return unmatched.Count == 0;
-    }
-
-    public override void InitializeContext(
-        IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> originalContext,
-        IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> winningContext,
-        IPropertyContext propertyContext)
-    {
-        if (propertyContext is not ListPropertyContext<IScriptEntryGetter> listPropertyContext)
-        {
-            throw new InvalidOperationException($"Error: Property context is not a list property context for {PropertyName}");
-        }
-
-        var originalValue = GetValue(originalContext.Record);
-        var scripts = originalValue ?? [];
-        listPropertyContext.OriginalValueContexts = scripts
-            .Select(script => CreateValueContext(script, originalContext.ModKey.ToString()))
-            .ToList();
-        listPropertyContext.ForwardValueContexts = scripts
-            .Select(script => CreateValueContext(script, originalContext.ModKey.ToString()))
-            .ToList();
-        listPropertyContext.AlignmentRows = [];
-        listPropertyContext.NextAlignmentRowId = 0;
-        // Adapter-backed script getters return null when the parent VMAD is absent.
-        // Preserve that observed state instead of normalizing it to a present empty list.
-        listPropertyContext.CanBeNull = CanBeNull || originalValue == null;
-        listPropertyContext.OriginalIsNull = originalValue == null;
-        listPropertyContext.ForwardIsNull = listPropertyContext.OriginalIsNull;
-        listPropertyContext.ForwardPresenceOwnerMod = originalContext.ModKey.ToString();
-        listPropertyContext.IsResolved = false;
-    }
+        IReadOnlyList<IScriptEntryGetter> value2) =>
+        CollectionComparisonHelper.UnorderedEquals(value1, value2, AreScriptsEqual);
 
     protected override bool IsItemEqual(IScriptEntryGetter? item1, IScriptEntryGetter? item2)
     {
@@ -86,68 +30,13 @@ public abstract class AbstractScriptListPropertyHandler : AbstractListPropertyHa
         return string.Equals(item1.Name, item2.Name, StringComparison.Ordinal);
     }
 
-    protected override void ProcessHandlerSpecificLogic(
-        IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> context,
-        IPatcherState<ISkyrimMod, ISkyrimModGetter> state,
-        ListPropertyContext<IScriptEntryGetter> listPropertyContext,
-        List<IScriptEntryGetter> recordItems,
-        List<ListPropertyValueContext<IScriptEntryGetter>> currentForwardItems)
-    {
-        var recordMod = state.LoadOrder[context.ModKey].Mod;
-        if (recordMod == null) return;
+    // A missing VMAD is valid. Null entries inside a script list are malformed
+    // and must still fail record processing through the script comparer.
+    protected override bool IsItemContentEqual(IScriptEntryGetter? left, IScriptEntryGetter? right) =>
+        AreScriptsEqual(left!, right!);
 
-        var originalScripts = listPropertyContext.OriginalValueContexts?
-            .Select(item => item.Value)
-            .ToList() ?? [];
-
-        foreach (var recordScript in recordItems)
-        {
-            var forwardContext = currentForwardItems.FirstOrDefault(item =>
-                !item.IsRemoved && IsItemEqual(item.Value, recordScript));
-            if (forwardContext == null) continue;
-
-            var originalScript = originalScripts.FirstOrDefault(script => IsItemEqual(script, recordScript));
-            ApplyAtomicScriptChange(
-                forwardContext,
-                recordScript,
-                originalScript,
-                context.ModKey.ToString(),
-                owner => HasPermissionsToModify(recordMod, owner));
-        }
-    }
-
-    /// <summary>
-    /// Applies the standard three-way forwarding rule to one same-name script.
-    /// A value different from both original and forwarded is a new atomic change
-    /// and is always accepted. Returning to the original value is a reversion and
-    /// requires permission from the owner of the currently forwarded value.
-    /// </summary>
-    protected void ApplyAtomicScriptChange(
-        ListPropertyValueContext<IScriptEntryGetter> forwardContext,
-        IScriptEntryGetter recordScript,
-        IScriptEntryGetter? originalScript,
-        string newOwner,
-        Func<string?, bool> hasPermission)
-    {
-        var forwardScript = forwardContext.Value;
-        if (AreScriptsEqual(forwardScript, recordScript)) return;
-
-        var isReversion = originalScript != null && AreScriptsEqual(recordScript, originalScript);
-        if (isReversion && !hasPermission(forwardContext.OwnerMod))
-        {
-            LogCollector.Add(PropertyName,
-                $"[{PropertyName}] {newOwner}: Reversion of script '{recordScript.Name}' denied; current value is owned by {forwardContext.OwnerMod}");
-            return;
-        }
-
-        var previousOwner = forwardContext.OwnerMod;
-        forwardContext.Value = PapyrusUnusedDataPolicy.CopyScript(recordScript, forwardScript);
-        forwardContext.OwnerMod = newOwner;
-        LogCollector.Add(PropertyName,
-            isReversion
-                ? $"[{PropertyName}] {newOwner}: Reversion of script '{recordScript.Name}' allowed (previous owner: {previousOwner})"
-                : $"[{PropertyName}] {newOwner}: New atomic value for script '{recordScript.Name}' accepted (previous owner: {previousOwner})");
-    }
+    protected override IScriptEntryGetter CopyReplacement(IScriptEntryGetter incoming, IScriptEntryGetter previous) =>
+        PapyrusUnusedDataPolicy.CopyScript(incoming, previous);
 
     protected internal static bool AreScriptsEqual(IScriptEntryGetter script1, IScriptEntryGetter script2)
     {
@@ -211,11 +100,6 @@ public abstract class AbstractScriptListPropertyHandler : AbstractListPropertyHa
             ? "null"
             : $"Script({item.Name}, Flags: {item.Flags}, Properties: {item.Properties.Count})";
     }
-
-    private static ListPropertyValueContext<IScriptEntryGetter> CreateValueContext(
-        IScriptEntryGetter script,
-        string owner)
-        => new(script, owner);
 
     private static bool AreObjectValuesEqual(
         IScriptObjectPropertyGetter value1,

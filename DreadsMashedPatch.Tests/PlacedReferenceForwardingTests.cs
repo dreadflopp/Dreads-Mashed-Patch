@@ -65,7 +65,7 @@ public sealed class PlacedReferenceForwardingTests : IDisposable
 
         Assert.True(IsDisabled(output));
         AssertPlacement(winner, output);
-        AssertParent(permission == "none" ? parentEdit : winner, output);
+        AssertParent(permission == "none" ? parentEdit : disabled, output);
     }
 
     [Theory]
@@ -84,7 +84,7 @@ public sealed class PlacedReferenceForwardingTests : IDisposable
         var output = Run([original, disabled, placementEdit, winner], permission, owner: 2);
 
         Assert.True(IsDisabled(output));
-        AssertPlacement(permission == "none" ? placementEdit : winner, output);
+        AssertPlacement(permission == "none" ? placementEdit : disabled, output);
         AssertParent(winner, output);
         Assert.Equal(((IPlacedGetter)original).Scale, ((IPlacedGetter)output).Scale);
     }

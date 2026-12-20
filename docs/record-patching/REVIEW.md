@@ -17,6 +17,7 @@ membership and the collection reports account for multi-member atomic selection.
 
 | Area | Preserve this behavior and rationale | Tests |
 |---|---|---|
+| [Reversion history](../DEVELOPMENT.md#reversion-history) | Restore consecutive authorized edits only as far as the first protected owner. Preserve structural boundaries, null values, scalar and group equality, and independent list occurrences. | [Pipeline and binary tests](../../DreadsMashedPatch.Tests/ReversionHistoryTests.cs), [appearance](../../DreadsMashedPatch.Tests/AppearanceAndTreeForwardingTests.cs), [placement](../../DreadsMashedPatch.Tests/InteriorReferencePlacementTests.cs), [IPDS](../../DreadsMashedPatch.Tests/ImpactDataSetRecordHandlerTests.cs) |
 | Record headers | One composite MajorRecordFlagsRaw handler owns the supported raw/common/typed bits. Independent header aliases or OR-based reapplication can resurrect selected clears. Unknown bits stay winner-owned. InitiallyDisabled owns only its flag decision and cannot authorize property reversions or transfer their ownership. | [RecordHeaderFlagsTests](../../DreadsMashedPatch.Tests/RecordHeaderFlagsTests.cs), [PlacedReferenceForwardingTests](../../DreadsMashedPatch.Tests/PlacedReferenceForwardingTests.cs) |
 | ACHR/REFR interior placement | Cell + position/rotation share selection; Scale and enable-state decisions remain independent. XLRL uses same-cell history and global-original removal permissions. Structural-only moves emit through the existing transaction with winning baseline and effective destination metadata. Final persistence chooses the collection for supported moves. Unsupported exterior/specialized moves use winning spatial fallback. Binary fixtures cover Gestur, cell-only moves, metadata corrections/removal, master/virtual-master restoration, copied ownership, patched siblings, fallback and failed setters. | [Interior regressions](../../DreadsMashedPatch.Tests/InteriorReferencePlacementTests.cs), [enable state](../../DreadsMashedPatch.Tests/PlacedReferenceForwardingTests.cs) |
 | CONT/NPC inventory | Complete generated row copies retain duplicate occurrences, nullable COED, condition and all polymorphic owners. Reserve unchanged duplicates first. NPC count permission and COED permission precede ownership transfer; a new count cannot authorize a same-row COED reversion. CONT retains its count policy. | [ContainerItemExtraDataTests](../../DreadsMashedPatch.Tests/ContainerItemExtraDataTests.cs), [NpcItemExtraDataTests](../../DreadsMashedPatch.Tests/NpcItemExtraDataTests.cs) |
@@ -40,6 +41,40 @@ membership and the collection reports account for multi-member atomic selection.
 | Collection identity | Sorted keys, aligned occurrence IDs, exact positions and whole sequences are distinct policies. Do not use full row equality as a substitute for the reviewed identity key. | [XEditListAlignmentTests](../../DreadsMashedPatch.Tests/XEditListAlignmentTests.cs), [ListSemanticsTests](../../DreadsMashedPatch.Tests/ListSemanticsTests.cs), [ExactOrderedEffectsTests](../../DreadsMashedPatch.Tests/ExactOrderedEffectsTests.cs), [CollectionSemanticsBinaryRoundTripTests](../../DreadsMashedPatch.Tests/CollectionSemanticsBinaryRoundTripTests.cs) |
 | ARMO worn meshes | Armature and the complete BodyTemplate.FirstPersonFlags mask select one source through WornMeshes, including slot-only edits, unnamed bits, empty lists and owner-authorized reversions. Approved member handlers remain the sole comparers/setters; ArmorType and legacy general flags keep ordinary forwarding. These synthetic pipeline/binary-output cases establish ARMO selection, not compatibility with independently overridden ARMA or deployed NIF partitions. Reference: pinned xEdit 93cc0bc, Core/wbDefinitionsTES5.pas:2331–2353 and 4073–4084; decompiled Mutagen 0.54.4 BodyTemplateBinaryCreateTranslation/BodyTemplateBinaryWriteTranslation distinguish BOD2 slots/armor type from legacy BODT flags and ActsLike44 encoding state. | [Armor forwarding tests](../../DreadsMashedPatch.Tests/AssetForwardingPolicyTests.Armor.cs), [member handler tests](../../DreadsMashedPatch.Tests/ArmorRecordHandlerTests.cs) |
 | OTFT outfit package | Items uses the shared atomic form-link adapter: select an entire source package with ordinary reversion permissions, compare as a multiset and copy detached links in source order. Header flags and EditorID stay independent. The Vigilant conflict fixture uses the reported item FormKeys and proves the winner's three-item package survives instead of the former five-item hybrid. Nullable absence emits no INAM; present-empty emits an empty INAM, retaining presence through source/patch overlays. Reference: xEdit 93cc0bc, Core/wbDefinitionsTES5.pas:7441–7444 (wbArrayS with ARMO/LVLI links); decompiled Mutagen 0.54.4 IOutfit/IOutfitGetter, OutfitBinaryWriteTranslation/OutfitBinaryOverlay and ListBinaryTranslation.Write(IReadOnlyList, RecordType, BinaryMasterWriteDelegate). No slot-aware merge or resolution of referenced LVLI contents is attempted. | [Outfit forwarding tests](../../DreadsMashedPatch.Tests/AssetForwardingPolicyTests.Outfit.cs), [member and source/patch overlay tests](../../DreadsMashedPatch.Tests/OutfitRecordHandlerTests.cs), [ordered atomic regression](../../DreadsMashedPatch.Tests/FootstepSetRecordHandlerTests.cs) |
+
+## Reversion history regressions
+
+[ReversionHistoryTests](../../DreadsMashedPatch.Tests/ReversionHistoryTests.cs)
+covers the following cases from the Skyrim SE My list profile.
+
+- **ARMO** keeps the complete biped mask and ordered addons together. RoM
+  adds Hair to Miraak with the original addons. ICH replaces the pair.
+  Revert to Lite depends on ICH and supplies the original pair, so RoM's pair
+  survives. Nightingale already has Hair. Splitting the mask can carry ICH
+  slot 44 into a guard replacer's addon list. **ARMA** coverage still merges
+  per bit with independent gendered mesh groups. The coverage test protects an earlier
+  forearm and calf edit, as on DLC2ChildSkaalOutfit (03C816:Dragonborn.esm). These checks cover plugin data only.
+- **CELL** lighting is a nullable whole value. In BonechillPassage01
+  (03538D:Skyrim.esm) and SightlessPit03 (025195:Skyrim.esm), True Light
+  supplies XCLL, SkyrimCaveFixes removes it, and its USSEP or CC patch
+  supplies the original. Each patch can undo the removal but lacks authority
+  over True Light. SightlessNavFix's intervening original cannot undo the
+  removal. Preserve the entire earlier lighting value, including inheritance
+  flags, and leave the winner's lighting template and other fields intact.
+
+**Profile comparison, 2026-12-19.** The 16:08 and 17:29 runs shared 1,067
+input fingerprints, settings, load order and 109 ordered masters. Of 2,334
+original overrides, 2,322 were byte-identical. Only the twelve Miraak BOD2
+masks changed (4097 to 4099). Two new CELL overrides carried True Light's
+exact XCLL. Both runs omitted zero records. Independent full-profile core replays of
+d2a2369 and the candidate reproduced the corresponding ESPs byte for byte.
+Local evidence lives under
+`~/.local/share/DreadsMashedPatch/baselines/` in `reversion-history-20261219-d2a2369`
+and `reversion-history-20261219-1730`. Keep both ESPs outside the load order.
+For reproduction, include installed Skyrim.ccc entries before the profile
+plugins and stop at MashedPatch.esp. The later RoM compatibility plugin is
+a comparison target. On Linux supply case-correct localized string filenames
+and write with the original master order before comparing serialized records.
 
 ## Model and bounds
 

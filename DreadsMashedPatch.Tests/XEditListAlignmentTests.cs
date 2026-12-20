@@ -208,6 +208,27 @@ public sealed class XEditListAlignmentTests
     }
 
     [Fact]
+    public void ProtectedPayloadRestoresOnlyTheAlignedOccurrence()
+    {
+        var original = new TestValue("x", "original");
+        var context = new ListPropertyContext<TestValue>
+        {
+            AlignmentRows = Rows(original).ToList(),
+            NextAlignmentRowId = 1,
+            OriginalValueContexts = [Item(original, 0, OriginalModKey.ToString())],
+            ForwardValueContexts = [Item(original, 0, OriginalModKey.ToString())]
+        };
+        Handler.ProcessColumn(OtherModKey, [new TestValue("x", "earlier")], context);
+        Handler.ProcessColumn(CurrentModKey, [new TestValue("x", "later")], context);
+        Handler.ProcessColumn(ModKey.FromNameAndExtension("Reset.esp"), [original], context, CurrentModKey);
+
+        var restored = Assert.Single(context.ForwardValueContexts);
+        Assert.Equal("earlier", restored.Value.Value);
+        Assert.Equal(OtherModKey.ToString(), restored.OwnerMod);
+        Assert.Equal(OriginalModKey.ToString(), restored.AlignmentOwnerMod);
+    }
+
+    [Fact]
     public void ProtectedMoveDoesNotCreateDuplicateItem()
     {
         var value = new TestValue("A", "A");
@@ -399,12 +420,15 @@ public sealed class XEditListAlignmentTests
         public void ProcessColumn(
             ModKey modKey,
             IReadOnlyList<TestValue> declaredItems,
-            ListPropertyContext<TestValue> context)
+            ListPropertyContext<TestValue> context,
+            params ModKey[] masters)
         {
+            var mod = new SkyrimMod(modKey, SkyrimRelease.SkyrimSE);
+            foreach (var master in masters) mod.ModHeader.MasterReferences.Add(new MasterReference { Master = master });
             var declaredRows = AlignCurrentList(context, declaredItems);
             ProcessAlignedItems(
                 modKey.ToString(),
-                new SkyrimMod(modKey, SkyrimRelease.SkyrimSE),
+                mod,
                 declaredItems,
                 declaredRows,
                 context,

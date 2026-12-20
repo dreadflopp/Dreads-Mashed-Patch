@@ -246,9 +246,12 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
     }
 
     [Theory]
-    [InlineData(0.90005f, 0.9f)]
-    [InlineData(1.1f, 0.98f)]
-    public void NpcHeightToleranceDeterminesWhetherANewValueTakesOwnership(float laterHeight, float expectedHeight)
+    [InlineData(0.90005f, false, 0.9f)]
+    [InlineData(1.1f, false, 0.9f)]
+    [InlineData(0.90005f, true, 0.98f)]
+    [InlineData(1.1f, true, 1.1f)]
+    public void NpcHeightToleranceDeterminesWhetherANewValueTakesOwnership(
+        float laterHeight, bool knowsEarlier, float expectedHeight)
     {
         var original = new Npc(RecordKey, SkyrimRelease.SkyrimSE)
             { Height = 0.98f, FaceMorph = new NpcFaceMorph() };
@@ -258,13 +261,19 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
         var later = original.DeepCopy();
         later.Height = laterHeight;
 
-        var result = Assert.Single(Run(new NpcRecordHandler(), mods =>
+        var patch = Run(new NpcRecordHandler(), mods =>
         {
-            mods[3].ModHeader.MasterReferences.Add(new MasterReference { Master = WinnerKey });
-        }, original, earlier, later, original.DeepCopy()).Npcs);
+            mods[3].ModHeader.MasterReferences.Add(new MasterReference { Master = knowsEarlier ? EarlierKey : WinnerKey });
+        }, original, earlier, later, original.DeepCopy());
 
+        if (expectedHeight == original.Height)
+        {
+            Assert.Empty(patch.Npcs);
+            return;
+        }
+        var result = Assert.Single(patch.Npcs);
         Assert.Equal(expectedHeight, result.Height);
-        Assert.Equal(2, result.FaceMorph!.NoseLongVsShort);
+        Assert.Equal(knowsEarlier ? 0 : 2, result.FaceMorph!.NoseLongVsShort);
     }
 
     [Theory]
@@ -443,29 +452,33 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
     }
 
     [Theory]
-    [InlineData("NPC_", false)]
-    [InlineData("NPC_", true)]
-    [InlineData("RACE", false)]
-    [InlineData("RACE", true)]
-    [InlineData("HDPT", false)]
-    [InlineData("HDPT", true)]
-    public void RestorationRequiresTheLatestAppearanceOwner(string recordType, bool knowsLatestOwner)
+    [InlineData("NPC_", true, false)]
+    [InlineData("NPC_", false, true)]
+    [InlineData("NPC_", true, true)]
+    [InlineData("RACE", true, false)]
+    [InlineData("RACE", false, true)]
+    [InlineData("RACE", true, true)]
+    [InlineData("HDPT", true, false)]
+    [InlineData("HDPT", false, true)]
+    [InlineData("HDPT", true, true)]
+    public void AppearanceRestorationStopsAtFirstProtectedOwner(string recordType, bool knowsEarlier, bool knowsLatest)
     {
         var (handler, original, earlier, latest) = AppearanceVersions(recordType);
         var patch = Run(handler, mods =>
         {
-            mods[3].ModHeader.MasterReferences.Add(new MasterReference
-                { Master = knowsLatestOwner ? WinnerKey : EarlierKey });
+            if (knowsEarlier) mods[3].ModHeader.MasterReferences.Add(new MasterReference { Master = EarlierKey });
+            if (knowsLatest) mods[3].ModHeader.MasterReferences.Add(new MasterReference { Master = WinnerKey });
         }, original, earlier, latest, ReorderedAppearance(original));
 
-        if (knowsLatestOwner)
-            Assert.Empty(patch.EnumerateMajorRecords());
-        else
+        if (knowsEarlier && knowsLatest)
         {
-            var appearance = handler.PropertyHandlers[recordType switch { "HDPT" => "Mesh", "RACE" => "HeadData.Female.Shape", _ => "Appearance" }];
-            var result = Assert.Single(patch.EnumerateMajorRecords());
-            Assert.True(appearance.AreValuesEqual(appearance.GetValue(latest), appearance.GetValue(result)));
+            Assert.Empty(patch.EnumerateMajorRecords());
+            return;
         }
+
+        var appearance = handler.PropertyHandlers[recordType switch { "HDPT" => "Mesh", "RACE" => "HeadData.Female.Shape", _ => "Appearance" }];
+        var result = Assert.Single(patch.EnumerateMajorRecords());
+        Assert.True(appearance.AreValuesEqual(appearance.GetValue(knowsLatest ? earlier : latest), appearance.GetValue(result)));
     }
 
     [Theory]

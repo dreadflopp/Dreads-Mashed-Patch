@@ -130,7 +130,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | `Name`, `ValidRaces` | Select each value independently. |
 | `Flags.Playable`, `Flags.Male`, `Flags.Female` | Merge these registered flag bits separately. |
 
-The model and its morph/extra-part assets and rendering overrides come from one selected override through normal grouped forwarding; returning to the original snapshot requires permission from its current owner under the [shared rules](README.md#how-a-value-is-selected). ValidRaces and Playable/Male/Female flags remain independent. Extra-part sorting alone is not an edit; duplicate counts and morph-file order remain significant. Header flags and EditorID retain their shared policies. Referenced NPC faces still depend on compatible winning mesh and FaceGen resources.
+The model, morphs, extra parts and rendering overrides come from one selected override. Reversions preserve the first protected snapshot under the [shared rules](README.md#how-a-value-is-selected). ValidRaces and Playable/Male/Female flags remain independent. Extra-part sorting alone is not an edit; duplicate counts and morph-file order remain significant. Header flags and EditorID retain their shared policies. Referenced NPC faces still depend on compatible winning mesh and FaceGen resources.
 
 Grouped properties follow the [shared forwarding behavior](assets.md). Each group has one decision; the other listed properties retain their separate rules.
 

@@ -124,13 +124,13 @@ and finds its latest semantic structural reset. Enabled groups start at that
 baseline, while restricted groups always read the final effective winner.
 QUST/SCEN/PERK VMAD packages keep scripts and bindings together. Structural reset triggers remain unchanged; they are not members of the asset-reference gate.
 
-Multi-member geometry groups compare model payloads without bounds to decide
-ownership. On an accepted filename change, capture that source's bounds. Metadata
-or other group changes at the same selected filename cannot take bounds. Final
-filenames matching the effective winner retain winning bounds; otherwise the
-accepted filename source supplies bounds. ModelBoundsHandler exposes its existing
-identity/comparison internally for this purpose; there is no competing geometry
-heuristic. ARMO's filename pair and nullable bounds retain their existing policy.
+Independent models and multi-member geometry groups compare model payloads
+without bounds to decide ownership. Each accepted filename change supplies its
+own bounds. A metadata edit at the same filename retains the last accepted
+bounds in the saved value. Restoring an earlier contribution restores both
+pieces. Final filenames matching the effective winner use winning bounds.
+ModelBoundsHandler.WithMatchingBounds applies the same rule to a single
+filename and to ARMO's male/female pair, including nullable bounds.
 Standalone/unassociated OBND remains winner-owned. Do not invent bounds for worn
 ARMA, scope, skeletal, morph, stage or LOD meshes.
 

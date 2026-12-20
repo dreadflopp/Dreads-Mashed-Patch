@@ -50,6 +50,20 @@ handler type are recorded independently in the manifest. This prevents an
 apparently harmless handler replacement from silently changing copy,
 nullability, duplicate, or ownership behavior.
 
+## Replacement ownership
+
+Ordinary replacements compare against the original of the same keyed occurrence,
+alignment row or exact position. A return to that original removes consecutive
+edits the source can modify. Restore the first protected value with its owner.
+A newly added row has no original payload to revert to. Removing an entry
+clears its saved edits. List presence, membership and movement permissions stay
+independent. See ReversionHistoryTests, XEditListAlignmentTests and ExactOrderedEffectsTests.
+
+Name-keyed VMAD entries use the shared replacement path with whole-script
+equality and Papyrus copying. IPDS keeps equivalent history per material and
+its existing invalid-key fallback. Inventory counts and COED, NPC ranks and
+quest entries retain their own change policies.
+
 ## Workflow
 
 Run these commands from the repository root. On Linux, replace

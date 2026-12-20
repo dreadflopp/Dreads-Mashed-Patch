@@ -43,7 +43,9 @@ xEdit row key. Use [pinned ordering evidence](history/LIST_ORDERING_AUDIT.md) an
 7. Emit active entries in accumulated row order. Removed entries remain internal
    tombstones and are not written.
 
-The algorithm stores only the accumulated rows, row IDs, and ownership metadata.
+The aligner stores accumulated rows and row IDs. The list context also retains
+earlier accepted edits for an active row with overlapping payload changes.
+Removal or an authorized move to another row clears that history.
 It does not call `ResolveAllContexts` again and does not expand the context after
 the forward pass. The record handler already resolves the override chain once
 and visits it from original to winning, so every prior override has contributed
@@ -67,7 +69,8 @@ Condition rows use the Skyrim xEdit sort-key fields:
 The comparison operator/value, flags, run-on fields, reference, and parameter 3
 are not part of the alignment key. They are row content: changing one replaces
 the value in that occurrence-specific row. Reversion to the original row value
-still requires permission to modify the current value owner.
+removes consecutive authorized edits and retains the first protected value and
+owner. This leaves the independent placement owner intact.
 
 For conditions aligned in rows `x, y, z`, a value edit `x=-1` reuses row `x`;
 a protected `z<200` stays in row `z`; a removed `y` is a gap. The patch writes

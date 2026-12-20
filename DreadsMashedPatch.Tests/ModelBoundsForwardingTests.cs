@@ -119,6 +119,23 @@ public sealed class ModelBoundsForwardingTests : IDisposable
 
     [Theory]
     [MemberData(nameof(SharedRecordTypes))]
+    public void RestoredMetadataRetainsBoundsFromTheAcceptedFilenameChange(string type)
+    {
+        var handler = Handler(type);
+        var patch = Run(handler, mods =>
+        {
+            mods[4].ModHeader.MasterReferences.Add(new MasterReference { Master = mods[3].ModKey });
+        }, Record(type, "Original.nif", 1), Record(type, "Replacement.nif", 7, [1]),
+            Record(type, "Replacement.nif", 9, [2]), Record(type, "Other.nif", 11),
+            Record(type, "Original.nif", 13));
+
+        var result = Assert.Single(patch.EnumerateMajorRecords());
+        AssertModelAndBounds(handler, result, "Replacement.nif", 7);
+        Assert.Equal(new byte[] { 2 }, ModelOf(result).Data!.Value.ToArray());
+    }
+
+    [Theory]
+    [MemberData(nameof(SharedRecordTypes))]
     public void ReturningToWinningFilenameUsesWinningBoundsRatherThanEarlierSourceBounds(string type)
     {
         var handler = Handler(type);
@@ -289,7 +306,8 @@ public sealed class ModelBoundsForwardingTests : IDisposable
     private static SkyrimMod Run(AbstractRecordHandler handler, Action<SkyrimMod[]>? configureMods,
         params IMajorRecord[] records)
     {
-        var keys = new[] { OriginalKey, ModelKey, BoundsKey, ModKey.FromNameAndExtension("Later.esp") };
+        var keys = new[] { OriginalKey, ModelKey, BoundsKey, ModKey.FromNameAndExtension("Later.esp"),
+            ModKey.FromNameAndExtension("Revert.esp") };
         var mods = records.Select((record, i) =>
         {
             var mod = new SkyrimMod(keys[i], SkyrimRelease.SkyrimSE);

@@ -92,6 +92,37 @@ public sealed class InteriorReferencePlacementTests : IDisposable
     }
 
     [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void RevertingTheSecondMoveRestoresTheFirstCellAndItsLocation(bool npc)
+    {
+        var edit = Mine with { X = 300, Location = Location(0) };
+        using var h = new History(npc, [Mine, House, edit, Mine], editMod: AddCopiedMaster);
+        PatcherSettings.Apply(new PatcherConfiguration { Diagnostics = new DiagnosticsSettings
+        { DebugMode = true, Verbosity = PatcherLogVerbosity.Detailed } });
+        h.Run(fullPipeline: true);
+        AssertPlacement(h.Reload(), Cell(1), House.X, Location(1));
+        Assert.Contains("removed Copied.esp, selected Earlier.esp", h.Log);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void LocationReversionRestoresTheFirstEligibleHouseLocation(bool npc)
+    {
+        using var h = new History(npc, [Mine, House, House with { Location = Correction },
+            House with { Location = null }], editMod: AddCopiedMaster);
+        h.Run(fullPipeline: true);
+        AssertPlacement(h.Reload(), Cell(1), House.X, Location(1));
+    }
+
+    private static void AddCopiedMaster(int index, SkyrimMod mod)
+    {
+        if (index == 3)
+            mod.ModHeader.MasterReferences.Add(new MasterReference { Master = ModKey.FromNameAndExtension("Copied.esp") });
+    }
+
+    [Theory]
     [InlineData(false, "correction")]
     [InlineData(false, "remove-denied")]
     [InlineData(false, "remove-allowed")]

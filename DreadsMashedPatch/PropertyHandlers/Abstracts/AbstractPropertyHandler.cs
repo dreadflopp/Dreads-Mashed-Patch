@@ -105,47 +105,41 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
                 return;
             }
 
-            // Addition: value is different from both original and current proposal to forward value
-            T? originalValue = simplePropertyContext.OriginalValueContext.Value;
-            T? forwardValue = simplePropertyContext.ForwardValueContext.Value;
-
-            if (!AreValuesEqual(recordValue, originalValue) &&
-                !AreValuesEqual(recordValue, forwardValue))
+            var original = simplePropertyContext.OriginalValueContext;
+            var selected = simplePropertyContext.ForwardValueContext;
+            if (AreValuesEqual(recordValue, selected.Value))
             {
-                T? previousForwardValue = forwardValue;
-                simplePropertyContext.ForwardValueContext.Value = recordValue;
-                simplePropertyContext.ForwardValueContext.OwnerMod = context.ModKey.ToString();
-                LogCollector.Add(PropertyName, $"[{PropertyName}] {context.ModKey}: Addition: {FormatValue(previousForwardValue)} -> {FormatValue(recordValue)} Success");
+                LogCollector.Add(PropertyName, $"[{PropertyName}] {context.ModKey}: No change to value: {FormatValue(selected.Value)}");
                 return;
             }
 
-            // Reversion: value equals original but different from current proposal to forward value
-            else if (AreValuesEqual(recordValue, originalValue) &&
-                     !AreValuesEqual(recordValue, forwardValue))
+            if (!AreValuesEqual(recordValue, original.Value))
             {
-                var currentMod = state.LoadOrder[context.ModKey].Mod;
-                var canModify = currentMod is not null
-                    && PatcherSettings.HasMasterOrVirtualMaster(
-                        currentMod,
-                        simplePropertyContext.ForwardValueContext.OwnerMod);
+                if (!AreValuesEqual(selected.Value, original.Value))
+                    simplePropertyContext.History.Remember(selected.Value, selected.OwnerMod);
 
-                if (canModify)
-                {
-                    // Reversion: value equals original but different from current proposal to forward value, ie we are reverting to the original value
-                    T? previousForwardValue = forwardValue;
-                    simplePropertyContext.ForwardValueContext.Value = recordValue;
-                    simplePropertyContext.ForwardValueContext.OwnerMod = context.ModKey.ToString();
-                    LogCollector.Add(PropertyName, $"[{PropertyName}] {context.ModKey}: Reversion: {FormatValue(previousForwardValue)} -> {FormatValue(recordValue)} Success");
-                }
-                else
-                {
-                    LogCollector.Add(PropertyName, $"[{PropertyName}] {context.ModKey}: Reversion: {FormatValue(forwardValue)} -> {FormatValue(recordValue)} Permission denied");
-                }
+                LogCollector.Add(PropertyName, $"[{PropertyName}] {context.ModKey}: Addition: {FormatValue(selected.Value)} -> {FormatValue(recordValue)} Success");
+                selected.Value = recordValue;
+                selected.OwnerMod = context.ModKey.ToString();
+                return;
             }
-            else
+
+            // Only a return to the comparison baseline can unwind history. Each exposed
+            // owner must independently authorize the same plugin before we go further.
+            var mod = state.LoadOrder[context.ModKey].Mod;
+            List<string>? removedOwners = LogCollector.IsDetailedMode || LogCollector.IsDeepDiveMode ? [] : null;
+            var restored = simplePropertyContext.History.Revert(selected.OwnerMod, recordValue,
+                context.ModKey.ToString(), owner => mod != null && PatcherSettings.HasMasterOrVirtualMaster(mod, owner), removedOwners);
+            if (restored == null)
             {
-                LogCollector.Add(PropertyName, $"[{PropertyName}] {context.ModKey}: No change to value: {FormatValue(forwardValue)}");
+                LogCollector.Add(PropertyName, $"[{PropertyName}] {context.ModKey}: Reversion: {FormatValue(selected.Value)} -> {FormatValue(recordValue)} Permission denied (retained {selected.OwnerMod})");
+                return;
             }
+
+            var previousValue = selected.Value;
+            (selected.Value, selected.OwnerMod) = restored.Value;
+            if (removedOwners != null)
+                LogCollector.Add(PropertyName, $"[{PropertyName}] {context.ModKey}: Reversion: {FormatValue(previousValue)} -> {FormatValue(selected.Value)} Success (removed {string.Join(", ", removedOwners)}, selected {selected.OwnerMod})");
         }
 
         public void InitializeContext(
@@ -157,6 +151,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
             {
                 throw new InvalidOperationException($"Property context is not a simple property context for {PropertyName}");
             }
+            simplePropertyContext.History = default;
             simplePropertyContext.OriginalValueContext = new SimplePropertyValueContext<T>(GetValue(originalContext.Record), originalContext.ModKey.ToString());
             // Forward value starts as original; it is updated as we process mods from original toward winning (additions/reversions).
             simplePropertyContext.ForwardValueContext = new SimplePropertyValueContext<T>(GetValue(originalContext.Record), originalContext.ModKey.ToString());
