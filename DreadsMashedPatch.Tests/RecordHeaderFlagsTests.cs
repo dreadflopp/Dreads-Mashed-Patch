@@ -86,8 +86,11 @@ public sealed class RecordHeaderFlagsTests : IDisposable
     [InlineData(0, Disabled, 0, Disabled, false)]
     [InlineData(Disabled, 0, Disabled, Disabled, true)]
     [InlineData(0, Disabled, 0, 0, true)]
-    [InlineData(0x4000, 0, 0x4000, 0, false)]
-    [InlineData(0, 0x4000, 0, 0x4000, false)]
+    // Bit 14 is unowned on KYWD. Preserve the winner in both directions.
+    [InlineData(0x4000, 0, 0x4000, 0x4000, false)]
+    [InlineData(0, 0x4000, 0, 0, false)]
+    [InlineData(0x10000, 0, 0x10000, 0, false)]
+    [InlineData(0, 0x10000, 0, 0x10000, false)]
     public void FullRunHonorsSetsClearsAndAuthorizedReversions(
         int originalFlags, int earlierFlags, int winnerFlags, int expectedFlags, bool authorized)
     {
@@ -111,14 +114,14 @@ public sealed class RecordHeaderFlagsTests : IDisposable
         Configure();
         var mods = CreateMods();
         var formKey = new FormKey(OriginalKey, 0x803);
-        var flags = new[] { Disabled, 0x4000 | (int)Weapon.MajorFlag.NonPlayable, Disabled | UnknownBit };
+        var flags = new[] { Disabled, 0x10000 | (int)Weapon.MajorFlag.NonPlayable, Disabled | UnknownBit };
         for (var i = 0; i < mods.Length; i++)
             mods[i].Weapons.Add(new Weapon(formKey, SkyrimRelease.SkyrimSE) { MajorRecordFlagsRaw = flags[i] });
         using var state = CreateState(mods);
 
         Program.RunPatch(state);
 
-        const int expected = 0x4000 | (int)Weapon.MajorFlag.NonPlayable | UnknownBit;
+        const int expected = 0x10000 | (int)Weapon.MajorFlag.NonPlayable | UnknownBit;
         Assert.Equal(expected, Assert.Single(state.PatchMod.Weapons).MajorRecordFlagsRaw);
         using var stream = new MemoryStream();
         state.PatchMod.WriteToBinary(stream);
@@ -160,7 +163,7 @@ public sealed class RecordHeaderFlagsTests : IDisposable
                 // Preserve the winner's unknown bits alongside independently selected edits.
                 placed.MajorRecordFlagsRaw = UnknownBit;
             }
-            if (i is 1 or 2) placed.MajorRecordFlagsRaw |= 0x4000;
+            if (i is 1 or 2) placed.MajorRecordFlagsRaw |= 0x10000;
             var cell = new Cell(cellKey, SkyrimRelease.SkyrimSE);
             cell.Temporary.Add(placed);
             var subBlock = new CellSubBlock();
@@ -174,7 +177,7 @@ public sealed class RecordHeaderFlagsTests : IDisposable
         Program.RunPatch(state);
 
         var placedOutput = Assert.Single(state.PatchMod.EnumerateMajorRecords<IPlacedGetter>());
-        Assert.Equal(UnknownBit | 0x4000 | (restore ? 0 : Disabled), placedOutput.MajorRecordFlagsRaw);
+        Assert.Equal(UnknownBit | 0x10000 | (restore ? 0 : Disabled), placedOutput.MajorRecordFlagsRaw);
         if (restore)
         {
             Assert.Equal(30, placedOutput.Placement!.Position.Z);

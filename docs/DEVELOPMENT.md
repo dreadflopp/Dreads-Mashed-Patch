@@ -17,6 +17,31 @@ Initial history lookups normally use the record's registered getter type, matchi
 
 Use the [standalone development guide](STANDALONE_DEVELOPMENT.md#build-and-publish) for complete build/publish instructions. Linux can build the Windows app and run platform-neutral tests; its WPF interface runs through Proton. The self-contained published executable includes the runtime, while building requires the .NET 10 SDK.
 
+## Partial parents
+
+[RecordPolicySources](../DreadsMashedPatch/RecordPolicySources.cs) excludes flagged
+CELL, WRLD and DIAL parents before the three-context cutoff, priority snapshots,
+official EditorID selection and full merging. Keep the physical FormKey for discovery.
+Bit 14 (`0x4000`) has no generic forwarding owner. A complete override can still
+remove nullable properties. QUST has no Skyrim partial declaration.
+
+- CELL keeps its Tamriel policy and interior relocation checks. A partial cell's
+  children keep their own histories and placement groups. Resolve complete cell
+  metadata before deciding whether a move is interior.
+- WRLD keeps its top cell and exterior hierarchy. DIAL keeps independently selected
+  INFO responses. For all three types, Mutagen 0.54.4 child callbacks can resolve
+  the physical parent again. Seed complete ancestors outside-in in the staged
+  transaction when that winner is partial. Preserve existing merged parents.
+  Regression tests check that generated parents are complete. The partial flag
+  alone is insufficient grounds for removing a parent and its children during validation.
+
+Reference: xEdit 93cc0bc5, Core/wbDefinitionsTES5.pas:4193–4201,4679,10647
+and Core/wbImplementation.pas:11012–11037,12030–12032,12574–12586.
+The exterior creation restriction does not change recognition of existing flags.
+See decompiled Skyrim ModContextExt, CellCommon, SkyrimModCommon and DialogTopicCommon,
+[PartialFormTests](../DreadsMashedPatch.Tests/PartialFormTests.cs) and
+[InteriorReferencePlacementTests](../DreadsMashedPatch.Tests/InteriorReferencePlacementTests.cs).
+
 ## Handler selection
 
 ### Source comments and decision notes

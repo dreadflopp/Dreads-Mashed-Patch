@@ -1,4 +1,5 @@
 using Loqui;
+using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
@@ -13,9 +14,10 @@ internal static class RecordOverrideTransaction
 {
     public static void Apply(
         IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> context,
-        ISkyrimMod output,
+        IPatcherState<ISkyrimMod, ISkyrimModGetter> state,
         Action<IMajorRecord>? apply)
     {
+        var output = state.PatchMod;
         var staged = new SkyrimMod(output.ModKey, output.SkyrimRelease);
         var ancestry = new List<object> { context.Record };
         IMajorRecordGetter root = context.Record;
@@ -23,6 +25,25 @@ internal static class RecordOverrideTransaction
         {
             if (parent.Record != null) ancestry.Add(parent.Record);
             if (parent.Record is IMajorRecordGetter record) root = record;
+        }
+
+        IMajorRecord Insert()
+        {
+            // Generated child callbacks resolve physical parents through the link cache.
+            // Seed complete ancestors outside-in; GetOrAdd retains existing merged headers.
+            for (var i = ancestry.Count - 1; i > 0; i--)
+            {
+                if (ancestry[i] is not IMajorRecordGetter parent || !RecordPolicySources.SupportsPartialForms(parent))
+                    continue;
+                if (!state.LinkCache.TryResolve(parent.FormKey, RecordPolicySources.GetQueryGetterType(parent), out var winner)
+                    || !RecordPolicySources.IsPartialForm(winner)) continue;
+
+                var complete = RecordPolicySources.GetEligibleContexts(parent, state).FirstOrDefault();
+                if (complete == null || complete.Record.IsDeleted)
+                    throw new InvalidOperationException($"No complete live parent for {parent.FormKey}.");
+                complete.GetOrAddAsOverride(staged);
+            }
+            return context.GetOrAddAsOverride(staged);
         }
 
         // Interior CELL ancestry is stored in list groups rather than a keyed major-record group.
@@ -47,7 +68,7 @@ internal static class RecordOverrideTransaction
                 }
                 staged.Cells.Add(copy);
             }
-            var candidate = context.GetOrAddAsOverride(staged);
+            var candidate = Insert();
             apply?.Invoke(candidate);
             var block = staged.Cells.Single();
             if (index >= 0) output.Cells[index] = block;
@@ -69,7 +90,7 @@ internal static class RecordOverrideTransaction
                 : existing.DeepCopy());
         }
 
-        var stagedRecord = context.GetOrAddAsOverride(staged);
+        var stagedRecord = Insert();
         apply?.Invoke(stagedRecord);
         outputGroup.SetUntyped((IMajorRecord)stagedGroup[root.FormKey]);
     }

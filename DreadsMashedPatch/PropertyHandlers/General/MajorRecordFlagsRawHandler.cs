@@ -27,7 +27,6 @@ namespace DreadsMashedPatch.PropertyHandlers.General
         /// Bit flag reference:
         /// - 0x0200 (Bit 9): Sky Marker / Hidden From Local Map (varies by record type)
         /// - 0x0400 (Bit 10): Persistent Reference
-        /// - 0x4000 (Bit 14): Must Update Anims
         /// - 0x10000 (Bit 16): Is Full LOD
         /// - 0x2000000 (Bit 25): No AI Acquire
         /// - 0x10000000 (Bit 28): Reflected By Auto Water
@@ -41,7 +40,6 @@ namespace DreadsMashedPatch.PropertyHandlers.General
         {
             { 0x0200, "Sky Marker" },              // Hidden From Local Map / Sky Marker
             { 0x0400, "Persistent" },              // Persistent Reference
-            { 0x4000, "Must Update Anims" },       // Must Update Anims
             { 0x10000, "Is Full LOD" },            // Is Full LOD
             { 0x2000000, "No AI Acquire" },        // No AI Acquire
             { 0x10000000, "Reflected By Auto Water" }, // Reflected By Auto Water

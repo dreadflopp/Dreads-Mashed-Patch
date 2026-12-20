@@ -60,6 +60,15 @@ internal static class InteriorReferencePlacement
             return assets;
         }
 
+        bool IsInterior(Snapshot snapshot)
+        {
+            if (snapshot.World != null || snapshot.Cell == null) return false;
+            var cell = snapshot.Cell.Record;
+            if (RecordPolicySources.IsPartialForm(cell))
+                cell = RecordPolicySources.GetEligibleContexts(cell, state).FirstOrDefault()?.Record as ICellGetter;
+            return cell != null && cell.Flags.HasFlag(Cell.Flag.IsInteriorCell);
+        }
+
         var history = contexts.Select(Snapshot.Read).ToArray();
         var snapshots = new Dictionary<IMajorRecordGetter, Snapshot>(ReferenceEqualityComparer.Instance);
         foreach (var item in history) snapshots[item.Source.Record] = item;
@@ -73,15 +82,14 @@ internal static class InteriorReferencePlacement
         string? rejection = null;
         if (!selected.SameCell(winner))
         {
-            if (history.Any(s => s.Cell == null || s.World != null || !s.Cell.Record.Flags.HasFlag(Cell.Flag.IsInteriorCell)))
+            if (history.Any(s => !IsInterior(s)))
                 rejection = "Only moves between interior cells are supported";
             else if (history.Any(s => !s.Record.MultiBoundReference.IsNull
                 || s.Record is IPlacedObjectGetter obj && HasSpatialDependencies(obj)))
                 rejection = "Door, room, occlusion, water or attachment dependencies require a manual patch";
             else
             {
-                var destination = state.LinkCache.ResolveAllContexts(selected.Cell!.Record.FormKey, typeof(ICellGetter))
-                    .FirstOrDefault(c => !PatcherSettings.IsIgnoredMod(c.ModKey));
+                var destination = RecordPolicySources.GetEligibleContexts(selected.Cell!.Record, state).FirstOrDefault();
                 if (destination?.Record is not ICellGetter cell || (cell.MajorRecordFlagsRaw & 0x20) != 0
                     || !cell.Flags.HasFlag(Cell.Flag.IsInteriorCell)
                     || destination.TryGetParentContext<IWorldspace, IWorldspaceGetter>(out _))
@@ -102,7 +110,7 @@ internal static class InteriorReferencePlacement
                 location = SelectLocation(winner);
                 var record = contexts[0].Record;
                 var message = $"{RecordTypeCatalog.GetRecordDescription(record)} {record.FormKey} ({record.EditorID ?? "no EditorID"}): {rejection}; retaining winning placement.";
-                if (history.All(s => s.Cell != null) && history.Any(s => s.World != null || !s.Cell!.Record.Flags.HasFlag(Cell.Flag.IsInteriorCell)))
+                if (history.All(s => s.Cell != null) && history.Any(s => !IsInterior(s)))
                     LogCollector.AddInfo("Placement", message);
                 else
                     LogCollector.AddWarning("Placement", message);

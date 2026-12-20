@@ -27,6 +27,24 @@ public sealed class InteriorReferencePlacementTests : IDisposable
     private static Version House => new(1, 2068, Location(1));
     public void Dispose() => CoverageTestHistory.Reset();
 
+    [Fact]
+    public void PartialHouseParentsRetainChildMoveAndUseOriginalInteriorMetadata()
+    {
+        using var h = new History(true, [Mine, House, Mine], editMod: (i, mod) =>
+        {
+            if (i == 0) return;
+            var house = mod.EnumerateMajorRecords<ICell>().Single(c => c.FormKey == Cell(1));
+            house.MajorRecordFlagsRaw = 0x4000;
+            house.Flags = 0;
+        });
+        h.Run();
+        var output = h.Reload();
+        AssertPlacement(output, Cell(1), 2068, Location(1), false);
+        var parent = output.EnumerateMajorRecords<ICellGetter>().Single(c => c.FormKey == Cell(1));
+        Assert.False(RecordPolicySources.IsPartialForm(parent));
+        Assert.True(parent.Flags.HasFlag(Mutagen.Bethesda.Skyrim.Cell.Flag.IsInteriorCell));
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

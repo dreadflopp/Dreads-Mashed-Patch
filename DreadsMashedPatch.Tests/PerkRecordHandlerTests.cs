@@ -62,7 +62,7 @@ public sealed class PerkRecordHandlerTests
         current.EditorID = "ChangedEditorId";
         current.Name = "Changed name";
         current.Description = "Changed description";
-        current.MajorRecordFlagsRaw = 0x4000;
+        current.MajorRecordFlagsRaw = 0x10000;
 
         Assert.Empty(handler.GetChangedTriggers(previous, current));
     }
@@ -86,7 +86,7 @@ public sealed class PerkRecordHandlerTests
         atomic.MajorRecordFlagsRaw =
             (int)Perk.MajorFlag.NonPlayable
             | (int)SkyrimMajorRecord.SkyrimMajorRecordFlag.InitiallyDisabled
-            | 0x4000;
+            | 0x10000;
         atomic.Conditions.Add(CreateCondition());
         atomic.Effects.Add(new PerkQuestEffect { Stage = 10, Rank = 1 });
 
@@ -134,7 +134,7 @@ public sealed class PerkRecordHandlerTests
         var perk = CreatePerk();
         var expected = (int)Perk.MajorFlag.NonPlayable
             | (int)SkyrimMajorRecord.SkyrimMajorRecordFlag.InitiallyDisabled
-            | 0x4000;
+            | 0x10000;
         recordHandler.ApplyForwardedProperties(perk, new Dictionary<string, object?>
         {
             ["MajorRecordFlagsRaw"] = expected

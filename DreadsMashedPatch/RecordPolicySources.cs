@@ -17,11 +17,13 @@ namespace DreadsMashedPatch;
 public sealed class RecordPolicySources : IDisposable
 {
     private static readonly EditorIDHandler EditorIdHandler = new();
+    private readonly IPatcherState<ISkyrimMod, ISkyrimModGetter> _state;
     private readonly IIdentifierLinkCache? _baseline;
     private readonly PrioritySource[] _prioritySources;
 
     public RecordPolicySources(IPatcherState<ISkyrimMod, ISkyrimModGetter> state)
     {
+        _state = state;
         var eligibleMods = state.LoadOrder.ListedOrder
             .Where(listing => listing.Enabled && listing.Mod != null
                 && listing.ModKey != state.PatchMod.ModKey
@@ -50,10 +52,22 @@ public sealed class RecordPolicySources : IDisposable
         _ => ((ILoquiObject)record).Registration.GetterType
     };
 
+    // TES5 definitions at xEdit 93cc0bc5: CELL, DIAL and WRLD only.
+    // Partial parents still contain independently eligible child records.
+    internal static bool SupportsPartialForms(IMajorRecordGetter record) =>
+        record is ICellGetter or IDialogTopicGetter or IWorldspaceGetter;
+
+    internal static bool IsPartialForm(IMajorRecordGetter record) =>
+        SupportsPartialForms(record) && (record.MajorRecordFlagsRaw & 0x4000) != 0;
+
+    internal static bool IsEligible(
+        IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> context) =>
+        !PatcherSettings.IsIgnoredMod(context.ModKey) && !IsPartialForm(context.Record);
+
     internal static IEnumerable<IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter>> GetEligibleContexts(
         IMajorRecordGetter record, IPatcherState<ISkyrimMod, ISkyrimModGetter> state) =>
         state.LinkCache.ResolveAllContexts(record.FormKey, GetQueryGetterType(record))
-            .Where(context => !PatcherSettings.IsIgnoredMod(context.ModKey));
+            .Where(IsEligible);
 
     // Filtering and ordinary merging share the same context index.
     internal static IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter>[] GetInitialContexts(
@@ -73,6 +87,8 @@ public sealed class RecordPolicySources : IDisposable
         {
             if (source.Identifiers.TryResolveIdentifier(record.FormKey, type, out _))
             {
+                if (SupportsPartialForms(record) && IsPartialForm(GetPriorityContext(record, source.Mod.ModKey).Record))
+                    continue;
                 modKey = source.Mod.ModKey;
                 return true;
             }
@@ -99,6 +115,14 @@ public sealed class RecordPolicySources : IDisposable
         editorId = null;
         if (_baseline == null || !_baseline.TryResolveIdentifier(
                 record.FormKey, GetQueryGetterType(record), out editorId)) return false;
+
+        // Identifier-only caches cannot distinguish retained EDIDs on partial parents.
+        if (SupportsPartialForms(record))
+        {
+            var official = GetEligibleContexts(record, _state).FirstOrDefault(c => Utility.IsVanilla(c));
+            editorId = official?.Record.EditorID;
+            return official != null;
+        }
 
         // GMST's EDID prefix determines its binary subtype. An official name from
         // another subtype must not be applied to the selected record's Data layout.

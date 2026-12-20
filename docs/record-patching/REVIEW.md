@@ -56,11 +56,12 @@ covers the following cases from the Skyrim SE My list profile.
   forearm and calf edit, as on DLC2ChildSkaalOutfit (03C816:Dragonborn.esm). These checks cover plugin data only.
 - **CELL** lighting is a nullable whole value. In BonechillPassage01
   (03538D:Skyrim.esm) and SightlessPit03 (025195:Skyrim.esm), True Light
-  supplies XCLL, SkyrimCaveFixes removes it, and its USSEP or CC patch
-  supplies the original. Each patch can undo the removal but lacks authority
-  over True Light. SightlessNavFix's intervening original cannot undo the
-  removal. Preserve the entire earlier lighting value, including inheritance
-  flags, and leave the winner's lighting template and other fields intact.
+  supplies XCLL. SkyrimCaveFixes supplies only a partial CELL and independent
+  children. Skip that parent. SightlessNavFix and the USSEP or CC compatibility
+  patches supply original lighting without authority over True Light. Preserve
+  the entire earlier XCLL, including inheritance flags, and leave the complete
+  winner's lighting template intact. The synthetic missing-lighting test uses
+  a complete override to exercise a genuine removal.
 
 **Profile comparison, 2026-12-19.** The 16:08 and 17:29 runs shared 1,067
 input fingerprints, settings, load order and 109 ordered masters. Of 2,334
@@ -75,6 +76,15 @@ For reproduction, include installed Skyrim.ccc entries before the profile
 plugins and stop at MashedPatch.esp. The later RoM compatibility plugin is
 a comparison target. On Linux supply case-correct localized string filenames
 and write with the original master order before comparing serialized records.
+
+**Partial parent replay, 2026-12-20.** Against the 17:29 archive above,
+SkyrimCaveFixes.esp supplied 23 EDID-only partial interiors. Six flagged outputs
+became complete, SteepfallBurrow01 and BleakcoastCave01 dropped out because
+True Light already won, and nine previously absent CELLs were added. All 17
+affected output CELLs matched True Light's XCLL bytes. Both earlier lighting
+regressions and every non-CELL record stayed byte-identical. This comparison
+covers plugin output only. Use fresh localized strings, including Dawnguard,
+when replaying the archive.
 
 ## Model and bounds
 

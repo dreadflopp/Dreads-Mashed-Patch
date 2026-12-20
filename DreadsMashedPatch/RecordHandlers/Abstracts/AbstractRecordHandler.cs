@@ -300,7 +300,7 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
                     // Full-history resolution remains reserved for ordinary merging
                     // and Tamriel's specialized CELL policy.
                     var recordContexts = GetRecordContexts(winningContext, state)
-                        .Where(context => !PatcherSettings.IsIgnoredMod(context.ModKey))
+                        .Where(RecordPolicySources.IsEligible)
                         .ToArray();
                     if (recordContexts.Length == 0) continue;
                     winningContext = recordContexts[0];
@@ -590,7 +590,7 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
         {
             PatchDiagnostics.ThrowIfFailed();
             using var diagnostics = new PatchDiagnostics(sourceContext.Record.FormKey);
-            RecordOverrideTransaction.Apply(sourceContext, state.PatchMod, candidate =>
+            RecordOverrideTransaction.Apply(sourceContext, state, candidate =>
             {
                 if (propertiesToForward != null) ApplyForwardedProperties(candidate, propertiesToForward);
                 diagnostics.Report.ThrowIfFailed();

@@ -126,8 +126,7 @@ public sealed class ReversionHistoryTests : IDisposable
     public void RestoringMissingCellLightingRespectsTheEarlierLightingOwner(
         bool interveningNavFix, bool canRevertLighting)
     {
-        // Bonechill Passage and Sightless Pit have a lighting edit followed by
-        // an absent XCLL. The cave compatibility patch supplies vanilla XCLL.
+        // A complete override can genuinely remove XCLL. Partial parents are covered separately.
         var mods = FourMods();
         AddMaster(mods[^1], Conversion);
         if (canRevertLighting) AddMaster(mods[^1], CoverageTestHistory.Earlier);

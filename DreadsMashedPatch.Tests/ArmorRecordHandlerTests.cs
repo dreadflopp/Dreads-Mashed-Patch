@@ -55,7 +55,7 @@ public sealed class ArmorRecordHandlerTests
         var armor = CreateArmor(0x100);
         var expected = (int)Mutagen.Bethesda.Skyrim.Armor.MajorFlag.Shield
             | (int)SkyrimMajorRecord.SkyrimMajorRecordFlag.InitiallyDisabled
-            | 0x4000;
+            | 0x10000;
         recordHandler.ApplyForwardedProperties(armor, new Dictionary<string, object?>
         {
             ["MajorRecordFlagsRaw"] = expected
