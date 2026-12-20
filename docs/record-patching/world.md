@@ -73,7 +73,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 
 | Property group | Properties kept together | Forwarding | Selection |
 |---|---|---|---|
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="lcrt-locationreferencetype"></a>
@@ -185,10 +185,9 @@ Scripts are selected as a complete list within this group, rather than merged
 independently by name. The script writer retains the destination adapter’s version
 and object format.
 
-Model/bounds retain the [shared filename rule](README.md#properties-shared-across-records):
-matching the winning filename keeps winning bounds; a different selected filename
-carries bounds from its accepted source. Bounds-only changes do not take ownership
-of the tree group. CNAM retains all twelve wind values together: TrunkFlexibility,
+With tree forwarding enabled, bounds can forward separately when the model path
+stays unchanged under the [shared filename rule](assets.md#model-bounds-and-trees).
+A bounds correction does not select the rest of the tree group. CNAM retains all twelve wind values together: TrunkFlexibility,
 BranchFlexibility, LeafAmplitude, LeafFrequency and the eight values represented by
 the 32-byte Unknown block. Supported header flags use their registered mask;
 unregistered bits retain the winner’s state.
@@ -211,7 +210,7 @@ Forwarding choices follow the [resource and appearance rules](assets.md).
 
 | Property group | Properties kept together | Forwarding | Selection |
 |---|---|---|---|
-| `TreeAssets` (Trees) | `ModelAndBounds`, `TreeData`, `VirtualMachineAdapter`, `MajorRecordFlagsRaw` | Tree option; off by default | Select one complete source snapshot through the shared change/reversion rules. |
+| `TreeAssets` (Trees) | `ModelAndBounds`, `TreeData`, `VirtualMachineAdapter`, `MajorRecordFlagsRaw` | Tree option; off by default | Select one source for the group. Bounds follow the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 <a id="watr-water"></a>
 

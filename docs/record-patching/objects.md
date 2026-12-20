@@ -22,7 +22,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="anio-animatedobject"></a>
@@ -53,7 +53,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="flor-flora"></a>
@@ -74,7 +74,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="furn-furniture"></a>
@@ -97,7 +97,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 | `ModelFilename` (Meshes) | `ModelFilename` | Normal | Use the existing complete-value or collection policy. |
 
 
@@ -119,7 +119,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `Icons` (IconsAndImages) | `Icons` | Normal | Use the existing complete-value or collection policy. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="mstt-moveablestatic"></a>
@@ -138,7 +138,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | Property group | Properties kept together | Forwarding | Selection |
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="stat-static"></a>
@@ -156,7 +156,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 
 | Property group | Properties kept together | Forwarding | Selection |
 |---|---|---|---|
-| `Geometry` (Meshes) | `ModelAndBounds`, `Lod` | Normal | Select one complete source snapshot through the shared change/reversion rules. |
+| `Geometry` (Meshes) | `ModelAndBounds`, `Lod` | Normal | Select one source for the group. Bounds follow the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="tact-talkingactivator"></a>
@@ -177,4 +177,4 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |

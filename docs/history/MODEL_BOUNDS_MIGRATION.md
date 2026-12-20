@@ -2,10 +2,9 @@
 
 [Internal references](README.md) · [ModelBoundsHandler](../../DreadsMashedPatch/PropertyHandlers/General/ModelBoundsHandler.cs)
 
-An accepted model-filename change brings bounds from the same source override.
-A bounds-only edit can forward independently. Model metadata and alternate-texture
-changes do not claim bounds. This is conditional ownership, not one unconditional
-atomic model-plus-bounds value.
+[Shared bounds selection](../ASSET_FORWARDING.md#structural-reset-and-model-bounds)
+allows bounds corrections across unchanged paths. Path changes retain filename
+ownership to prevent carrying bounds between different meshes.
 
 | Record/surface | Shared behavior | Specialized boundary and reason |
 |---|---|---|

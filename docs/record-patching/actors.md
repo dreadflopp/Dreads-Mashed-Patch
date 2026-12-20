@@ -155,7 +155,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 
 | Property group | Properties kept together | Forwarding | Selection |
 |---|---|---|---|
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="movt-movementtype"></a>

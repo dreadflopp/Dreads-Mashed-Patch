@@ -92,12 +92,23 @@ that file-content ambiguity.
 
 ## Model bounds and trees
 
-Bounds are associated with the main model only where that association exists.
-When the final selected model filename matches the winner, keep winning bounds.
-When it differs, carry the bounds from the accepted filename source. Bounds-only
-or metadata-only edits do not independently take bounds. Optional bounds retain
-the chosen source's presence. ARMO has one bounds value for its selected filename
-pair. No bounds are invented for skeletons, morphs, individual destruction stages,
+When every eligible override uses the same main model path, bounds follow the
+normal change and reversion rules. For example, a plugin can correct a hood's
+all-zero bounds even when a later, unrelated plugin copies the original zeros.
+A later plugin can undo that correction if the plugin that made it is a
+declared or virtual master.
+
+Path comparison ignores case and slash direction. For armor, both dropped model
+paths must stay the same, including any missing side. At least one path must be
+present. Changes to model metadata or alternate textures do not affect this check.
+
+If any path changes, even temporarily, the patcher keeps the winner's bounds
+when the selected paths match the winner. Otherwise it takes the bounds supplied
+with the accepted path change. With no model path, the winner keeps its bounds.
+Missing optional bounds remain distinct from all-zero bounds. Replacing a mesh
+file on disk without changing its path is invisible to the patcher.
+
+No bounds are invented for skeletons, morphs, individual destruction stages,
 LOD levels, scope models or worn ARMA meshes.
 
 **Forward tree changes as a group** is unchecked by default. Off preserves

@@ -25,7 +25,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `Icons` (IconsAndImages) | `Icons` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="ammo-ammunition"></a>
@@ -47,7 +47,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `Icons` (IconsAndImages) | `Icons` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="appa-alchemicalapparatus"></a>
@@ -67,7 +67,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `Icons` (IconsAndImages) | `Icons` | Normal | Use the existing complete-value or collection policy. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="arma-armoraddon"></a>
@@ -117,7 +117,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `WorldModelAndBounds` (Meshes) | `WorldModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `WorldModelAndBounds` (Meshes) | `WorldModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 | `MaleIcons` (IconsAndImages) | `WorldModel.Male.Icons` | Normal | Use the existing complete-value or collection policy. |
 | `FemaleIcons` (IconsAndImages) | `WorldModel.Female.Icons` | Normal | Use the existing complete-value or collection policy. |
 | `WornMeshes` (Meshes) | `Armature`, `BodyTemplate.FirstPersonFlags` | Normal | Select the complete addon list and slot mask from one source through the shared change/reversion rules. A slot-only change also selects the complete pair. |
@@ -149,7 +149,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `Icons` (IconsAndImages) | `Icons` | Normal | Use the existing complete-value or collection policy. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="cobj-constructibleobject"></a>
@@ -183,7 +183,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="ingr-ingredient"></a>
@@ -208,7 +208,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `Icons` (IconsAndImages) | `Icons` | Normal | Use the existing complete-value or collection policy. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="keym-key"></a>
@@ -229,7 +229,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `Icons` (IconsAndImages) | `Icons` | Normal | Use the existing complete-value or collection policy. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="lvli-leveleditem"></a>
@@ -264,7 +264,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `Icons` (IconsAndImages) | `Icons` | Normal | Use the existing complete-value or collection policy. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="slgm-soulgem"></a>
@@ -284,7 +284,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `Icons` (IconsAndImages) | `Icons` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="weap-weapon"></a>
@@ -310,7 +310,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
 | `Icons` (IconsAndImages) | `Icons` | Normal | Use the existing complete-value or collection policy. |
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 | `Scope` (Meshes) | `ScopeModel`, `Data.SightFOV`, `Data.Flags.HasScope` | Normal | Select one complete source snapshot through the shared change/reversion rules. |
 | `FirstPersonGeometry` (Meshes) | `FirstPersonModel` | Normal | Use the existing complete-value or collection policy. |
 

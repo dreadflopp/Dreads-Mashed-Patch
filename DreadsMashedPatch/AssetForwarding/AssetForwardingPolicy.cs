@@ -98,8 +98,10 @@ public static class AssetForwardingPolicy
         {
             if (handlers[key] is not ModelBoundsHandler handler) continue;
             var selected = (ModelBoundsValue)result[key]!;
-            var winning = (ModelBoundsValue)handler.GetValue(winner.Record);
-            result[key] = handler.WithMatchingBounds(selected, winning);
+            var bounds = new ModelBoundsHandler.BoundsSelection(handler, history[0], winner);
+            foreach (var current in history.Skip(1))
+                bounds.Update(current, state);
+            result[key] = bounds.Apply(selected);
         }
         return result;
     }

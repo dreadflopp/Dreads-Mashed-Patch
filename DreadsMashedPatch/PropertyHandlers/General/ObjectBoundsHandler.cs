@@ -12,6 +12,8 @@ namespace DreadsMashedPatch.PropertyHandlers.General
     {
         public override string PropertyName => "ObjectBounds";
 
+        internal bool ForwardForUnchangedModel { get; init; }
+
         // Standalone bounds have no model filename selection to justify replacing the winner.
         // The shared forward pass visits the complete history from original to winning.
         public override void UpdatePropertyContext(
@@ -19,6 +21,12 @@ namespace DreadsMashedPatch.PropertyHandlers.General
             IPatcherState<ISkyrimMod, ISkyrimModGetter> state,
             IPropertyContext propertyContext)
         {
+            if (ForwardForUnchangedModel)
+            {
+                base.UpdatePropertyContext(recordContext, state, propertyContext);
+                return;
+            }
+
             if (propertyContext is not SimplePropertyContext<IObjectBoundsGetter> context)
                 throw new InvalidOperationException($"Expected a simple property context for {PropertyName}");
 

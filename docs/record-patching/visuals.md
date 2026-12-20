@@ -17,7 +17,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 
 | Property group | Properties kept together | Forwarding | Selection |
 |---|---|---|---|
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="arto-artobject"></a>
@@ -28,7 +28,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 
 | Property group | Properties kept together | Forwarding | Selection |
 |---|---|---|---|
-| `ArtModel` (Meshes) | `ModelAndBounds`, `Type` | Normal | Select one complete source snapshot through the shared change/reversion rules. |
+| `ArtModel` (Meshes) | `ModelAndBounds`, `Type` | Normal | Select one source for the group. Bounds follow the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="cams-camerashot"></a>

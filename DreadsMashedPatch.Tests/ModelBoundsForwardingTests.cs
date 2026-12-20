@@ -85,7 +85,88 @@ public sealed class ModelBoundsForwardingTests : IDisposable
 
     [Theory]
     [MemberData(nameof(SharedRecordTypes))]
-    public void BoundsOnlyCorrectionsDoNotChangeTheWinner(string type)
+    public void BoundsOnlyCorrectionSurvivesUnrelatedOverrides(string type)
+    {
+        var handler = Handler(type);
+        var patch = Run(handler, Record(type, "Original.nif", 0), Record(type, "Original.nif", 5),
+            Record(type, "Original.nif", 0), Record(type, "Original.nif", 0));
+        AssertModelAndBounds(handler, Assert.Single(patch.EnumerateMajorRecords()), "Original.nif", 5);
+    }
+
+    [Fact]
+    public void NightingaleHoodKeepsBothCornersThroughBinaryOutput()
+    {
+        Armor Hood()
+        {
+            var armor = (Armor)Record("Armor", "CowlGND.nif", 0);
+            armor.WorldModel!.Female = armor.WorldModel.Male!.DeepCopy();
+            return armor;
+        }
+
+        var correction = Hood();
+        correction.ObjectBounds.First = new P3Int16(-15, -13, 0);
+        correction.ObjectBounds.Second = new P3Int16(8, 26, 3);
+        var patch = Run(new ArmorRecordHandler(), Hood(), Hood(), correction, Hood(), Hood());
+        using var stream = new MemoryStream();
+        patch.WriteToBinary(stream);
+        stream.Position = 0;
+        using var overlay = SkyrimMod.CreateFromBinaryOverlay(stream, SkyrimRelease.SkyrimSE, PatchKey);
+        var bounds = Assert.Single(overlay.Armors).ObjectBounds;
+        Assert.Equal(correction.ObjectBounds.First, bounds.First);
+        Assert.Equal(correction.ObjectBounds.Second, bounds.Second);
+    }
+
+    [Theory]
+    [InlineData("Armor")]
+    [InlineData("Static")]
+    public void AbsentModelsKeepWinningBounds(string type)
+    {
+        IMajorRecord WithoutModel(short size)
+        {
+            var record = Record(type, "Original.nif", size);
+            if (record is Armor armor) armor.WorldModel = null;
+            else ((IModeled)record).Model = null;
+            return record;
+        }
+        Assert.Empty(Run(Handler(type), WithoutModel(1), WithoutModel(7), WithoutModel(1)).EnumerateMajorRecords());
+    }
+
+    [Fact]
+    public void BoundsCorrectionDoesNotTakeOwnershipOfStaticLod()
+    {
+        var lodEdit = (Static)Record("Static", "Original.nif", 1);
+        lodEdit.Lod = new Lod { Level0 = new AssetLink<SkyrimModelAssetType>("Earlier_lod.nif") };
+        var patch = Run(Handler("Static"), Record("Static", "Original.nif", 1), lodEdit,
+            Record("Static", "Original.nif", 7), Record("Static", "Original.nif", 1));
+        var result = Assert.Single(patch.Statics);
+        Assert.Equal("Earlier_lod.nif", result.Lod!.Level0.GivenPath);
+        Assert.Equal(new P3Int16(7, 7, 7), result.ObjectBounds.Second);
+    }
+
+    [Fact]
+    public void OptionalBoundsRemovalSurvivesUnrelatedReturnToZero()
+    {
+        var removal = (SoulGem)Record("SoulGem", "Original.nif", 0);
+        removal.ObjectBounds = null;
+        var patch = Run(Handler("SoulGem"), Record("SoulGem", "Original.nif", 0), removal,
+            Record("SoulGem", "Original.nif", 0));
+        Assert.Null(Assert.Single(patch.SoulGems).ObjectBounds);
+    }
+
+    [Fact]
+    public void ReturningToOriginalFilenameDoesNotReviveEarlierBoundsCorrection()
+    {
+        var patch = Run(Handler("Static"), mods =>
+        {
+            mods[3].ModHeader.MasterReferences.Add(new MasterReference { Master = BoundsKey });
+        }, Record("Static", "Original.nif", 1), Record("Static", "Original.nif", 7),
+            Record("Static", "Replacement.nif", 8), Record("Static", "Original.nif", 1));
+        Assert.Empty(patch.EnumerateMajorRecords());
+    }
+
+    [Theory]
+    [MemberData(nameof(SharedRecordTypes))]
+    public void ChangedFilenameDisablesIndependentBoundsForwarding(string type)
     {
         var handler = Handler(type);
         var patch = Run(handler, Record(type, "Original.nif", 1),
@@ -96,13 +177,13 @@ public sealed class ModelBoundsForwardingTests : IDisposable
 
     [Theory]
     [MemberData(nameof(SharedRecordTypes))]
-    public void ForwardedModelMetadataKeepsWinningBounds(string type)
+    public void ForwardedModelMetadataAndBoundsSurviveUnrelatedReversion(string type)
     {
         var handler = Handler(type);
         var patch = Run(handler, Record(type, "Original.nif", 1, [1]),
             Record(type, "Original.nif", 7, [2]), Record(type, "Original.nif", 1, [1]));
         var result = Assert.Single(patch.EnumerateMajorRecords());
-        AssertModelAndBounds(handler, result, "Original.nif", 1);
+        AssertModelAndBounds(handler, result, "Original.nif", 7);
         Assert.Equal(new byte[] { 2 }, ModelOf(result).Data!.Value.ToArray());
     }
 
@@ -150,14 +231,14 @@ public sealed class ModelBoundsForwardingTests : IDisposable
     [Theory]
     [InlineData("Armor")]
     [InlineData("Static")]
-    public void EquivalentPathCaseAndSeparatorsKeepWinningBounds(string type)
+    public void EquivalentPathCaseAndSeparatorsAllowBoundsCorrection(string type)
     {
         var handler = Handler(type);
-        var winner = Record(type, "original.nif", 9, [1]);
+        var winner = Record(type, "original.nif", 1, [1]);
         ModelOf(winner).File = new AssetLink<SkyrimModelAssetType>(@"meshes\original.nif");
         var patch = Run(handler, Record(type, "Original.nif", 1, [1]),
             Record(type, "Original.nif", 7, [2]), winner);
-        AssertModelAndBounds(handler, Assert.Single(patch.EnumerateMajorRecords()), "Original.nif", 9);
+        AssertModelAndBounds(handler, Assert.Single(patch.EnumerateMajorRecords()), "Original.nif", 7);
     }
 
     [Theory]
@@ -215,7 +296,7 @@ public sealed class ModelBoundsForwardingTests : IDisposable
     [InlineData("Armor", true)]
     [InlineData("Static", false)]
     [InlineData("Static", true)]
-    public void AuthorizedModelReversionStillTakesItsOwnBounds(string type, bool virtualMaster)
+    public void AuthorizedReversionsRestoreModelOrBounds(string type, bool virtualMaster)
     {
         if (virtualMaster)
         {
@@ -229,12 +310,17 @@ public sealed class ModelBoundsForwardingTests : IDisposable
             });
         }
 
-        var patch = Run(Handler(type), mods =>
+        void Configure(SkyrimMod[] mods)
         {
             if (!virtualMaster) mods[2].ModHeader.MasterReferences.Add(new MasterReference { Master = ModelKey });
-        }, Record(type, "Original.nif", 1), Record(type, "Replacement.nif", 7), Record(type, "Original.nif", 9));
-        // Selection matches the final source, including that source's bounds.
+        }
+
+        var patch = Run(Handler(type), Configure, Record(type, "Original.nif", 1),
+            Record(type, "Replacement.nif", 7), Record(type, "Original.nif", 9));
         Assert.Empty(patch.EnumerateMajorRecords());
+        var boundsOnly = Run(Handler(type), Configure, Record(type, "Original.nif", 1),
+            Record(type, "Original.nif", 7), Record(type, "Original.nif", 1));
+        Assert.Empty(boundsOnly.EnumerateMajorRecords());
     }
 
     [Theory]

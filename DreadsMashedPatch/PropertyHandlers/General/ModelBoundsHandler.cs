@@ -11,28 +11,19 @@ using Mutagen.Bethesda.Synthesis;
 namespace DreadsMashedPatch.PropertyHandlers.General;
 
 /// <summary>
-/// Keeps winning bounds when the selected model filenames match the winner. Selecting different
-/// filenames takes the bounds supplied with that model; bounds are never merged independently.
+/// Bounds follow ordinary reversion rules while the same model paths are present throughout.
+/// If any path changes, retain the bounds associated with the selected filenames.
 /// </summary>
 public sealed class ModelBoundsHandler : IPropertyHandler
 {
     private readonly IPropertyHandler _modelHandler;
-    private readonly ObjectBoundsHandler _boundsHandler = new();
-    private readonly Func<object?, object?> _filenameIdentity;
+    private readonly ObjectBoundsHandler _boundsHandler = new() { ForwardForUnchangedModel = true };
 
-    public ModelBoundsHandler()
-        : this(new ModelHandler(), GetModelFilenameIdentity)
-    {
-    }
+    public ModelBoundsHandler() : this(new ModelHandler()) { }
 
-    private ModelBoundsHandler(IPropertyHandler modelHandler, Func<object?, object?> filenameIdentity)
-    {
-        _modelHandler = modelHandler;
-        _filenameIdentity = filenameIdentity;
-    }
+    private ModelBoundsHandler(IPropertyHandler modelHandler) => _modelHandler = modelHandler;
 
-    public static ModelBoundsHandler ForArmorWorldModel() =>
-        new(new WorldModelHandler(), GetArmorWorldModelFilenameIdentity);
+    public static ModelBoundsHandler ForArmorWorldModel() => new(new WorldModelHandler());
 
     public string PropertyName => $"{_modelHandler.PropertyName}AndBounds";
 
@@ -64,7 +55,7 @@ public sealed class ModelBoundsHandler : IPropertyHandler
     // Group coordination reuses the same model identity/comparison without letting
     // bounds-only edits claim a multi-property geometry snapshot.
     internal ModelBoundsValue WithMatchingBounds(ModelBoundsValue model, ModelBoundsValue source) =>
-        Equals(_filenameIdentity(model.Model), _filenameIdentity(source.Model))
+        Filenames(model.Model) == Filenames(source.Model)
             ? model with { Bounds = source.Bounds }
             : model;
 
@@ -81,7 +72,7 @@ public sealed class ModelBoundsHandler : IPropertyHandler
         var context = RequireContext(propertyContext);
         context.Selection.ForwardValueContext = null;
         context.Selector.InitializeContext(originalContext, winningContext, context.Selection);
-        context.Winning = (ModelBoundsValue)GetValue(winningContext.Record);
+        context.Bounds = new BoundsSelection(this, originalContext, winningContext);
         context.IsResolved = false;
     }
 
@@ -92,6 +83,7 @@ public sealed class ModelBoundsHandler : IPropertyHandler
     {
         var context = RequireContext(propertyContext);
         context.Selector.UpdatePropertyContext(recordContext, state, context.Selection);
+        context.Bounds.Update(recordContext, state);
     }
 
     public string FormatValue(object? value)
@@ -102,20 +94,18 @@ public sealed class ModelBoundsHandler : IPropertyHandler
 
     private sealed class ModelBoundsPropertyContext : IPropertyContext
     {
-        private readonly ModelBoundsHandler _handler;
         public SimplePropertyContext<ModelBoundsValue> Selection { get; } = new();
         public IPropertyHandler Selector { get; }
-        public ModelBoundsValue? Winning { get; set; }
+        public BoundsSelection Bounds { get; set; } = null!;
         public bool IsResolved { get; set; }
 
         public ModelBoundsPropertyContext(ModelBoundsHandler handler)
         {
-            _handler = handler;
             Selector = new ModelSelectionHandler(handler, Selection);
         }
 
         public object GetForwardValue() =>
-            _handler.WithMatchingBounds(Selection.ForwardValueContext!.Value!, Winning!);
+            Bounds.Apply(Selection.ForwardValueContext!.Value!);
     }
 
     // Select on model content alone, but retain the effective bounds in each saved value.
@@ -135,24 +125,60 @@ public sealed class ModelBoundsHandler : IPropertyHandler
             left == null || right == null ? left == right : handler.AreModelPayloadsEqual(left, right);
 
         public override void SetValue(IMajorRecord record, ModelBoundsValue? value) => handler.SetValue(record, value);
-        public override string FormatValue(object? value) => handler.FormatValue(value);
+        public override string FormatValue(object? value) =>
+            handler._modelHandler.FormatValue((value as ModelBoundsValue)?.Model);
     }
 
-    private static object? GetModelFilenameIdentity(object? value) => value is IModelGetter model
-        ? AssetPathHelper.NormalizeForComparison(model.File.GivenPath).ToUpperInvariant()
-        : null;
-
-    private static object GetArmorWorldModelFilenameIdentity(object? value)
+    // Check raw overrides, including rejected reversions. Once a path changes, even
+    // returning to the original filename cannot revive an earlier bounds correction.
+    internal sealed class BoundsSelection
     {
-        if (value is not IGenderedItemGetter<IArmorModelGetter?> models)
+        private readonly ModelBoundsHandler _handler;
+        private readonly ModelBoundsValue _winner;
+        private readonly (string? MainOrMale, string? Female) _paths;
+        private SimplePropertyContext<IObjectBoundsGetter>? _selection;
+
+        public BoundsSelection(ModelBoundsHandler handler,
+            IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> original,
+            IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> winner)
         {
-            return new ValueTuple<string?, string?>(null, null);
+            _handler = handler;
+            _winner = (ModelBoundsValue)handler.GetValue(winner.Record);
+            _paths = Filenames(_winner.Model);
+            if (string.IsNullOrWhiteSpace(_paths.MainOrMale) && string.IsNullOrWhiteSpace(_paths.Female)) return;
+            if (RecordFilenames(original.Record) != _paths) return;
+            _selection = new();
+            handler._boundsHandler.InitializeContext(original, winner, _selection);
         }
 
-        return (
-            Normalize(models.Male?.Model?.File.GivenPath),
-            Normalize(models.Female?.Model?.File.GivenPath));
+        public void Update(
+            IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter> current,
+            IPatcherState<ISkyrimMod, ISkyrimModGetter> state)
+        {
+            if (_selection == null) return;
+            if (RecordFilenames(current.Record) != _paths)
+            {
+                _selection = null;
+                return;
+            }
+            _handler._boundsHandler.UpdatePropertyContext(current, state, _selection);
+        }
+
+        public ModelBoundsValue Apply(ModelBoundsValue selected) => _selection == null
+            ? _handler.WithMatchingBounds(selected, _winner)
+            : selected with { Bounds = _selection.ForwardValueContext!.Value };
     }
+
+    private static (string?, string?) RecordFilenames(IMajorRecordGetter record) =>
+        Filenames(record is IArmorGetter armor ? armor.WorldModel : (record as IModeledGetter)?.Model);
+
+    private static (string?, string?) Filenames(object? value) => value switch
+    {
+        IModelGetter model => (Normalize(model.File.GivenPath), null),
+        IGenderedItemGetter<IArmorModelGetter?> models =>
+            (Normalize(models.Male?.Model?.File.GivenPath), Normalize(models.Female?.Model?.File.GivenPath)),
+        _ => default
+    };
 
     private static string? Normalize(string? path) => path == null
         ? null

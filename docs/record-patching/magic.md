@@ -34,7 +34,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | Property group | Properties kept together | Forwarding | Selection |
 |---|---|---|---|
 | `VirtualMachineAdapter` (Scripts) | `VirtualMachineAdapter` | Normal | Use the existing complete-value or collection policy. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="hazd-hazard"></a>
@@ -50,7 +50,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 
 | Property group | Properties kept together | Forwarding | Selection |
 |---|---|---|---|
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="lvsp-leveledspell"></a>
@@ -110,7 +110,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | Property group | Properties kept together | Forwarding | Selection |
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 | `MuzzleFlashBehavior` (Meshes) | `MuzzleFlashBehavior` | Normal | Use the existing complete-value or collection policy. |
 
 
@@ -134,7 +134,7 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | Property group | Properties kept together | Forwarding | Selection |
 |---|---|---|---|
 | `DestructionMeshes` (Meshes) | `Destructible.StageModels` | Normal | Select stage models only; preserve the selected stage structure and gameplay data. |
-| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Select the model value; retain winning bounds for matching filenames, otherwise carry source bounds. |
+| `ModelAndBounds` (Meshes) | `ModelAndBounds` | Normal | Apply the [shared model and bounds rule](assets.md#model-bounds-and-trees). |
 
 
 <a id="shou-shout"></a>

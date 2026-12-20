@@ -37,7 +37,7 @@ membership and the collection reports account for multi-member atomic selection.
 | LTEX | Scalar friction/restitution remain independent; snow uses approved nullable flag handling. Absent INAM differs from present zero. Grass membership is sorted by FormID. | [AdditionalRecordSupportTests](../../DreadsMashedPatch.Tests/AdditionalRecordSupportTests.cs) |
 | RACE equipment flags | Reuse the approved nullable flag handler with winner-owned unnamed bits and per-named-bit reversion permissions. The reported `-6401` (`0xFFFFE6FF`) and `1791` (`0x000006FF`) have the same named mask (`0x06FF`); upper-bit differences must not trigger forwarding or hide names in initial/context/computed diagnostics. Preserve destination unnamed bits even when another property causes publication. Reference: decompiled Mutagen 0.54.4 `EquipTypeFlag` (bits 0–12), `RaceBinaryOverlay.EquipmentFlags` (four-byte nullable VNAM), and `RaceBinaryWriteTranslation.Write` (four-byte nullable enum); generated via `scripts/Export-MutagenDecompiled.ps1`. Synthetic pipeline and binary-reload tests establish named-bit merging and output preservation, not engine behavior or the intent of USMP’s cleared upper bits. Other RACE specialization remains unchanged; no new handler or obsolete class is introduced. | [RaceEquipmentFlagsTests](../../DreadsMashedPatch.Tests/RaceEquipmentFlagsTests.cs) |
 | NPC Perks and GLOB/GMST | Perks must populate an absent destination and preserve selected presence. Subtype histories resolve through the shared group getter and stop at the latest eligible subtype boundary; no older subtype reconnection or scalar conversion. | [UserReportedFailureRegressionTests](../../DreadsMashedPatch.Tests/UserReportedFailureRegressionTests.cs), [diagnostic details](../USER-REPORTED-FAILURES-2026-10-10.md) |
-| Asset paths and model bounds | Preserve GivenPath. Final filenames matching the winner retain winning bounds; selecting different filenames carries their source bounds. Bounds are never independently merged, including standalone registrations. See the [model/bounds decisions](#model-and-bounds). ARMA model metadata has a separate comparison policy. | [AssetPathHandlingTests](../../DreadsMashedPatch.Tests/AssetPathHandlingTests.cs), [ModelBoundsHandlerTests](../../DreadsMashedPatch.Tests/ModelBoundsHandlerTests.cs), [ModelBoundsForwardingTests](../../DreadsMashedPatch.Tests/ModelBoundsForwardingTests.cs), [ModelHandlerRegressionTests](../../DreadsMashedPatch.Tests/ModelHandlerRegressionTests.cs) |
+| Asset paths and model bounds | Preserve GivenPath. Independent bounds forwarding requires unchanged model paths throughout eligible history. See the [model/bounds decisions](#model-and-bounds). ARMA model metadata has a separate comparison policy. | [AssetPathHandlingTests](../../DreadsMashedPatch.Tests/AssetPathHandlingTests.cs), [ModelBoundsHandlerTests](../../DreadsMashedPatch.Tests/ModelBoundsHandlerTests.cs), [ModelBoundsForwardingTests](../../DreadsMashedPatch.Tests/ModelBoundsForwardingTests.cs), [ModelHandlerRegressionTests](../../DreadsMashedPatch.Tests/ModelHandlerRegressionTests.cs) |
 | Collection identity | Sorted keys, aligned occurrence IDs, exact positions and whole sequences are distinct policies. Do not use full row equality as a substitute for the reviewed identity key. | [XEditListAlignmentTests](../../DreadsMashedPatch.Tests/XEditListAlignmentTests.cs), [ListSemanticsTests](../../DreadsMashedPatch.Tests/ListSemanticsTests.cs), [ExactOrderedEffectsTests](../../DreadsMashedPatch.Tests/ExactOrderedEffectsTests.cs), [CollectionSemanticsBinaryRoundTripTests](../../DreadsMashedPatch.Tests/CollectionSemanticsBinaryRoundTripTests.cs) |
 | ARMO worn meshes | Armature and the complete BodyTemplate.FirstPersonFlags mask select one source through WornMeshes, including slot-only edits, unnamed bits, empty lists and owner-authorized reversions. Approved member handlers remain the sole comparers/setters; ArmorType and legacy general flags keep ordinary forwarding. These synthetic pipeline/binary-output cases establish ARMO selection, not compatibility with independently overridden ARMA or deployed NIF partitions. Reference: pinned xEdit 93cc0bc, Core/wbDefinitionsTES5.pas:2331–2353 and 4073–4084; decompiled Mutagen 0.54.4 BodyTemplateBinaryCreateTranslation/BodyTemplateBinaryWriteTranslation distinguish BOD2 slots/armor type from legacy BODT flags and ActsLike44 encoding state. | [Armor forwarding tests](../../DreadsMashedPatch.Tests/AssetForwardingPolicyTests.Armor.cs), [member handler tests](../../DreadsMashedPatch.Tests/ArmorRecordHandlerTests.cs) |
 | OTFT outfit package | Items uses the shared atomic form-link adapter: select an entire source package with ordinary reversion permissions, compare as a multiset and copy detached links in source order. Header flags and EditorID stay independent. The Vigilant conflict fixture uses the reported item FormKeys and proves the winner's three-item package survives instead of the former five-item hybrid. Nullable absence emits no INAM; present-empty emits an empty INAM, retaining presence through source/patch overlays. Reference: xEdit 93cc0bc, Core/wbDefinitionsTES5.pas:7441–7444 (wbArrayS with ARMO/LVLI links); decompiled Mutagen 0.54.4 IOutfit/IOutfitGetter, OutfitBinaryWriteTranslation/OutfitBinaryOverlay and ListBinaryTranslation.Write(IReadOnlyList, RecordType, BinaryMasterWriteDelegate). No slot-aware merge or resolution of referenced LVLI contents is attempted. | [Outfit forwarding tests](../../DreadsMashedPatch.Tests/AssetForwardingPolicyTests.Outfit.cs), [member and source/patch overlay tests](../../DreadsMashedPatch.Tests/OutfitRecordHandlerTests.cs), [ordered atomic regression](../../DreadsMashedPatch.Tests/FootstepSetRecordHandlerTests.cs) |
@@ -89,23 +89,10 @@ when replaying the archive.
 ## Model and bounds
 
 All record types registered with `ModelAndBounds` and ARMO's `WorldModelAndBounds`
-share `ModelBoundsHandler`. When model forwarding is enabled, model values keep ordinary selection and declared/
-virtual-master reversion permissions. The final selected normalized filenames
-determine bounds: matching the effective winner retains its bounds; otherwise
-the bounds come from the source of the accepted filename change. The context
-retains the winner and filename-source bounds separately so metadata-only edits
-and returning to the winner's filenames cannot replace winning bounds. ARMO
-compares both male/female paths, including absent sides. Case and slash direction
-do not distinguish filenames. Metadata/icons remain in model selection but do
-not define filename identity. Optional bounds retain the chosen source's presence.
-
-Independent bounds forwarding was deliberately removed, with no opt-in setting.
-A correction such as USSEP's nonzero circlet bounds may be useful, but a later
-same-path mesh replacement may intentionally restore original bounds. Plugin
-records cannot establish the deployed mesh's geometry. Preserving a baseline
-conflict is preferred to introducing a new one while guessing at asset ownership.
-Removing only the bounds-only branch is insufficient: a filename accepted earlier
-in the history may already match the final winner, whose bounds must then stay.
+share `ModelBoundsHandler`. See [model bounds coordination](../ASSET_FORWARDING.md#structural-reset-and-model-bounds)
+for the eligibility check and filename ownership rules. Plugin records cannot
+detect deployed mesh replacements at an unchanged path. A correction can therefore
+survive an intentional reset by a replacer without a declared or virtual master.
 
 The [inventory](INVENTORY.md#record-and-property-matrix) gives each record's shared
 registration and specialized exceptions. ASPC, DUAL, ENCH, LVLI, LVSP, NPC_, SOUN,
@@ -116,13 +103,9 @@ getter/setter/equality still serve model/bounds copying; no parallel handler is
 registered. NPC appearance and referenced models remain specialized. TREE retains
 its winner-owned group by default; enabled forwarding uses one dedicated Trees selection independently of the fixed resource classifications. ARMO WornMeshes selects the armature/slot pair separately from dropped-model bounds; approved flag and armature writers retain their copying behavior.
 
-Removed state: independent original/previous bounds and bounds ownership, the
-bounds-only selection branch, and the misleading geometry-identity naming. Filename
-identity is a path comparison, not evidence that a same-path mesh is unchanged.
-
 `ModelBoundsForwardingTests` discovers every shared registration and covers both
 rejected-filename scenarios through patch processing and binary write/reload,
-plus winner preservation, ignored bounds corrections, forwarded metadata, and
+plus the Nightingale Hood bounds correction, independent LOD and metadata edits, and
 returning to winning filenames. It also covers both armor genders, absent
 counterparts, path spelling, declared/virtual-master reversions, optional bounds
 binary presence, restricted TREE, and standalone bounds. These synthetic tests do not inspect

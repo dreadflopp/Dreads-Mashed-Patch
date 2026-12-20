@@ -34,7 +34,7 @@ public static class AssetRuleHelpCatalog
             foreach (var group in groups)
             {
                 var notes = group.Members.Contains("ModelAndBounds") || group.Members.Contains("WorldModelAndBounds")
-                    ? "Matching model filenames keep the last plugin's bounds. A different filename carries bounds from the selected model's source."
+                    ? "Bounds follow normal forwarding rules when the same model paths are present throughout. If a path changes, bounds stay with the selected mesh."
                     : string.Empty;
                 if (group.Family == ForwardingRule.Scripts)
                     notes = group.Members.Count > 1
