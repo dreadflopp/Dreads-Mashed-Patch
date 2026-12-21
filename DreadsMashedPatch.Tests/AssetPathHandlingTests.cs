@@ -1,10 +1,9 @@
-using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Debris;
-using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.MusicTrack;
-using DreadsMashedPatch.PropertyHandlers.Static;
-using DreadsMashedPatch.PropertyHandlers.Weather;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Debris;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.MusicTrack;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Static;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Weather;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim;

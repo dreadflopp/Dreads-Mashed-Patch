@@ -1,5 +1,6 @@
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.Enums;
-using DreadsMashedPatch.PropertyHandlers.Npc;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Npc;
 using Xunit;
 
 namespace DreadsMashedPatch.Tests;

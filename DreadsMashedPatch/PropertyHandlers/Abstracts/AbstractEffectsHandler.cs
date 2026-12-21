@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Comparisons;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;

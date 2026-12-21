@@ -1,8 +1,9 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.General;
+namespace DreadsMashedPatch.PropertyHandlers.Reflection;
 
 /// <summary>
 /// Reflection access for a generated Mutagen list property, with compile-time supplied

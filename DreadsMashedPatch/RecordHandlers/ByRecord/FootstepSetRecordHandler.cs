@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -9,7 +10,7 @@ using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // Each footstep list is an ordered value with meaningful duplicates; Mutagen derives XCNT/DATA.
     public class FootstepSetRecordHandler : AbstractRecordHandler

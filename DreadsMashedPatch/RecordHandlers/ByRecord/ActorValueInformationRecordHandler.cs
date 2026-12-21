@@ -1,15 +1,17 @@
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
-using DreadsMashedPatch.PropertyHandlers.ActorValueInformation;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.ActorValueInformation;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // PerkTree needs generated copies of its nested lists and binary data; it is a get-only collection.
     // CNAM is engine-managed data and does not participate in conflict resolution.

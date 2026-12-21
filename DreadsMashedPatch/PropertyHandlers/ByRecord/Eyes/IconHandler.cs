@@ -1,10 +1,10 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Skyrim.Assets;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 
-namespace DreadsMashedPatch.PropertyHandlers.Eyes
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Eyes
 {
     public class IconHandler : AbstractPropertyHandler<AssetLinkGetter<SkyrimTextureAssetType>>
     {

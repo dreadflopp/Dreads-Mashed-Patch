@@ -1,4 +1,4 @@
-using DreadsMashedPatch.PropertyHandlers.Activator;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Activator;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Xunit;

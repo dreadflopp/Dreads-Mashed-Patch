@@ -1,9 +1,10 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using System.Collections.Generic;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.CameraPath
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.CameraPath
 {
     public class ShotsHandler : AbstractListPropertyHandler<IFormLinkGetter<ICameraShotGetter>>
     {

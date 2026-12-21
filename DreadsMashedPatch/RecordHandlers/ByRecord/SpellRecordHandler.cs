@@ -1,16 +1,17 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins;
-using DreadsMashedPatch.PropertyHandlers.Spell;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Spell;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using System;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // xEdit gives outer Effects entries no stable key; each declaration position is one atomic row.
     public class SpellRecordHandler : AbstractRecordHandler

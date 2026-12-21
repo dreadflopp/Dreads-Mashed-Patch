@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.ReverbParameters;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.ReverbParameters;
 
 /// <summary>
 /// Immutable snapshot of the complete packed REVB DATA subrecord.

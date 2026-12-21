@@ -287,7 +287,7 @@ These are inventory notes about differences, not complete record guides. The mat
 | BOOK / MGEF | Teaches and Archetype are whole polymorphic values. BOOK's supported teaching variants are copied together; the decompiled BOOK overlay constructs the concrete variants recognized by its handler. MGEF copies the selected archetype subtype and compares Type, ActorValue and AssociationKey. These cover the semantic subtype surfaces in Mutagen 0.54.4; no additional subtype fields were found. Neither is a merge of subtype members. [Teaches](../../DreadsMashedPatch/PropertyHandlers/ByRecord/Book/TeachesHandler.cs), [Archetype](../../DreadsMashedPatch/PropertyHandlers/ByRecord/MagicEffect/ArchetypeHandler.cs). |
 | Other atomic collections | AVIF PerkTree, ARMO Armature, CPTH RelatedPaths, CLAS weight dictionaries, DEBR Models, DLVW TNAMs, FSTS's five footstep arrays (each separately), FURN Markers, IDLM Animations, MATO DNAMs, MUST CuePoints/Tracks, MUSC Tracks, REFR Portals and SHOU WordsOfPower are all explicitly listed as A in the matrix. Their order/indexed contents do not receive independent row ownership. |
 
-Defaults above come from [ForwardingSettings in PatcherConfiguration](../../DreadsMashedPatch/PatcherConfiguration.cs): EditorID-only suppression, authorized protection downgrades, Hybrid Tamriel CELL, and the single vanilla weapon-type rule.
+Defaults above come from [ForwardingSettings in PatcherConfiguration](../../DreadsMashedPatch/Settings/PatcherConfiguration.cs): EditorID-only suppression, authorized protection downgrades, Hybrid Tamriel CELL, and the single vanilla weapon-type rule.
 
 ### Shared reference groups and record boundaries
 

@@ -1,7 +1,8 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.PropertyHandlers.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
@@ -21,7 +22,7 @@ public sealed class CollectionFloatTests
     [Fact]
     public void ConditionsCompareActiveValuesAndFloatParametersAtBothLevels()
     {
-        var conditions = new DreadsMashedPatch.PropertyHandlers.ConstructibleObject.ConditionsHandler();
+        var conditions = new DreadsMashedPatch.PropertyHandlers.ByRecord.ConstructibleObject.ConditionsHandler();
         foreach (var same in new Func<List<IConditionGetter>, List<IConditionGetter>, bool>[]
                  { conditions.AreValuesEqual, ConditionComparison.AreSequencesEqual })
         {
@@ -66,13 +67,13 @@ public sealed class CollectionFloatTests
         foreach (float change in new[] { 4e-7f, 6e-7f, 0.00005f })
         {
             bool equal = change < 5e-7f;
-            Assert.Equal(equal, new DreadsMashedPatch.PropertyHandlers.ConstructibleObject.ItemsHandler()
+            Assert.Equal(equal, new DreadsMashedPatch.PropertyHandlers.ByRecord.ConstructibleObject.ItemsHandler()
                 .AreValuesEqual([new ContainerEntry { Data = Data(0) }], [new ContainerEntry { Data = Data(change) }]));
-            Assert.Equal(equal, new DreadsMashedPatch.PropertyHandlers.LeveledItem.EntriesHandler()
+            Assert.Equal(equal, new DreadsMashedPatch.PropertyHandlers.ByRecord.LeveledItem.EntriesHandler()
                 .AreValuesEqual([new LeveledItemEntry { ExtraData = Data(0) }], [new LeveledItemEntry { ExtraData = Data(change) }]));
-            Assert.Equal(equal, new DreadsMashedPatch.PropertyHandlers.LeveledNpc.EntriesHandler()
+            Assert.Equal(equal, new DreadsMashedPatch.PropertyHandlers.ByRecord.LeveledNpc.EntriesHandler()
                 .AreValuesEqual([new LeveledNpcEntry { ExtraData = Data(0) }], [new LeveledNpcEntry { ExtraData = Data(change) }]));
-            Assert.Equal(equal, new DreadsMashedPatch.PropertyHandlers.LeveledSpell.EntriesHandler()
+            Assert.Equal(equal, new DreadsMashedPatch.PropertyHandlers.ByRecord.LeveledSpell.EntriesHandler()
                 .AreValuesEqual([new LeveledSpellEntry { ExtraData = Data(0) }], [new LeveledSpellEntry { ExtraData = Data(change) }]));
         }
         Assert.False(OwnerTargetUtility.ExtraDataEqual(Data(0), null));
@@ -104,7 +105,7 @@ public sealed class CollectionFloatTests
                 new PackageAdapter { Scripts = { a } }, new PackageAdapter { Scripts = { other } }));
             Assert.Equal(equal, CollectionEntryComparison.PerkAdapterEqual(
                 new PerkAdapter { Scripts = { a } }, new PerkAdapter { Scripts = { other } }));
-            Assert.Equal(equal, new DreadsMashedPatch.PropertyHandlers.Quest.QuestFragmentAliasHandler()
+            Assert.Equal(equal, new DreadsMashedPatch.PropertyHandlers.ByRecord.Quest.QuestFragmentAliasHandler()
                 .AreValuesEqual([new QuestFragmentAlias { Scripts = { a } }], [new QuestFragmentAlias { Scripts = { other } }]));
         }
     }

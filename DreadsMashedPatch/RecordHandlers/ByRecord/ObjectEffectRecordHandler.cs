@@ -1,16 +1,17 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins;
-using DreadsMashedPatch.PropertyHandlers.ObjectEffect;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.ObjectEffect;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using System;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     public class ObjectEffectRecordHandler : AbstractRecordHandler
     {

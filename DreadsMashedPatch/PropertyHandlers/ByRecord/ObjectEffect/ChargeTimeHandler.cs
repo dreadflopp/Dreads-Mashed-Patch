@@ -2,7 +2,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.ObjectEffect
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.ObjectEffect
 {
     public class ChargeTimeHandler : AbstractPropertyHandler<float?>
     {

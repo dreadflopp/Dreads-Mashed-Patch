@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Output;
 using DreadsMashedPatch.App.Services;
 using Mutagen.Bethesda.Plugins;
 using Xunit;

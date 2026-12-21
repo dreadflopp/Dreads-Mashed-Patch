@@ -1,10 +1,11 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System.Collections.Generic;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 
-namespace DreadsMashedPatch.RecordHandlers;
+namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 public class GlobalFloatRecordHandler : AbstractSubtypeRecordHandler<IGlobalFloatGetter>
 {
     public override Dictionary<string, IPropertyHandler> PropertyHandlers { get; } = new()

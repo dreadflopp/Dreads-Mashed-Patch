@@ -1,7 +1,8 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.Contexts.Interfaces;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Armor;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Armor;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;

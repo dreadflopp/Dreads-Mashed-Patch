@@ -2,7 +2,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Quest
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Quest
 {
     public class DialogConditionsHandler : AbstractConditionsHandler<IQuestGetter, IQuest>
     {

@@ -1,6 +1,10 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Output;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.Enums;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;

@@ -1,4 +1,4 @@
-namespace DreadsMashedPatch;
+namespace DreadsMashedPatch.Comparisons;
 
 internal static class CollectionComparisonHelper
 {

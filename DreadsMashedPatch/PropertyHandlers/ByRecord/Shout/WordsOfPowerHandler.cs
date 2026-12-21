@@ -1,10 +1,11 @@
+using DreadsMashedPatch.Comparisons;
 using System.Collections.Generic;
 using System.Linq;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Shout
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Shout
 {
     public class WordsOfPowerHandler : AbstractPropertyHandler<List<IShoutWordGetter>>
     {

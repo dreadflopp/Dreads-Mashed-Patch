@@ -1,7 +1,7 @@
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Key
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Key
 {
     public class IconsHandler : AbstractIconsHandler<IKeyGetter, IKey>
     {

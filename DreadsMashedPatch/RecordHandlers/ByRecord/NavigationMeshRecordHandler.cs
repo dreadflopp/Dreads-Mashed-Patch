@@ -1,3 +1,5 @@
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using System.Collections.Generic;
 using Mutagen.Bethesda;
@@ -9,7 +11,7 @@ using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 
-namespace DreadsMashedPatch.RecordHandlers;
+namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 
 // The atomic Data copy must materialize overlay geometry as mutable triangles, edge links
 // and door triangles; direct reflection assignment cannot convert those nested lists.

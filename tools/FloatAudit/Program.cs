@@ -81,15 +81,15 @@ foreach (var report in reports.RootElement.EnumerateArray())
 Console.WriteLine($"Midpoint .NET {Math.Round((double)0.0546875f, 6):F6}, vector close {new P3Float(0, 0, 0).Equals(new P3Float(1e-10f, 0, 0))}");
 Console.WriteLine($"Noggog boundary {0f.EqualsWithin(.000001f, .000001f)}, NaN {float.NaN.EqualsWithin(float.NaN)}, inf {float.PositiveInfinity.EqualsWithin(float.PositiveInfinity)}");
 // Check the model against production comparers on the observed Skyrim bits and Wyrmstooth pair.
-var lighting = new DreadsMashedPatch.PropertyHandlers.Cell.LightingHandler();
+var lighting = new DreadsMashedPatch.PropertyHandlers.ByRecord.Cell.LightingHandler();
 foreach (var bits in new[] { 14, 99, 1891 })
 {
     var a = new CellLighting { LightFadeBegin = BitConverter.Int32BitsToSingle(bits) };
     var b = new CellLighting();
     Console.WriteLine($"XCLL {bits:X8} handler {lighting.AreValuesEqual(a, b)}, generated {CellLightingMixIn.Equals(a, b)}");
 }
-Console.WriteLine($"ACHR 4FDEE8 DMP rotations equal {DreadsMashedPatch.P3FloatComparison.RotationsEqual(new P3Float(0, -0f, 6.176385879516602f), new P3Float(0, 0, 6.176386833190918f))}");
-var volume = new DreadsMashedPatch.RecordHandlers.SoundCategoryRecordHandler().PropertyHandlers["StaticVolumeMultiplier"];
+Console.WriteLine($"ACHR 4FDEE8 DMP rotations equal {DreadsMashedPatch.Comparisons.P3FloatComparison.RotationsEqual(new P3Float(0, -0f, 6.176385879516602f), new P3Float(0, 0, 6.176386833190918f))}");
+var volume = new DreadsMashedPatch.RecordHandlers.ByRecord.SoundCategoryRecordHandler().PropertyHandlers["StaticVolumeMultiplier"];
 Console.WriteLine($"SNCT 0172A1 DMP equal {volume.AreValuesEqual(58981f / 65535f, 58982f / 65535f)}");
 var trees = Directory.GetFiles("DreadsMashedPatch", "*.cs", SearchOption.AllDirectories)
     .Where(f => !f.Split(Path.DirectorySeparatorChar).Any(d => d is "obj" or "bin")).Order(StringComparer.Ordinal)

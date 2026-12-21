@@ -1,3 +1,6 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Collections;
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,9 +11,8 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 
-namespace DreadsMashedPatch.PropertyHandlers.LeveledNpc
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.LeveledNpc
 {
     public class EntriesHandler : AbstractListPropertyHandler<ILeveledNpcEntryGetter>
     {

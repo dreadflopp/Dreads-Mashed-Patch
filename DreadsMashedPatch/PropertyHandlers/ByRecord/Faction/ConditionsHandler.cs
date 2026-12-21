@@ -2,7 +2,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Faction
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Faction
 {
     public class ConditionsHandler : AbstractConditionsHandler<IFactionGetter, IFaction>
     {

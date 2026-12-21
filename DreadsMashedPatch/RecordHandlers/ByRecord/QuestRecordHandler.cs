@@ -1,3 +1,6 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Collections;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
@@ -6,14 +9,13 @@ using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.Quest;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Quest;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using System.Collections.Generic;
 using System;
 using System.Linq;
 
-namespace DreadsMashedPatch.RecordHandlers;
+namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 
 // Stages, objectives, aliases, fragments, conditions and event data cross-reference one another.
 // Structural changes therefore select a complete QUEST graph. QuestFormVersion is cpIgnore in xEdit;

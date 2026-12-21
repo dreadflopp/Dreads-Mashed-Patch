@@ -1,9 +1,9 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using DreadsMashedPatch.AssetForwarding;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.TextureSet;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.TextureSet;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using Mutagen.Bethesda.Skyrim;
 

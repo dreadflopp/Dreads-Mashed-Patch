@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Settings;
 using Mutagen.Bethesda;
 using DreadsMashedPatch.App.Services;
 using System.ComponentModel;

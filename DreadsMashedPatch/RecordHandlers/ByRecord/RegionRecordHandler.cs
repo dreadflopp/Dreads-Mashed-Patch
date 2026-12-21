@@ -1,3 +1,5 @@
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -7,13 +9,12 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
-using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.Region;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Region;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 
-namespace DreadsMashedPatch.RecordHandlers;
+namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 
 // Areas are one ordered polygon array. Typed copies convert overlay point lists, and equality
 // follows xEdit's normalization of reversed polygon directions.

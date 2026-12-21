@@ -1,7 +1,7 @@
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Furniture
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Furniture
 {
     public class DestructibleHandler : AbstractDestructibleHandler<IFurnitureGetter, IFurniture>
     {

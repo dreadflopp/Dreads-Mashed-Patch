@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Settings;
+
 namespace DreadsMashedPatch.App.ViewModels;
 
 public sealed class VirtualMasterRuleViewModel : BindableBase

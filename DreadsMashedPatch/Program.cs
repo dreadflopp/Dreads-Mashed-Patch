@@ -1,3 +1,6 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Output;
+using DreadsMashedPatch.Settings;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
@@ -9,11 +12,7 @@ using System.Linq;
 using System.Collections.Generic;
 using Noggog;
 using Mutagen.Bethesda.Plugins.Cache;
-using DreadsMashedPatch.RecordHandlers;
-using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.FormList;
-using DreadsMashedPatch.Contexts;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda.Plugins.Aspects;
 using Loqui;
 

@@ -1,17 +1,18 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins;
-using DreadsMashedPatch.PropertyHandlers.Npc;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Npc;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using System;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // Race, Female, weight and skin stay with the face to preserve its interpretation.
     // Height, HairColor and OppositeGenderAnims have separate owners; their setters must preserve face fields.

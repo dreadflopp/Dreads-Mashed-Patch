@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
@@ -6,11 +7,11 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.ArmorAddon;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.ArmorAddon;
 using DreadsMashedPatch.PropertyHandlers.General;
 using System;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // Each gender selects a complete first/third-person mesh package with its weight-slider bit.
     // Typed model comparison includes filename/Data semantics; skin/swap links have separate ownership.

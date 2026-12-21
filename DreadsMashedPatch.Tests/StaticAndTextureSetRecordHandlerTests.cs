@@ -1,14 +1,15 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.TextureSet;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.TextureSet;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Skyrim.Assets;
 using Xunit;
-using StaticFlagsHandler = DreadsMashedPatch.PropertyHandlers.Static.FlagsHandler;
-using StaticLodHandler = DreadsMashedPatch.PropertyHandlers.Static.LodHandler;
-using TextureSetFlagsHandler = DreadsMashedPatch.PropertyHandlers.TextureSet.FlagsHandler;
+using StaticFlagsHandler = DreadsMashedPatch.PropertyHandlers.ByRecord.Static.FlagsHandler;
+using StaticLodHandler = DreadsMashedPatch.PropertyHandlers.ByRecord.Static.LodHandler;
+using TextureSetFlagsHandler = DreadsMashedPatch.PropertyHandlers.ByRecord.TextureSet.FlagsHandler;
 
 namespace DreadsMashedPatch.Tests;
 

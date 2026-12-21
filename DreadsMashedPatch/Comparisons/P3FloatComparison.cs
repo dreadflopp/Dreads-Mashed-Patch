@@ -1,6 +1,6 @@
 using Noggog;
 
-namespace DreadsMashedPatch;
+namespace DreadsMashedPatch.Comparisons;
 
 public static class P3FloatComparison
 {

@@ -1,16 +1,17 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using Noggog;
-using DreadsMashedPatch.PropertyHandlers.LeveledItem;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.LeveledItem;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using System;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // OwnerTarget generated copies preserve the owner union, including UntypedOwner.
     public class LeveledItemRecordHandler : AbstractRecordHandler

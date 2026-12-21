@@ -1,14 +1,15 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
-using DreadsMashedPatch;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.Contexts;
-using DreadsMashedPatch.Contexts.Interfaces;
 
-namespace DreadsMashedPatch.PropertyHandlers.DialogResponse
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.DialogResponse
 {
     public class ResponsesHandler : AbstractListPropertyHandler<IDialogResponseGetter>
     {

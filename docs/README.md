@@ -9,6 +9,7 @@ source code and executable tests determine actual behavior.
 
 | Task | Read |
 |---|---|
+| Deferred maintenance | [TODO](TODO.md) |
 | Architecture, handler choice, source comments, copying, errors, validation | [Development guide](DEVELOPMENT.md) |
 | COED faction-rank workaround, Synthesis import limits and removal conditions | [Import workaround](DEVELOPMENT.md#coed-faction-rank-import-workaround) |
 | Record dispatch, supported and dormant variants | [Interface mapping](record-code-interface-mapping.md), [record inventory](record-patching/INVENTORY.md) |

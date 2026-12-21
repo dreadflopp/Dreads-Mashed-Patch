@@ -2,7 +2,7 @@ using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.Npc
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Npc
 {
     public class ItemHandler : AbstractInventoryItemsHandler<INpcGetter, INpc>
     {

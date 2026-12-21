@@ -1,14 +1,15 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Skyrim.Assets;
 
-namespace DreadsMashedPatch.PropertyHandlers.Weather
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Weather
 {
     public class CloudTexturesHandler : AbstractPropertyHandler<IReadOnlyList<IAssetLinkGetter<SkyrimTextureAssetType>?>>
     {

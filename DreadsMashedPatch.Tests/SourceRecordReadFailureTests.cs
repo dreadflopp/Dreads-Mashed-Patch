@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Diagnostics;
 using System.Buffers.Binary;
 using System.Reflection;
 using System.Text;
 using DreadsMashedPatch.App.Models;
 using DreadsMashedPatch.App.Services;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;

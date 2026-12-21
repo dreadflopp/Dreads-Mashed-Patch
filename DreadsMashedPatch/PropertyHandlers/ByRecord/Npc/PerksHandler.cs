@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,9 +10,8 @@ using Mutagen.Bethesda.Synthesis;
 using Noggog;
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.PropertyHandlers.Npc
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Npc
 {
     public class PerksHandler : AbstractListPropertyHandler<IPerkPlacementGetter>
     {

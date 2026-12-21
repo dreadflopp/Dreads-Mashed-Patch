@@ -1,5 +1,6 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.AssetForwarding;
-using DreadsMashedPatch;
 using System.Collections;
 using System.Text.Json;
 using System.Text.Json.Serialization;

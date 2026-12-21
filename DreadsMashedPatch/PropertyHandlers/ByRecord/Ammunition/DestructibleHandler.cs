@@ -1,7 +1,7 @@
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Ammunition
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Ammunition
 {
     public class DestructibleHandler : AbstractDestructibleHandler<IAmmunitionGetter, IAmmunition>
     {

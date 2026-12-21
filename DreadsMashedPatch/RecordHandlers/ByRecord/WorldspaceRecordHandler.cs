@@ -1,3 +1,5 @@
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
@@ -5,11 +7,11 @@ using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Plugins.Cache;
 using Noggog;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Worldspace;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Worldspace;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // Parent inheritance and fixed-dimension controls establish complete-record ownership boundaries;
     // null local values must not combine with incompatible inheritance flags. MaxHeight is generated/no-copy,

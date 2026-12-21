@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -5,7 +7,7 @@ using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Race
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Race
 {
     public class RaceBipedObjectNamesHandler : AbstractPropertyHandler<IReadOnlyDictionary<BipedObject, string>>
     {

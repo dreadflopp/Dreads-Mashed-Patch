@@ -1,3 +1,7 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Collections;
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -7,14 +11,13 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
-using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.Weather;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Weather;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using Noggog;
 
-namespace DreadsMashedPatch.RecordHandlers;
+namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 
 // Sounds uses declaration position: xEdit specifies wbRArray without a StructSK key.
 // Generated aggregate copies preserve indexed TimeOfDay members without reflecting over indexers.

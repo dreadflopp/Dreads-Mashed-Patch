@@ -1,9 +1,9 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Water;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Water;
 
 /// <summary>Disjoint damage/rendering ownership. Approved masked handlers compare and
 /// copy bits; zero clears retain destination presence and other/unknown bits.</summary>

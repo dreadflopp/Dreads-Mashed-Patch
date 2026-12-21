@@ -1,9 +1,10 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using System.Collections.Generic;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.DefaultObjectManager
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.DefaultObjectManager
 {
     public class ObjectsHandler : AbstractListPropertyHandler<IDefaultObjectGetter>
     {

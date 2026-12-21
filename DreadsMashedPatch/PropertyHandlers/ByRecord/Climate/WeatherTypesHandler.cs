@@ -1,8 +1,9 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using System.Collections.Generic;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Climate
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Climate
 {
     public class WeatherTypesHandler : AbstractListPropertyHandler<IWeatherTypeGetter>
     {

@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using System.Drawing;
 using Mutagen.Bethesda;
@@ -6,11 +7,11 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.CollisionLayer;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.CollisionLayer;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     public class CollisionLayerRecordHandler : AbstractRecordHandler
     {

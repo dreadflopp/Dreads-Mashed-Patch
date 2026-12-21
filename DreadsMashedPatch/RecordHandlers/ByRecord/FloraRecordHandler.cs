@@ -1,16 +1,17 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
-using DreadsMashedPatch.PropertyHandlers.Flora;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Flora;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using Noggog;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     public class FloraRecordHandler : AbstractRecordHandler
     {

@@ -1,10 +1,12 @@
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.Region;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Region;
 
 /// <summary>Region entry structure is ordinary data; inherited icons and audio selectors have separate owners.</summary>
 public static class RegionDataHandlers

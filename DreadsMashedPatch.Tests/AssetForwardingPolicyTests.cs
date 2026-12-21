@@ -1,7 +1,8 @@
+using DreadsMashedPatch.Settings;
 using System.Text.Json;
 using DreadsMashedPatch.AssetForwarding;
 using DreadsMashedPatch.Enums;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -170,7 +171,7 @@ public sealed partial class AssetForwardingPolicyTests : IDisposable
                 return key switch
                 {
                     "FlareDefinition" => new[] { "Sprites" },
-                    "TextureDefinition" => typeof(DreadsMashedPatch.PropertyHandlers.TextureSet.TextureDefinition).GetProperties().Select(p => p.Name),
+                    "TextureDefinition" => typeof(DreadsMashedPatch.PropertyHandlers.ByRecord.TextureSet.TextureDefinition).GetProperties().Select(p => p.Name),
                     "MuzzleFlashBehavior" => new[] { "MuzzleFlashModel" },
                     "ModelAndBounds" => new[] { "Model", "ObjectBounds" },
                     "WorldModelAndBounds" => new[] { "WorldModel", "ObjectBounds" },
@@ -505,7 +506,7 @@ public sealed partial class AssetForwardingPolicyTests : IDisposable
         stream.Position = 0;
         using var overlay = SkyrimMod.CreateFromBinaryOverlay(stream, SkyrimRelease.SkyrimSE, Patch);
         var saved = Assert.Single(overlay.Eyes);
-        var handler = new DreadsMashedPatch.PropertyHandlers.Eyes.IconHandler();
+        var handler = new DreadsMashedPatch.PropertyHandlers.ByRecord.Eyes.IconHandler();
         Assert.True(handler.AreValuesEqual(handler.GetValue(earlier), handler.GetValue(saved)));
     }
 
@@ -560,7 +561,7 @@ public sealed partial class AssetForwardingPolicyTests : IDisposable
         };
         var values = handler.PropertyHandlers.Keys.Where(key => key.StartsWith("HeadData.") && key != "HeadData.Presence")
             .ToDictionary(key => key, key => handler.PropertyHandlers[key].GetValue(source));
-        values["HeadData.Presence"] = new DreadsMashedPatch.PropertyHandlers.Race.RaceHeadDataPresence(false, false, false);
+        values["HeadData.Presence"] = new DreadsMashedPatch.PropertyHandlers.ByRecord.Race.RaceHeadDataPresence(false, false, false);
         if (reverse) values = values.Reverse().ToDictionary(pair => pair.Key, pair => pair.Value);
         handler.ApplyForwardedProperties(source, values);
         Assert.Null(source.HeadData);

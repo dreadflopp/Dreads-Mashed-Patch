@@ -1,9 +1,9 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 
-namespace DreadsMashedPatch.PropertyHandlers.Static
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Static
 {
     public class LodHandler : AbstractPropertyHandler<ILodGetter?>
     {

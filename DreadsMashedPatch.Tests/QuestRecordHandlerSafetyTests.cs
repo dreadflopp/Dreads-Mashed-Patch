@@ -1,6 +1,6 @@
-using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.Quest;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Quest;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;

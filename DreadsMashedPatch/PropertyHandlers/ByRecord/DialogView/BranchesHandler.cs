@@ -1,9 +1,10 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using System.Collections.Generic;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.DialogView
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.DialogView
 {
     public class BranchesHandler : AbstractListPropertyHandler<IFormLinkGetter<IDialogBranchGetter>>
     {

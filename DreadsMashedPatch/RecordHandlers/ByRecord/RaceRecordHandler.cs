@@ -1,3 +1,7 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Collections;
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using System.Collections.Generic;
 using Mutagen.Bethesda;
@@ -7,13 +11,12 @@ using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
-using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.Race;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Race;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 
-namespace DreadsMashedPatch.RecordHandlers;
+namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 
 // Head shape keeps parts/morph definitions and clamps together; tint count travels with both lists.
 // Parent/gender presence gates child writes, and typed masked copies preserve sibling selections.

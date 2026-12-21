@@ -3,7 +3,7 @@ using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Mutagen.Bethesda.Skyrim;
 using Shader = Mutagen.Bethesda.Skyrim.EffectShader;
 
-namespace DreadsMashedPatch.PropertyHandlers.EffectShader;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.EffectShader;
 
 /// <summary>Texture coordinates/atlas indices travel with images; effect tuning remains ordinary DATA.</summary>
 public static class EffectShaderDataHandlers

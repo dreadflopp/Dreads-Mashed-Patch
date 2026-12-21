@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -5,7 +6,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Npc
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Npc
 {
     public class PlayerSkillsSkillValuesHandler : AbstractPropertyHandler<IReadOnlyDictionary<Skill, byte>>
     {

@@ -1,10 +1,12 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Helpers;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.HeadPart;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.HeadPart;
 
 public sealed record HeadPartMeshValue(IHeadPartGetter Snapshot, Mutagen.Bethesda.Skyrim.HeadPart.Flag Flags);
 

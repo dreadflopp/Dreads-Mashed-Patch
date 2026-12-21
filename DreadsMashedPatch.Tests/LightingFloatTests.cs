@@ -1,5 +1,5 @@
-using DreadsMashedPatch.PropertyHandlers.Cell;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Cell;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;

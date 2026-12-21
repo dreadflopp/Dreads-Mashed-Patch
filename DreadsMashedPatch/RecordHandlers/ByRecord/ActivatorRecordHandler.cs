@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System.Drawing;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Skyrim;
@@ -6,10 +7,10 @@ using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Plugins.Cache;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.Activator;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Activator;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     public class ActivatorRecordHandler : AbstractRecordHandler
     {

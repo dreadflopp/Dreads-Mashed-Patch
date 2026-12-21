@@ -1,8 +1,8 @@
-using DreadsMashedPatch.PropertyHandlers.General;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.IdleMarker;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.IdleMarker;
 
 /// <summary>Approved masked flag copying with the same absent-zero normalization as water flags.</summary>
 public sealed class FlagsHandler() : SimpleReflectionFlagPropertyHandler<Mutagen.Bethesda.Skyrim.IdleMarker.Flag,

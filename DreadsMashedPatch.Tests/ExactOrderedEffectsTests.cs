@@ -1,10 +1,11 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Xunit;
-using ObjectEffectEffectsHandler = DreadsMashedPatch.PropertyHandlers.ObjectEffect.EffectsHandler;
+using ObjectEffectEffectsHandler = DreadsMashedPatch.PropertyHandlers.ByRecord.ObjectEffect.EffectsHandler;
 
 namespace DreadsMashedPatch.Tests;
 

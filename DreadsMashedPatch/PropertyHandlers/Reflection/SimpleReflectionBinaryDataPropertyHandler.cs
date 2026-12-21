@@ -1,12 +1,12 @@
+using DreadsMashedPatch.Diagnostics;
 using System;
 using System.Linq;
 using System.Reflection;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.General
+namespace DreadsMashedPatch.PropertyHandlers.Reflection
 {
     /// <summary>
     /// Copies binary slice properties through detached byte arrays, preserving optional presence.

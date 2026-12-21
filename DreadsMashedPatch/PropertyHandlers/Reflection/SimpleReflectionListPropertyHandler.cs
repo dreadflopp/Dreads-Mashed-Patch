@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,10 +8,9 @@ using System.Reflection;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.General
+namespace DreadsMashedPatch.PropertyHandlers.Reflection
 {
     /// <summary>
     /// Supports strings and FormLinks with explicitly classified list semantics; links compare by FormKey.

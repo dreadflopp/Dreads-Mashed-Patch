@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Settings;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;

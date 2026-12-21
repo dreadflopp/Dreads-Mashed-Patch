@@ -2,7 +2,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Weapon
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Weapon
 {
     public class VirtualMachineAdapterHandler : AbstractVirtualMachineAdapterHandler<IWeaponGetter, IWeapon, IVirtualMachineAdapterGetter, VirtualMachineAdapter>
     {

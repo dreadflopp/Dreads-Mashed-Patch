@@ -1,8 +1,9 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Race;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Race;
 
 /// <summary>
 /// Treats the seven physical RACE skill-boost slots as the sorted keyed array

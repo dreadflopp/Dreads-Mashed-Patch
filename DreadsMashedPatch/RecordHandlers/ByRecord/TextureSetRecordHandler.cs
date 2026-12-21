@@ -1,3 +1,5 @@
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
@@ -5,10 +7,10 @@ using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Plugins.Cache;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.TextureSet;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.TextureSet;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // TX00-TX07 and DNAM define one authored texture set; DNAM changes channel interpretation.
     // The nullable flag handler owns DNAM presence/bits. DODT remains a separate complete decal value.

@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.Worldspace;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Worldspace;
 
 public sealed record WorldspaceMapOffsetValue(float Scale, P3Float CellOffset);
 

@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Comparisons;
 using System.Globalization;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Impact;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Impact;
 
 public readonly record struct ImpactDecalBounds(
     float MinWidth,

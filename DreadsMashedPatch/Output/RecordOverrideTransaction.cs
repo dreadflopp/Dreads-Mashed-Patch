@@ -4,7 +4,7 @@ using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch;
+namespace DreadsMashedPatch.Output;
 
 /// <summary>
 /// Mutagen context insertion and property application run against isolated output ancestry.

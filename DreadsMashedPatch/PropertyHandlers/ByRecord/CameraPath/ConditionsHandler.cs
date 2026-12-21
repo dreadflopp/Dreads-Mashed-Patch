@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.CameraPath
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.CameraPath
 {
     public class ConditionsHandler : AbstractConditionsHandler<ICameraPathGetter, ICameraPath>
     {

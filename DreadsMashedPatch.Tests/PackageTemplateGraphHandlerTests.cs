@@ -1,6 +1,7 @@
+using DreadsMashedPatch.Diagnostics;
 using System.Text;
-using DreadsMashedPatch.PropertyHandlers.Package;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Package;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;

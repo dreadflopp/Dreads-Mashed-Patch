@@ -3,7 +3,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.MiscItem
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.MiscItem
 {
     public class DestructibleHandler : AbstractDestructibleHandler<IMiscItemGetter, IMiscItem>
     {

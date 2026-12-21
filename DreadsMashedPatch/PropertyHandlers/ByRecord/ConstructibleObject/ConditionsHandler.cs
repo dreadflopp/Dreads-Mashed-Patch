@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.ConstructibleObject
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.ConstructibleObject
 {
     public class ConditionsHandler : AbstractConditionsHandler<IConstructibleObjectGetter, IConstructibleObject>
     {

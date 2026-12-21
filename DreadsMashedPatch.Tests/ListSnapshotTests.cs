@@ -7,7 +7,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
 using Noggog;
 using Xunit;
-using ContainerItemHandler = DreadsMashedPatch.PropertyHandlers.Container.ItemHandler;
+using ContainerItemHandler = DreadsMashedPatch.PropertyHandlers.ByRecord.Container.ItemHandler;
 
 namespace DreadsMashedPatch.Tests;
 

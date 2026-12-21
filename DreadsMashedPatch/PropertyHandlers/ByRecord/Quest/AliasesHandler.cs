@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Comparisons;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
@@ -8,7 +10,7 @@ using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.Contexts;
 using System.Linq;
 
-namespace DreadsMashedPatch.PropertyHandlers.Quest
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Quest
 {
     public class AliasesHandler : AbstractListPropertyHandler<IQuestAliasGetter>
     {

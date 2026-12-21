@@ -5,8 +5,8 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Skyrim.Assets;
 using Noggog;
 using Xunit;
-using CloudModelHandler = DreadsMashedPatch.PropertyHandlers.Worldspace.CloudModelHandler;
-using ScopeModelHandler = DreadsMashedPatch.PropertyHandlers.Weapon.ScopeModelHandler;
+using CloudModelHandler = DreadsMashedPatch.PropertyHandlers.ByRecord.Worldspace.CloudModelHandler;
+using ScopeModelHandler = DreadsMashedPatch.PropertyHandlers.ByRecord.Weapon.ScopeModelHandler;
 
 namespace DreadsMashedPatch.Tests;
 

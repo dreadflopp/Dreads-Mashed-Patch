@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Worldspace;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Worldspace;
 
 public sealed record WorldspaceLodDataValue(FormKey Water, float? Height);
 

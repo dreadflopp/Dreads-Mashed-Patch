@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using System.Drawing;
 using Mutagen.Bethesda;
@@ -10,7 +11,7 @@ using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // Added/Static/Removed collections are bookkeeping, not independent semantic conflicts.
     public class LocationRecordHandler : AbstractRecordHandler

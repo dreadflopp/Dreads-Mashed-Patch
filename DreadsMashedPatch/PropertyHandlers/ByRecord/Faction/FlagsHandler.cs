@@ -1,10 +1,10 @@
+using DreadsMashedPatch.Diagnostics;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.PropertyHandlers.Faction
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Faction
 {
     public class FlagsHandler : AbstractFlagPropertyHandler<Mutagen.Bethesda.Skyrim.Faction.FactionFlag>
     {

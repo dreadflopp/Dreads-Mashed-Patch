@@ -1,7 +1,7 @@
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.AlchemicalApparatus
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.AlchemicalApparatus
 {
     public class IconsHandler : AbstractIconsHandler<IAlchemicalApparatusGetter, IAlchemicalApparatus>
     {

@@ -1,8 +1,9 @@
+using DreadsMashedPatch.Diagnostics;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Npc
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Npc
 {
     public class PlayerSkillsFarAwayModelDistanceHandler : AbstractPropertyHandler<float>
     {

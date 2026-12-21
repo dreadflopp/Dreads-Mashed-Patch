@@ -1,7 +1,7 @@
-using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.Impact;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Impact;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;

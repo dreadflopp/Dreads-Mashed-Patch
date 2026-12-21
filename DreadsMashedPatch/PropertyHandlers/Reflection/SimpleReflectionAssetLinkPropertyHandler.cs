@@ -1,9 +1,10 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Assets;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Records;
 
-namespace DreadsMashedPatch.PropertyHandlers.General;
+namespace DreadsMashedPatch.PropertyHandlers.Reflection;
 
 /// <summary>
 /// Reflection-backed scalar asset property that converts getter overlays to the

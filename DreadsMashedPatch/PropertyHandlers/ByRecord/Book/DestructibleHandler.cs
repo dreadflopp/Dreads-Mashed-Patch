@@ -1,7 +1,7 @@
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Book
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Book
 {
     public class DestructibleHandler : AbstractDestructibleHandler<IBookGetter, IBook>
     {

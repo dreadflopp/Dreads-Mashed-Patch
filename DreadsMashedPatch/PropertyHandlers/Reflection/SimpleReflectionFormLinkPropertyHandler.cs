@@ -1,11 +1,11 @@
+using DreadsMashedPatch.Diagnostics;
 using System;
 using System.Reflection;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.PropertyHandlers.General
+namespace DreadsMashedPatch.PropertyHandlers.Reflection
 {
     /// <summary>
     /// Forwards FormLink and FormLinkNullable properties by FormKey. Nullable absence is distinct

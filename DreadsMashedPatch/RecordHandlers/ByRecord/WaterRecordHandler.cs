@@ -1,4 +1,5 @@
-using DreadsMashedPatch.PropertyHandlers.Water;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Water;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -9,13 +10,12 @@ using Mutagen.Bethesda.Skyrim.Assets;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
-using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using Noggog;
 
-namespace DreadsMashedPatch.RecordHandlers;
+namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 
 // Damage/rendering flags own disjoint masks and retain destination nullable presence.
 // Flow texture includes flowmap interpretation; each noise texture travels with its UV parameters.

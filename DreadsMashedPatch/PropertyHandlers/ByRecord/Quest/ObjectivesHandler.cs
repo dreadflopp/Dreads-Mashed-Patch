@@ -1,3 +1,6 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Comparisons;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins;
@@ -5,12 +8,11 @@ using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Strings;
 using Mutagen.Bethesda.Synthesis;
-using DreadsMashedPatch;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.Contexts;
 using System.Linq;
 
-namespace DreadsMashedPatch.PropertyHandlers.Quest
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Quest
 {
     public class ObjectivesHandler : AbstractListPropertyHandler<IQuestObjectiveGetter>
     {

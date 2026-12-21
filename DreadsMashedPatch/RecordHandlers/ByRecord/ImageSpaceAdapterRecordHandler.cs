@@ -6,11 +6,11 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
 using Noggog;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.ImageSpaceAdapter;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.ImageSpaceAdapter;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // Curves and Mult/Add pairs are atomic: merging keyframes can invent curves and invalidate
     // DNAM-derived counts. Unknown keyframe collections do not participate in conflict resolution.

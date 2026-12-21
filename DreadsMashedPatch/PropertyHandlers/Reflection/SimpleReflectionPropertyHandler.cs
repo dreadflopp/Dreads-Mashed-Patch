@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.Diagnostics;
 using System;
 using System.Reflection;
 using System.Linq;
@@ -5,7 +7,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.General
+namespace DreadsMashedPatch.PropertyHandlers.Reflection
 {
     /// <summary>
     /// Forwards value types and plain strings; complex references require a deep-copy handler.

@@ -3,7 +3,7 @@
 using System.Diagnostics;
 using System.Reflection;
 using System.Text.Json;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
@@ -16,7 +16,7 @@ using Context = Mutagen.Bethesda.Plugins.Cache.IModContext<Mutagen.Bethesda.Skyr
 var original = ModKey.FromNameAndExtension("Source.esm");
 var patchKey = ModKey.FromNameAndExtension("Patch.esp");
 long sink = 0;
-var transaction = typeof(PlacedNpcRecordHandler).Assembly.GetType("DreadsMashedPatch.RecordOverrideTransaction")!;
+var transaction = typeof(PlacedNpcRecordHandler).Assembly.GetType("DreadsMashedPatch.Output.RecordOverrideTransaction")!;
 var commit = transaction.GetMethod("Apply", BindingFlags.Static | BindingFlags.Public)!
     .CreateDelegate<Action<Context, ISkyrimMod, Action<IMajorRecord>?>>();
 var findings = new List<object>();

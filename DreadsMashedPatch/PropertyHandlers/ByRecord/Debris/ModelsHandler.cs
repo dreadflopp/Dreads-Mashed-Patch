@@ -1,9 +1,9 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Debris;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Debris;
 
 /// <summary>
 /// DEBR model entries are one atomic ordered value. Generated DeepCopy preserves

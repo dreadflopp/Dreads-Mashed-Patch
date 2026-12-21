@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Comparisons;
 using Xunit;
 
 namespace DreadsMashedPatch.Tests;

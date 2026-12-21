@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Settings;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -8,7 +9,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
 
-namespace DreadsMashedPatch
+namespace DreadsMashedPatch.Diagnostics
 {
     public enum PatcherLogVerbosity
     {

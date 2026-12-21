@@ -1,10 +1,10 @@
+using DreadsMashedPatch.Comparisons;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Strings;
-using DreadsMashedPatch;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Weapon
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Weapon
 {
     public class DescriptionHandler : AbstractPropertyHandler<ITranslatedStringGetter?>
     {

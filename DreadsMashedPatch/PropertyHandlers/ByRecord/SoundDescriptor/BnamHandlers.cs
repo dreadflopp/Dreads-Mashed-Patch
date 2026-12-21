@@ -1,8 +1,9 @@
+using DreadsMashedPatch.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.SoundDescriptor;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.SoundDescriptor;
 
 public readonly record struct SoundDescriptorPitch(
     sbyte PercentFrequencyShift,

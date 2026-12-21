@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Race;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Race;
 
 public enum RaceHeadDataPart { Shape, Mesh, FaceTextures, Tints }
 

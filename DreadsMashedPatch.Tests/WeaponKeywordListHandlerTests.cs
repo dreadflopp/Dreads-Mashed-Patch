@@ -1,5 +1,5 @@
 using DreadsMashedPatch.Contexts;
-using DreadsMashedPatch.PropertyHandlers.Weapon;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Weapon;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;

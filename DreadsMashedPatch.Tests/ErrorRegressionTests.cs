@@ -1,8 +1,9 @@
-using DreadsMashedPatch.PropertyHandlers.Class;
+using DreadsMashedPatch.PropertyHandlers.Reflection;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Class;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.Landscape;
-using DreadsMashedPatch.PropertyHandlers.Perk;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Landscape;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Perk;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;

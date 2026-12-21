@@ -1,8 +1,9 @@
+using DreadsMashedPatch.Diagnostics;
 using DreadsMashedPatch.Enums;
 using DreadsMashedPatch.AssetForwarding;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch;
+namespace DreadsMashedPatch.Settings;
 
 public sealed class PatcherConfiguration
 {

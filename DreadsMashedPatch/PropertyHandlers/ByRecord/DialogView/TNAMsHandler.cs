@@ -4,7 +4,7 @@ using Mutagen.Bethesda.Skyrim;
 using Noggog;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.DialogView
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.DialogView
 {
     public class TNAMsHandler : AbstractPropertyHandler<List<ReadOnlyMemorySlice<byte>>?>
     {

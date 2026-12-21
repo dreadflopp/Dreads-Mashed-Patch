@@ -1,10 +1,11 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.Race;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Race;
 
 /// <summary>Uses the ordinary sorted FormLink-list policy for race head choices.</summary>
 public sealed class RaceHeadChoicesHandler<TTarget>(MaleFemaleGender gender, string fieldName,

@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.AssetForwarding;
 using System.Collections;
 using System.Text.Json;

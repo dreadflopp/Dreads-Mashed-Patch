@@ -1,6 +1,7 @@
+using DreadsMashedPatch.Diagnostics;
 using Mutagen.Bethesda.Plugins.Analysis;
 
-namespace DreadsMashedPatch;
+namespace DreadsMashedPatch.Output;
 
 /// <summary>Stages patch files inside the output folder so a failed build leaves the previous patch intact.</summary>
 public sealed class PatchOutputTransaction : IDisposable

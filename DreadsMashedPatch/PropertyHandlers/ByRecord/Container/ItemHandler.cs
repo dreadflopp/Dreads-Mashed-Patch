@@ -3,7 +3,7 @@ using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.Container
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Container
 {
     public class ItemHandler : AbstractInventoryItemsHandler<IContainerGetter, IContainer>
     {

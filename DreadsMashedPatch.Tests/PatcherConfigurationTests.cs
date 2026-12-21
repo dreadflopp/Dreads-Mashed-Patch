@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.Enums;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;

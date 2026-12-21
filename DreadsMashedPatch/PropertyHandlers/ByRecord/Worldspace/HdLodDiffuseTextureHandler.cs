@@ -4,9 +4,8 @@ using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim.Assets;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.PropertyHandlers.Worldspace
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Worldspace
 {
     public class HdLodDiffuseTextureHandler : AbstractPropertyHandler<AssetLinkGetter<SkyrimTextureAssetType>?>
     {
@@ -19,7 +18,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Worldspace
             {
                 if (value != null)
                 {
-                    worldspaceRecord.HdLodDiffuseTexture = new AssetLink<SkyrimTextureAssetType>(DreadsMashedPatch.PropertyHandlers.General.TexturePathHelper.Normalize(value));
+                    worldspaceRecord.HdLodDiffuseTexture = new AssetLink<SkyrimTextureAssetType>(DreadsMashedPatch.PropertyHandlers.Helpers.TexturePathHelper.Normalize(value));
                 }
                 else
                 {
@@ -42,7 +41,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Worldspace
         {
             if (value1 == null && value2 == null) return true;
             if (value1 == null || value2 == null) return false;
-            return DreadsMashedPatch.PropertyHandlers.General.TexturePathHelper.AreEqual(value1, value2);
+            return DreadsMashedPatch.PropertyHandlers.Helpers.TexturePathHelper.AreEqual(value1, value2);
         }
 
         public override string FormatValue(object? value)
@@ -52,7 +51,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Worldspace
                 return value?.ToString() ?? "null";
             }
 
-            return DreadsMashedPatch.PropertyHandlers.General.TexturePathHelper.Normalize(assetLink);
+            return DreadsMashedPatch.PropertyHandlers.Helpers.TexturePathHelper.Normalize(assetLink);
         }
     }
 }

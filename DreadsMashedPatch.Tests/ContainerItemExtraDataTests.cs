@@ -1,5 +1,6 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.Contexts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -11,8 +12,8 @@ using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Synthesis.CLI;
 using Noggog;
 using Xunit;
-using ContainerItemHandler = DreadsMashedPatch.PropertyHandlers.Container.ItemHandler;
-using NpcItemHandler = DreadsMashedPatch.PropertyHandlers.Npc.ItemHandler;
+using ContainerItemHandler = DreadsMashedPatch.PropertyHandlers.ByRecord.Container.ItemHandler;
+using NpcItemHandler = DreadsMashedPatch.PropertyHandlers.ByRecord.Npc.ItemHandler;
 
 namespace DreadsMashedPatch.Tests;
 

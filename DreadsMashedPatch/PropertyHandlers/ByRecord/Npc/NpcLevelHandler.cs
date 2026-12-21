@@ -2,7 +2,7 @@ using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Npc;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Npc;
 
 /// <summary>
 /// Handles the polymorphic NPC level union without reflecting through Configuration.

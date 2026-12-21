@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
@@ -8,7 +9,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.Package;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Package;
 
 /// <summary>
 /// The PACK template reference, template data and procedure tree are one

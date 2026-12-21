@@ -3,7 +3,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Weapon
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Weapon
 {
     public class CriticalEffectHandler : AbstractPropertyHandler<IFormLinkGetter<ISpellGetter>>
     {

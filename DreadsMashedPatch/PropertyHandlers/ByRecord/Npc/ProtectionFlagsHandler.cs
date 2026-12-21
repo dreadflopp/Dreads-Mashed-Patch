@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Settings;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
@@ -6,9 +8,8 @@ using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.Contexts.Interfaces;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.Enums;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.PropertyHandlers.Npc
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Npc
 {
     internal enum ProtectionMergeAction
     {

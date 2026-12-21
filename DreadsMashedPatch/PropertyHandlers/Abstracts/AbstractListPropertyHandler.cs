@@ -1,3 +1,6 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.Contexts.Interfaces;

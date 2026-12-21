@@ -1,12 +1,12 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.Diagnostics;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Strings;
-using DreadsMashedPatch;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.PropertyHandlers.Spell
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Spell
 {
     public class DescriptionHandler : AbstractPropertyHandler<ITranslatedStringGetter>
     {

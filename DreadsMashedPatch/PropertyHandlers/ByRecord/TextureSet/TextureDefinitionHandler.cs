@@ -4,7 +4,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Skyrim.Assets;
 
-namespace DreadsMashedPatch.PropertyHandlers.TextureSet;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.TextureSet;
 
 public sealed record TextureDefinition(
     AssetLinkGetter<SkyrimTextureAssetType>? Diffuse,

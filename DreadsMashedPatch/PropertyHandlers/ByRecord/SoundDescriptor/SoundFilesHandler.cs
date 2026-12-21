@@ -1,12 +1,13 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim.Assets;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 
-namespace DreadsMashedPatch.PropertyHandlers.SoundDescriptor
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.SoundDescriptor
 {
     public class SoundFilesHandler : AbstractListPropertyHandler<IAssetLinkGetter<SkyrimSoundAssetType>>
     {

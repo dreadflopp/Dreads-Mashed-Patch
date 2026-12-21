@@ -1,6 +1,5 @@
-using DreadsMashedPatch.PropertyHandlers.General;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.RecordHandlers;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -230,7 +229,7 @@ public sealed class SharedReferenceGroupTests : IDisposable
     }
 
     private static AbstractRecordHandler Handler(string kind) => (AbstractRecordHandler)System.Activator.CreateInstance(
-        typeof(Program).Assembly.GetType($"DreadsMashedPatch.RecordHandlers.{kind}RecordHandler")!)!;
+        typeof(PlacedObjectRecordHandler).Assembly.GetType($"{typeof(PlacedObjectRecordHandler).Namespace}.{kind}RecordHandler", throwOnError: true)!)!;
 
     private static ISkyrimMajorRecord New(string kind, bool empty = false)
     {

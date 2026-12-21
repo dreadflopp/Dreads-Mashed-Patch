@@ -1,10 +1,11 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.PropertyHandlers.Cell
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Cell
 {
     public class LightingHandler : AbstractPropertyHandler<ICellLightingGetter>, IDiagnosticDiffPropertyHandler
     {

@@ -1,5 +1,4 @@
-// Keep the public namespace for existing consumers.
-namespace DreadsMashedPatch.PropertyHandlers.Abstracts;
+namespace DreadsMashedPatch.PropertyHandlers.Collections;
 
 public enum ListSemantics
 {

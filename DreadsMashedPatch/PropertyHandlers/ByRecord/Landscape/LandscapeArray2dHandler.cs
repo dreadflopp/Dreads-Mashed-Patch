@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Diagnostics;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.Landscape;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Landscape;
 
 public sealed class LandscapeArray2dHandler : AbstractPropertyHandler<IReadOnlyArray2d<P3UInt8>>
 {

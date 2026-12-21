@@ -1,6 +1,7 @@
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -343,7 +344,7 @@ public sealed class ModelBoundsForwardingTests : IDisposable
 
     private static AbstractRecordHandler Handler(string type) =>
         (AbstractRecordHandler)System.Activator.CreateInstance(typeof(ArmorRecordHandler).Assembly
-            .GetType("DreadsMashedPatch.RecordHandlers." + type + "RecordHandler")!)!;
+            .GetType($"{typeof(ArmorRecordHandler).Namespace}.{type}RecordHandler", throwOnError: true)!)!;
 
     private static IMajorRecord NewRecord(string type)
     {

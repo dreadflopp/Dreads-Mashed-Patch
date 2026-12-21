@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace DreadsMashedPatch.PropertyHandlers.General;
+namespace DreadsMashedPatch.PropertyHandlers.Reflection;
 
 internal static class ReflectionPropertyResolver
 {

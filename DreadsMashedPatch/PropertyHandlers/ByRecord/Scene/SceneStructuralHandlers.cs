@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.General;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Scene;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Scene;
 
 public sealed class ScenePhasesHandler : AbstractPropertyHandler<List<IScenePhaseGetter>>
 {

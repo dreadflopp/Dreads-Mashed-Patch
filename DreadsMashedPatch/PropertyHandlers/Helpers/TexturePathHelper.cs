@@ -1,7 +1,7 @@
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim.Assets;
 
-namespace DreadsMashedPatch.PropertyHandlers.General
+namespace DreadsMashedPatch.PropertyHandlers.Helpers
 {
     internal static class TexturePathHelper
     {

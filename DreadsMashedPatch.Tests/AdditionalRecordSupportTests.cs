@@ -1,8 +1,9 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
+using DreadsMashedPatch.Settings;
 using System.Drawing;
-using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.LensFlare;
-using DreadsMashedPatch.PropertyHandlers.VolumetricLighting;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.LensFlare;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.VolumetricLighting;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Records;

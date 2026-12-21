@@ -1,13 +1,13 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim.Assets;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.Weapon
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Weapon
 {
     public class ScopeModelHandler : AbstractPropertyHandler<IModelGetter?>
     {

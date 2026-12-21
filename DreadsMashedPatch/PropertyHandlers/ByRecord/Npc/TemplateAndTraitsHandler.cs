@@ -1,11 +1,11 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Npc;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Npc;
 
 public sealed record NpcTemplateTraitsValue(IFormLinkNullableGetter<INpcSpawnGetter>? Template,
     NpcConfiguration.TemplateFlag Traits);

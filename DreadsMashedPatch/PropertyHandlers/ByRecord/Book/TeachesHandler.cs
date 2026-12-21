@@ -1,12 +1,12 @@
+using DreadsMashedPatch.Diagnostics;
 using System;
 using System.Linq;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.PropertyHandlers.Book
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Book
 {
     public class TeachesHandler : AbstractPropertyHandler<IBookTeachTargetGetter?>
     {

@@ -1,10 +1,11 @@
+using DreadsMashedPatch.Comparisons;
 using System.Collections;
 using System.Reflection;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 
-namespace DreadsMashedPatch.PropertyHandlers.General;
+namespace DreadsMashedPatch.PropertyHandlers.Reflection;
 
 /// <summary>
 /// Treats a form-link list as one complete value instead of merging individual entries.

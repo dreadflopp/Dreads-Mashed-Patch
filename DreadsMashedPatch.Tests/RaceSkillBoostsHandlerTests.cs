@@ -1,4 +1,4 @@
-using DreadsMashedPatch.PropertyHandlers.Race;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Race;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Xunit;
@@ -141,7 +141,7 @@ public sealed class RaceSkillBoostsHandlerTests
     [Fact]
     public void RaceRegistersOnlyTheGroupedSkillBoostHandler()
     {
-        var handlers = new DreadsMashedPatch.RecordHandlers.RaceRecordHandler().PropertyHandlers;
+        var handlers = new DreadsMashedPatch.RecordHandlers.ByRecord.RaceRecordHandler().PropertyHandlers;
 
         Assert.IsType<RaceSkillBoostsHandler>(handlers["SkillBoosts"]);
         Assert.DoesNotContain(Enumerable.Range(0, 7), index => handlers.ContainsKey($"SkillBoost{index}"));

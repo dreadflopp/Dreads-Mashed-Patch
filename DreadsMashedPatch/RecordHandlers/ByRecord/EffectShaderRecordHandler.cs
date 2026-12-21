@@ -3,13 +3,13 @@ using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
-using DreadsMashedPatch.PropertyHandlers.EffectShader;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.EffectShader;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using System;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // Texture coordinates/atlas indices travel with texture paths; effect tuning has separate ownership.
     // DATADataTypeState controls serializer layout and does not participate in conflict resolution.

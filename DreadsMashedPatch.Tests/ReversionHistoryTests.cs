@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.Enums;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;

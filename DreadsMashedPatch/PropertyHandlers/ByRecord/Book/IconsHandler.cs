@@ -3,7 +3,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Book
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Book
 {
     public class IconsHandler : AbstractIconsHandler<IBookGetter, IBook>
     {

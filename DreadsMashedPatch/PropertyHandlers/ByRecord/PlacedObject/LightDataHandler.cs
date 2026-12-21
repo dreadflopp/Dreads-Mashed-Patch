@@ -1,8 +1,9 @@
+using DreadsMashedPatch.Comparisons;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.PlacedObject
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.PlacedObject
 {
     /// <summary>
     /// Handles LightData on IPlacedObject as one object: any change in any value counts as a change.

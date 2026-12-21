@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Settings;
 using System.Text.Json;
 
 namespace DreadsMashedPatch.App.Services;

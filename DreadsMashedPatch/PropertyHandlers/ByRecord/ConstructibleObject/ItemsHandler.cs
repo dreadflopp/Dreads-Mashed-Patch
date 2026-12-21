@@ -1,9 +1,10 @@
-using DreadsMashedPatch.PropertyHandlers.General;
+using DreadsMashedPatch.PropertyHandlers.Collections;
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using System.Collections.Generic;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.ConstructibleObject
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.ConstructibleObject
 {
     public class ItemsHandler : AbstractListPropertyHandler<IContainerEntryGetter>
     {

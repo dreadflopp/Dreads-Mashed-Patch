@@ -1,8 +1,9 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.General;
+namespace DreadsMashedPatch.PropertyHandlers.Reflection;
 
 public sealed class SimpleReflectionIconsPropertyHandler<TRecord, TRecordGetter>
     : AbstractPropertyHandler<IIconsGetter?>

@@ -1,8 +1,9 @@
+using DreadsMashedPatch.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.ActorValueInformation
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.ActorValueInformation
 {
     public class PerkTreeHandler : AbstractPropertyHandler<IReadOnlyList<IActorValuePerkNodeGetter>>
     {

@@ -1,10 +1,11 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Comparisons;
 using System.Collections.Generic;
 using System.Linq;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Message
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Message
 {
     public class MenuButtonsHandler : AbstractListPropertyHandler<IMessageButtonGetter>
     {

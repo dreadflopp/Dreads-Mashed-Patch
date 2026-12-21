@@ -3,7 +3,7 @@ using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Quest;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Quest;
 
 /// <summary>
 /// Handles the script list on a quest VMAD. Name-only identity, complete-value

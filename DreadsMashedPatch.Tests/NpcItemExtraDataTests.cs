@@ -1,9 +1,9 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.Contexts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Xunit;
-using NpcItemHandler = DreadsMashedPatch.PropertyHandlers.Npc.ItemHandler;
+using NpcItemHandler = DreadsMashedPatch.PropertyHandlers.ByRecord.Npc.ItemHandler;
 
 namespace DreadsMashedPatch.Tests;
 

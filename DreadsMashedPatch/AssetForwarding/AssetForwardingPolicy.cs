@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.RecordHandlers;
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.Contexts.Interfaces;

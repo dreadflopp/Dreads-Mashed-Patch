@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.MusicTrack
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.MusicTrack
 {
     public class ConditionsHandler : AbstractConditionsHandler<IMusicTrackGetter, IMusicTrack>
     {

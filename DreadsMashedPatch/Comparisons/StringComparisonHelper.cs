@@ -1,4 +1,4 @@
-namespace DreadsMashedPatch
+namespace DreadsMashedPatch.Comparisons
 {
     public static class StringComparisonHelper
     {

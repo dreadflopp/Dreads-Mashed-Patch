@@ -1,8 +1,9 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Quest
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Quest
 {
     public class QuestScriptFragmentHandler : AbstractListPropertyHandler<IQuestScriptFragmentGetter>
     {

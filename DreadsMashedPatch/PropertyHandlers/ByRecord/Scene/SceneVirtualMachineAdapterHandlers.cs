@@ -3,7 +3,7 @@ using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Scene;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Scene;
 
 public sealed class SceneVirtualMachineAdapterPresenceHandler : AbstractPropertyHandler<bool>
 {

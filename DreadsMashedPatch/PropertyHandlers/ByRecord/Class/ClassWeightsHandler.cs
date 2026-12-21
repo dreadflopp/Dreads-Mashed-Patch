@@ -1,8 +1,9 @@
+using DreadsMashedPatch.Diagnostics;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Class;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Class;
 
 public sealed class ClassWeightsHandler<TKey> : AbstractPropertyHandler<IReadOnlyDictionary<TKey, byte>>
     where TKey : notnull

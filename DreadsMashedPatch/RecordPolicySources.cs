@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.Enums;
 using DreadsMashedPatch.PropertyHandlers.General;
 using Loqui;

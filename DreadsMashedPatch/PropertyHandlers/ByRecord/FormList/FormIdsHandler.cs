@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
@@ -9,7 +10,7 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 
-namespace DreadsMashedPatch.PropertyHandlers.FormList
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.FormList
 {
     public class FormIdsHandler : AbstractListPropertyHandler<IFormLinkGetter<ISkyrimMajorRecordGetter>>
     {

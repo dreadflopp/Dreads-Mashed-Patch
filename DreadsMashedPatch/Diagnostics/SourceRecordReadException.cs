@@ -1,7 +1,7 @@
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Exceptions;
 
-namespace DreadsMashedPatch;
+namespace DreadsMashedPatch.Diagnostics;
 
 /// <summary>A fatal source read failure; the original exception remains available in the diagnostic log.</summary>
 public sealed class SourceRecordReadException : Exception

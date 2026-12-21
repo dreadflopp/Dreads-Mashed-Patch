@@ -626,7 +626,7 @@ def queue(folder, tes):
             )
         ):
             group = "collection-site"
-        elif file in {"FloatComparison.cs", "P3FloatComparison.cs"}:
+        elif file in {"Comparisons/FloatComparison.cs", "Comparisons/P3FloatComparison.cs"}:
             group = "helper"
         elif file.endswith(("/LightingHandler.cs", "/AmbientColorsComparison.cs")):
             group = "lighting-site"

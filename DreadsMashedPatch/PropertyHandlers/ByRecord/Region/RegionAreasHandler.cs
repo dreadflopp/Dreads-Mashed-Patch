@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.Region;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Region;
 
 /// <summary>
 /// Treats the complete REGN Region Areas array atomically while comparing and

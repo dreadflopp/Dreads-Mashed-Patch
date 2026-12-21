@@ -1,5 +1,5 @@
+using DreadsMashedPatch.Settings;
 using System.Text.Json;
-using DreadsMashedPatch;
 using DreadsMashedPatch.AssetForwarding;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 

@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using System.Collections.Generic;
 using Mutagen.Bethesda;
@@ -8,9 +9,9 @@ using Mutagen.Bethesda.Plugins.Cache;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Tree;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Tree;
 
-namespace DreadsMashedPatch.RecordHandlers;
+namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 
 // One Trees selection keeps model/bounds, CNAM wind data, scripts and header flags together.
 // It defaults off; name, EDID and harvesting follow ordinary policies. CNAM includes the 32-byte

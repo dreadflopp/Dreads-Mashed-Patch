@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Diagnostics;
 using DreadsMashedPatch.PropertyHandlers.Policies;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.DialogResponse;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.DialogResponse;
 
 /// <summary>
 /// DIAL VMAD is forwarded atomically because its script fragments and scripts

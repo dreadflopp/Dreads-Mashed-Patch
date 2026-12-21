@@ -4,7 +4,7 @@ using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim.Assets;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.TextureSet
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.TextureSet
 {
     public class DiffuseHandler : AbstractPropertyHandler<AssetLinkGetter<SkyrimTextureAssetType>?>
     {
@@ -15,7 +15,7 @@ namespace DreadsMashedPatch.PropertyHandlers.TextureSet
             var tx = TryCastRecord<ITextureSet>(record, PropertyName);
             if (tx != null)
             {
-                tx.Diffuse = value == null ? null : new AssetLink<SkyrimTextureAssetType>(DreadsMashedPatch.PropertyHandlers.General.TexturePathHelper.Normalize(value));
+                tx.Diffuse = value == null ? null : new AssetLink<SkyrimTextureAssetType>(DreadsMashedPatch.PropertyHandlers.Helpers.TexturePathHelper.Normalize(value));
             }
         }
 
@@ -29,11 +29,11 @@ namespace DreadsMashedPatch.PropertyHandlers.TextureSet
         {
             if (value1 == null && value2 == null) return true;
             if (value1 == null || value2 == null) return false;
-            return DreadsMashedPatch.PropertyHandlers.General.TexturePathHelper.AreEqual(value1, value2);
+            return DreadsMashedPatch.PropertyHandlers.Helpers.TexturePathHelper.AreEqual(value1, value2);
         }
 
         public override string FormatValue(object? value) =>
-            value is AssetLinkGetter<SkyrimTextureAssetType> al ? DreadsMashedPatch.PropertyHandlers.General.TexturePathHelper.Normalize(al) : value?.ToString() ?? "null";
+            value is AssetLinkGetter<SkyrimTextureAssetType> al ? DreadsMashedPatch.PropertyHandlers.Helpers.TexturePathHelper.Normalize(al) : value?.ToString() ?? "null";
     }
 }
 

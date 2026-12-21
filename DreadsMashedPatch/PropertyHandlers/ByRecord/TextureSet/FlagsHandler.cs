@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.Contexts.Interfaces;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
@@ -7,7 +8,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
 using TextureSetFlag = Mutagen.Bethesda.Skyrim.TextureSet.Flag;
 
-namespace DreadsMashedPatch.PropertyHandlers.TextureSet;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.TextureSet;
 
 /// <summary>
 /// Resolves TXST's optional DNAM presence and each named flag bit independently.

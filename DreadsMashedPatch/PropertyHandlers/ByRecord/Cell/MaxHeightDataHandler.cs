@@ -1,13 +1,12 @@
+using DreadsMashedPatch.Diagnostics;
 using System;
 using System.Linq;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Noggog;
-using DreadsMashedPatch;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.PropertyHandlers.Cell
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Cell
 {
     public class MaxHeightDataHandler : AbstractPropertyHandler<ICellMaxHeightDataGetter?>
     {

@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Comparisons;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Noggog;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Cell
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Cell
 {
     public class WaterVelocityHandler : AbstractPropertyHandler<ICellWaterVelocityGetter?>
     {

@@ -1,10 +1,10 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Skyrim.Assets;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 
-namespace DreadsMashedPatch.PropertyHandlers.MusicTrack
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.MusicTrack
 {
     public class TrackAssetLinkHandler : AbstractPropertyHandler<AssetLinkGetter<SkyrimMusicAssetType>?>
     {

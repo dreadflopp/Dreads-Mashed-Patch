@@ -1,10 +1,11 @@
+using DreadsMashedPatch.Comparisons;
 using System.Drawing;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.ImageSpaceAdapter;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.ImageSpaceAdapter;
 
 public sealed record AnimationSettingsValue(bool Animatable, float Duration);
 

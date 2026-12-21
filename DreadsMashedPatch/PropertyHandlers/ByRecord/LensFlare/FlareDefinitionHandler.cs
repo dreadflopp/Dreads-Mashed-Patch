@@ -1,10 +1,11 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.LensFlare;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.LensFlare;
 
 public sealed record FlareDefinitionValue(
     float? ColorInfluence, float? FadeDistanceRadiusScale, IReadOnlyList<ILensFlareSpriteGetter>? Sprites);

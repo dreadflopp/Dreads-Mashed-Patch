@@ -1,5 +1,5 @@
-using DreadsMashedPatch.PropertyHandlers.ImageSpaceAdapter;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.ImageSpaceAdapter;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;

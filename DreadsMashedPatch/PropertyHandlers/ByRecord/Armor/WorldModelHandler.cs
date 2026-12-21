@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
-using DreadsMashedPatch.PropertyHandlers.General;
 
-namespace DreadsMashedPatch.PropertyHandlers.Armor
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Armor
 {
     /// <summary>
     /// Handles ARMO's gendered ArmorModel aggregate, including meshes only; icons have independent forwarding owners.

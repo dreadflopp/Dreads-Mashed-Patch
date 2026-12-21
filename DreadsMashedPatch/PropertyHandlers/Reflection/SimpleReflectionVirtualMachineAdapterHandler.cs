@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,7 +7,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.General
+namespace DreadsMashedPatch.PropertyHandlers.Reflection
 {
     /// <summary>
     /// Adapts a VMAD property to shared name-keyed script forwarding. Script writes preserve

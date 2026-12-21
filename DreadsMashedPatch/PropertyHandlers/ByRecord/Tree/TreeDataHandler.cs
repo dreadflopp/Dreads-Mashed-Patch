@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Tree;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Tree;
 
 public sealed record TreeDataValue(float TrunkFlexibility, float BranchFlexibility,
     byte[] Unknown, float LeafAmplitude, float LeafFrequency);

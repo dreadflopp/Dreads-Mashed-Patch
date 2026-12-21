@@ -1,4 +1,4 @@
-using DreadsMashedPatch.PropertyHandlers.EffectShader;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.EffectShader;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim;

@@ -56,7 +56,7 @@ try
         listings.Select(l => new LoadOrderListing(l.ModKey, l.Enabled)).ToArray(),
         order, cache, null!, patch, null, null, null, CancellationToken.None, null);
 #pragma warning restore CS0618
-    var validate = typeof(DreadsMashedPatch.Program).Assembly.GetType("DreadsMashedPatch.OutputPatchValidator")!
+    var validate = typeof(DreadsMashedPatch.Program).Assembly.GetType("DreadsMashedPatch.Output.OutputPatchValidator")!
         .GetMethod("Validate", BindingFlags.Static | BindingFlags.Public)!
         .CreateDelegate<Action<IPatcherState<ISkyrimMod, ISkyrimModGetter>>>();
     Measure("Current complete validator, fresh cache", () => validate(state));

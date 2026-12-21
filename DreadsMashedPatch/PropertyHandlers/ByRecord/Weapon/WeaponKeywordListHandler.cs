@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.PropertyHandlers.General;
 using Mutagen.Bethesda.Plugins;
@@ -6,7 +8,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
 
-namespace DreadsMashedPatch.PropertyHandlers.Weapon;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Weapon;
 
 /// <summary>
 /// Applies ordinary keyword forwarding, then treats a newly accepted, singular vanilla

@@ -2,7 +2,7 @@ using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Quest;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Quest;
 
 /// <summary>
 /// Tracks whether a quest VMAD exists independently from its mergeable contents.

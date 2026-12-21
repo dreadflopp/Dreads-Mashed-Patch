@@ -1,6 +1,7 @@
+using DreadsMashedPatch.Comparisons;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.General;
+namespace DreadsMashedPatch.PropertyHandlers.Comparisons;
 
 // Ordinary wbFloat members use the shared key. Generated masks retain the other
 // members, including versioning, links, lists and flags.

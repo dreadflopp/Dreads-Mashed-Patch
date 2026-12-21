@@ -1,9 +1,10 @@
+using DreadsMashedPatch.Comparisons;
 using System.Collections.Generic;
 using System.Linq;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.MusicTrack
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.MusicTrack
 {
     public class CuePointsHandler : AbstractPropertyHandler<List<float>?>
     {

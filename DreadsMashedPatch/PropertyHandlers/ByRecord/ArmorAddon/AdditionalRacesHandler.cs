@@ -1,12 +1,13 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.ArmorAddon
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.ArmorAddon
 {
     public class AdditionalRacesHandler : AbstractListPropertyHandler<IFormLinkGetter<IRaceGetter>>
     {

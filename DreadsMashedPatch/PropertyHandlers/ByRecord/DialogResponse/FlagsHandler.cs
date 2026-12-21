@@ -1,10 +1,11 @@
+using DreadsMashedPatch.Diagnostics;
 using System;
 using System.Linq;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.DialogResponse
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.DialogResponse
 {
     public class FlagsHandler : AbstractFlagPropertyHandler<DialogResponses.Flag>
     {

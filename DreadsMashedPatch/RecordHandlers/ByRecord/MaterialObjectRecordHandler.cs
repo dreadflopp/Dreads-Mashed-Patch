@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using System.Collections.Generic;
 using Mutagen.Bethesda;
@@ -9,10 +10,10 @@ using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Noggog;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.PropertyHandlers.MaterialObject;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.MaterialObject;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
-namespace DreadsMashedPatch.RecordHandlers;
+namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 
 // DATADataTypeState controls serializer layout and is not an independently forwarded field.
 public class MaterialObjectRecordHandler : AbstractRecordHandler

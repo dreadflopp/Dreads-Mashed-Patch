@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Diagnostics;
 using System.Collections;
 using System.Globalization;
 using System.Reflection;

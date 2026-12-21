@@ -1,7 +1,7 @@
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Spell;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Spell;
 
 public class EffectsHandler : AbstractEffectsHandler<ISpellGetter, ISpell>
 {

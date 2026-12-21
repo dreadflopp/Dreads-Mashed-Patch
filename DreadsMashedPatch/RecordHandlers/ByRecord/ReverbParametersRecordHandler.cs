@@ -7,10 +7,10 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.ReverbParameters;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.ReverbParameters;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 
-namespace DreadsMashedPatch.RecordHandlers;
+namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 
 // The packed DATA subrecord is one acoustically coupled preset, including its opaque byte.
 public class ReverbParametersRecordHandler : AbstractRecordHandler

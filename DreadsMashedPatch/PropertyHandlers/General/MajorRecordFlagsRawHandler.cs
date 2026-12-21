@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Settings;
 using System;
 using System.Collections.Generic;
 using System.Linq;

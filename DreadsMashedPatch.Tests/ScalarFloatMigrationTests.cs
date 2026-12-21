@@ -1,5 +1,5 @@
-using DreadsMashedPatch.RecordHandlers;
-using DreadsMashedPatch.PropertyHandlers.Worldspace;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Worldspace;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;

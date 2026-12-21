@@ -1,3 +1,6 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Settings;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
@@ -7,7 +10,6 @@ using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using DreadsMashedPatch.PropertyHandlers.Formatting;
 using DreadsMashedPatch.Contexts.Interfaces;
-using DreadsMashedPatch;
 using System.Runtime.InteropServices;
 
 namespace DreadsMashedPatch.PropertyHandlers.Abstracts

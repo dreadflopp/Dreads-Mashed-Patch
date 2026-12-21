@@ -1,10 +1,12 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Perk;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Perk;
 
 public sealed class EffectsHandler : AbstractListPropertyHandler<IAPerkEffectGetter>
 {

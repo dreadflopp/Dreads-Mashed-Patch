@@ -2,7 +2,7 @@ using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 
-namespace DreadsMashedPatch.PropertyHandlers.Armor;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Armor;
 
 // Uses the shared icon copy/path comparer; only the gendered surface is record-specific.
 public sealed class ArmorIconsHandler(MaleFemaleGender gender) : AbstractIconsHandler<IArmorGetter, IArmor>

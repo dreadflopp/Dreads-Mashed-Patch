@@ -1,4 +1,4 @@
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 
 namespace DreadsMashedPatch.AssetForwarding;
 

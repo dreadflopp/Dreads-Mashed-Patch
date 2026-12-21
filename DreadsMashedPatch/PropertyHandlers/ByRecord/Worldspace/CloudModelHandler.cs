@@ -1,13 +1,12 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.General;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.Worldspace
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Worldspace
 {
     public class CloudModelHandler : AbstractPropertyHandler<IModelGetter?>
     {

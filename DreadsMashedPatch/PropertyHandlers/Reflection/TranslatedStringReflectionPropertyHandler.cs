@@ -1,7 +1,7 @@
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Strings;
 
-namespace DreadsMashedPatch.PropertyHandlers.General;
+namespace DreadsMashedPatch.PropertyHandlers.Reflection;
 
 /// <summary>
 /// Copies localized strings through Mutagen's generated copy contract. This preserves

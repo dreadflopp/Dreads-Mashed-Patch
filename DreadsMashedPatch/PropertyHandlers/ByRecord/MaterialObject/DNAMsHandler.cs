@@ -4,7 +4,7 @@ using Mutagen.Bethesda.Skyrim;
 using Noggog;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.MaterialObject
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.MaterialObject
 {
     public class DNAMsHandler : AbstractPropertyHandler<List<ReadOnlyMemorySlice<byte>>?>
     {

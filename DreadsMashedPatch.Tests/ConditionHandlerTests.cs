@@ -1,7 +1,7 @@
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.PropertyHandlers.Comparisons;
-using DreadsMashedPatch.RecordHandlers;
-using DreadsMashedPatch.PropertyHandlers.ConstructibleObject;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.ConstructibleObject;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
@@ -53,7 +53,7 @@ public sealed class ConditionHandlerTests
         Assert.Equal(equal, quest["Objectives"].AreValuesEqual(Objectives(a), Objectives(b)));
     }
 
-    private sealed class EffectProbe : DreadsMashedPatch.PropertyHandlers.Spell.EffectsHandler
+    private sealed class EffectProbe : DreadsMashedPatch.PropertyHandlers.ByRecord.Spell.EffectsHandler
     {
         public void Apply(ListPropertyValueContext<IEffectGetter> selected, Effect incoming) =>
             ReplacePayload(selected, incoming, selected.Value, "Later.esp", _ => true);

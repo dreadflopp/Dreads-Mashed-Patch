@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Diagnostics;
 using System.Collections;
 using Loqui;
 using Mutagen.Bethesda;
@@ -7,7 +8,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
 
-namespace DreadsMashedPatch;
+namespace DreadsMashedPatch.Output;
 
 /// <summary>Validates output overrides, including the scoped COED rank import workaround; never changes source records.</summary>
 internal sealed class OutputPatchValidator

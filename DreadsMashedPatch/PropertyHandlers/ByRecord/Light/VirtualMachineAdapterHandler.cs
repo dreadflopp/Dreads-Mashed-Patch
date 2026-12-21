@@ -3,7 +3,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Light
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Light
 {
     public class VirtualMachineAdapterHandler : AbstractVirtualMachineAdapterHandler<ILightGetter, Mutagen.Bethesda.Skyrim.Light, IVirtualMachineAdapterGetter, VirtualMachineAdapter>
     {

@@ -1,6 +1,8 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.Contexts;
-using DreadsMashedPatch.PropertyHandlers.Npc;
-using DreadsMashedPatch.RecordHandlers;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Npc;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;

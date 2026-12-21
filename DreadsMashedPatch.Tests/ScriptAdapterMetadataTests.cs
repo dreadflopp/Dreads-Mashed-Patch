@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using Mutagen.Bethesda;

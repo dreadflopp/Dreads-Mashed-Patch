@@ -1,8 +1,9 @@
+using DreadsMashedPatch.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.VolumetricLighting;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.VolumetricLighting;
 
 // Following ReverbDataHandler: one immutable snapshot for the complete authored preset.
 public sealed record LightingPresetValue(

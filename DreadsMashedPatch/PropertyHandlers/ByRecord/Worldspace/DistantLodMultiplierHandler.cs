@@ -2,7 +2,7 @@ using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Worldspace;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Worldspace;
 
 /// <summary>
 /// Treats absent WRLD NAMA as xEdit's semantic default of 1.0 and always writes

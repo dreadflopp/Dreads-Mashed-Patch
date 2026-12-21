@@ -1,10 +1,11 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using System.Collections.Generic;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.EquipType
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.EquipType
 {
     public class SlotParentsHandler : AbstractListPropertyHandler<IFormLinkGetter<IEquipTypeGetter>>
     {

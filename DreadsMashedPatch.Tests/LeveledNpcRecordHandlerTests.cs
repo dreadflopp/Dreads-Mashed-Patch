@@ -1,4 +1,4 @@
-using DreadsMashedPatch.PropertyHandlers.LeveledNpc;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.LeveledNpc;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Xunit;

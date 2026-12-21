@@ -1,3 +1,6 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Output;
+using DreadsMashedPatch.Settings;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;

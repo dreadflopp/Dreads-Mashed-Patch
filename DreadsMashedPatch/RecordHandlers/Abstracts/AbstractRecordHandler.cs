@@ -1,3 +1,7 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Output;
+using DreadsMashedPatch.RecordHandlers.ByRecord;
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.PropertyHandlers.General;
 using System;
 using System.Linq;

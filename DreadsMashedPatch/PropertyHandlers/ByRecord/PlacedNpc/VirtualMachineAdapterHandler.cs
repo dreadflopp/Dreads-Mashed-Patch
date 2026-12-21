@@ -2,7 +2,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.PlacedNpc
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.PlacedNpc
 {
     public class VirtualMachineAdapterHandler : AbstractVirtualMachineAdapterHandler<IPlacedNpcGetter, IPlacedNpc, IVirtualMachineAdapterGetter, VirtualMachineAdapter>
     {

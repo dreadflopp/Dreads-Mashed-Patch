@@ -2,7 +2,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.SoundDescriptor
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.SoundDescriptor
 {
     public class ConditionsHandler : AbstractConditionsHandler<ISoundDescriptorGetter, ISoundDescriptor>
     {

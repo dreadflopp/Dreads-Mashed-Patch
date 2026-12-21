@@ -1,10 +1,11 @@
+using DreadsMashedPatch.Diagnostics;
 using System;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Npc
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Npc
 {
     public class SoundHandler : AbstractPropertyHandler<IANpcSoundDefinitionGetter?>
     {

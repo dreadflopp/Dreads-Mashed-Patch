@@ -1,4 +1,4 @@
-using DreadsMashedPatch.PropertyHandlers.Region;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Region;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;

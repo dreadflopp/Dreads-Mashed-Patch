@@ -1,6 +1,8 @@
+using DreadsMashedPatch.RecordHandlers.ByRecord;
+using DreadsMashedPatch.PropertyHandlers.Collections;
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.General;
-using DreadsMashedPatch.RecordHandlers;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
@@ -21,7 +23,7 @@ public sealed class PlacedProjectileRecordHandlerTests : IDisposable
     private static readonly string[] Kinds = ["Arrow", "Barrier", "Beam", "Cone", "Flame", "Trap", "Missile"];
     private static DreadsMashedPatch.RecordHandlers.Abstracts.AbstractRecordHandler Handler(string kind) =>
         (DreadsMashedPatch.RecordHandlers.Abstracts.AbstractRecordHandler)System.Activator.CreateInstance(
-            typeof(Program).Assembly.GetType($"DreadsMashedPatch.RecordHandlers.Placed{kind}RecordHandler")!)!;
+            typeof(PlacedObjectRecordHandler).Assembly.GetType($"{typeof(PlacedObjectRecordHandler).Namespace}.Placed{kind}RecordHandler", throwOnError: true)!)!;
     public static IEnumerable<object[]> Fields() => Kinds.SelectMany(kind => InheritedFields.Append("Projectile")
         .Select(field => new object[] { kind, field }));
     public static IEnumerable<object[]> Histories() => Kinds.SelectMany(kind => InheritedFields.Append("Projectile").SelectMany(field =>

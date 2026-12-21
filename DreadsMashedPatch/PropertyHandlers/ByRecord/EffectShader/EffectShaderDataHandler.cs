@@ -1,10 +1,12 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.Diagnostics;
 using System;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.EffectShader
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.EffectShader
 {
     public class EffectShaderDataHandler : AbstractPropertyHandler<IEffectShaderGetter>
     {

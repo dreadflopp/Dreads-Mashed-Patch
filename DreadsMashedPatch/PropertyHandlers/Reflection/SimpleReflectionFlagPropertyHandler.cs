@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Diagnostics;
 using System;
 using System.Linq;
 using System.Reflection;
@@ -6,7 +7,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.General
+namespace DreadsMashedPatch.PropertyHandlers.Reflection
 {
     /// <summary>
     /// Resolves enum flags through dotted property paths. Configured masks preserve unowned bits;

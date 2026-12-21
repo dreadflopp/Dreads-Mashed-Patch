@@ -1,7 +1,7 @@
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Scroll;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Scroll;
 
 public class EffectsHandler : AbstractEffectsHandler<IScrollGetter, IScroll>
 {

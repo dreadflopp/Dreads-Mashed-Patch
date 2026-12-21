@@ -1,5 +1,6 @@
+using DreadsMashedPatch.Comparisons;
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Records;
@@ -7,7 +8,7 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Skyrim.Assets;
 using Noggog;
 
-namespace DreadsMashedPatch.PropertyHandlers.Projectile;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Projectile;
 
 public readonly record struct ProjectileTrajectoryGroup(
     Mutagen.Bethesda.Skyrim.Projectile.TypeEnum Type,

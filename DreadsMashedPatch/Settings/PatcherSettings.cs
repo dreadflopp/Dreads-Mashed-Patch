@@ -1,8 +1,9 @@
+using DreadsMashedPatch.Diagnostics;
 using DreadsMashedPatch.Enums;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch
+namespace DreadsMashedPatch.Settings
 {
     /// <summary>
     /// Runtime view of the settings selected by the standalone application.

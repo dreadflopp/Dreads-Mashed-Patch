@@ -1,6 +1,6 @@
 using Mutagen.Bethesda.Plugins;
 
-namespace DreadsMashedPatch;
+namespace DreadsMashedPatch.Diagnostics;
 
 public sealed record PatchRunError(FormKey? Record, string Stage, string Message, Exception? Exception)
 {

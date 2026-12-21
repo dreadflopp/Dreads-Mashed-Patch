@@ -1,4 +1,4 @@
-using DreadsMashedPatch.PropertyHandlers.DialogResponse;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.DialogResponse;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Xunit;

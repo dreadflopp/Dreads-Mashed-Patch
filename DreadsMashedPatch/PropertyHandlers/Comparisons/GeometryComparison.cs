@@ -1,6 +1,7 @@
+using DreadsMashedPatch.Comparisons;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.General;
+namespace DreadsMashedPatch.PropertyHandlers.Comparisons;
 
 internal static class GeometryComparison
 {

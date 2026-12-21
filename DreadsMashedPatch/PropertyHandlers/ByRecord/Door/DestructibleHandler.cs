@@ -1,7 +1,7 @@
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Door
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Door
 {
     public class DestructibleHandler : AbstractDestructibleHandler<IDoorGetter, IDoor>
     {

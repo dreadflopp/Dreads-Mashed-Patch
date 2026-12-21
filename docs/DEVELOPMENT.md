@@ -7,11 +7,19 @@
 The core targets .NET 10 and uses Mutagen.Bethesda.Skyrim 0.54.4 and Mutagen.Bethesda.Synthesis 0.36.6. The Windows desktop host uses WPF and invokes the same core patch implementation; it configures the pipeline rather than duplicating record forwarding. Package versions are defined in the project files.
 
 - [Program](../DreadsMashedPatch/Program.cs) owns supported/excluded catalogs, queries, filtering, dispatch, and run reporting.
-- [PatcherConfiguration](../DreadsMashedPatch/PatcherConfiguration.cs) defines new-configuration defaults; persisted configurations may differ.
+- [PatcherConfiguration](../DreadsMashedPatch/Settings/PatcherConfiguration.cs) defines new-configuration defaults; persisted configurations may differ.
 - [AbstractRecordHandler](../DreadsMashedPatch/RecordHandlers/Abstracts/AbstractRecordHandler.cs) owns selection, policy application, and staged record publication.
 - [Property handlers](../DreadsMashedPatch/PropertyHandlers) and [contexts](../DreadsMashedPatch/Contexts) define value equality, copying, and ownership.
 - [RecordPolicySources](../DreadsMashedPatch/RecordPolicySources.cs) performs targeted priority/baseline identifier lookups. Policy-only records need not expand complete histories; ordinary merging still does.
-- [RecordOverrideTransaction](../DreadsMashedPatch/RecordOverrideTransaction.cs) stages detached records and ancestry. [PatcherRunner](../DreadsMashedPatch.App/Services/PatcherRunner.cs) uses [PatchOutputTransaction](../DreadsMashedPatch/PatchOutputTransaction.cs) to publish files after a successful run.
+- [RecordOverrideTransaction](../DreadsMashedPatch/Output/RecordOverrideTransaction.cs) stages detached records and ancestry. [PatcherRunner](../DreadsMashedPatch.App/Services/PatcherRunner.cs) uses [PatchOutputTransaction](../DreadsMashedPatch/Output/PatchOutputTransaction.cs) to publish files after a successful run.
+
+Core namespaces follow the directory structure, including [Settings](../DreadsMashedPatch/Settings), [Diagnostics](../DreadsMashedPatch/Diagnostics), [Output](../DreadsMashedPatch/Output) and [Comparisons](../DreadsMashedPatch/Comparisons). Use the latter for shared value comparisons. Comparisons tied to property payloads stay under [PropertyHandlers/Comparisons](../DreadsMashedPatch/PropertyHandlers/Comparisons).
+
+### Record discovery and dispatch
+
+`RunPatchCore` discovers winners and filters contexts before processing any handler. The enabled subset of `SupportedRecordTypes` determines processing order. The desktop host also reads this list. Keep the getter, winning query, filtered contexts and dispatch target consistent. Excluded types retain their reason in `ExcludedRecordTypes` even if a handler exists.
+
+A shared query runs when any derived getter is enabled. GLOB, GMST and placed traps narrow shared queries to their concrete types. The Tamriel persistent CELL bypasses ordinary early filtering when its special policy is active. Source read failures must propagate through discovery, filtering and dispatch. Other optimization failures can fall back to ordinary processing. Run output validation only after successful processing. See RecordTypeCatalogTests, PolicyFilterTests, TamrielPersistentCellPolicyTests and SourceRecordReadFailureTests.
 
 Initial history lookups normally use the record's registered getter type, matching the typed history lookups during merging. GLOB and GMST use their shared group getter throughout filtering, policy lookup and merging: Mutagen's typed contexts can cast an older record of another subtype when its Record is read. Their effective winner is resolved before subtype dispatch. `AbstractSubtypeRecordHandler<TGetter>` retains only the contiguous eligible history of that subtype; its oldest remaining version becomes the merge baseline. Ignored plugins do not create boundaries. Priority snapshots can select any subtype in the same group, and official GMST EditorID preservation requires a compatible type prefix. Filtering still retains at most three eligible contexts, without constructing a broad `IMajorRecordGetter` index.
 
@@ -66,11 +74,11 @@ implementation and current guides instead of repeating them in every record.
 
 [RecordHandlers/ByRecord](../DreadsMashedPatch/RecordHandlers/ByRecord) contains one registration file per concrete handler. Coverage and serialization audits enumerate that directory directly. The float audit resolves its source files from the same directory. Shared coordination and interior placement stay in RecordHandlers because several handlers use them.
 
-[PropertyHandlers/ByRecord](../DreadsMashedPatch/PropertyHandlers/ByRecord) groups the handlers for each record type. The folder adds no namespace segment so existing consumers and manifest type names remain compatible. FormList serves FormIdRecordHandler. Armor retains WorldModelHandler because the shared ModelBoundsHandler delegates armor-specific world models to it. Registration, property groups, flags and copy policies remain with their existing owners.
+[PropertyHandlers/ByRecord](../DreadsMashedPatch/PropertyHandlers/ByRecord) groups the handlers for each record type. Both handler trees include `ByRecord` in their namespaces. Derive dynamic handler names from a concrete handler’s namespace and regenerate the collection manifest when names change. FormList serves FormIdRecordHandler. Armor retains WorldModelHandler because the shared ModelBoundsHandler delegates armor-specific world models to it. Registration, property groups, flags and copy policies remain with their existing owners.
 
-[General](../DreadsMashedPatch/PropertyHandlers/General) contains reusable handlers. [Reflection](../DreadsMashedPatch/PropertyHandlers/Reflection) groups reflection-based handlers with their resolver, including AtomicFormLinkListPropertyHandler. [Helpers](../DreadsMashedPatch/PropertyHandlers/Helpers) contains path and owner utilities. [Comparisons](../DreadsMashedPatch/PropertyHandlers/Comparisons) contains shared equality logic. Files moved from General retain the General namespace to preserve type identity and existing callers.
+[General](../DreadsMashedPatch/PropertyHandlers/General) contains reusable handlers. [Reflection](../DreadsMashedPatch/PropertyHandlers/Reflection) groups reflection-based handlers with their resolver, including AtomicFormLinkListPropertyHandler. [Helpers](../DreadsMashedPatch/PropertyHandlers/Helpers) contains path and owner utilities. [Comparisons](../DreadsMashedPatch/PropertyHandlers/Comparisons) contains shared equality logic.
 
-In [Collections](../DreadsMashedPatch/PropertyHandlers/Collections), ListSemantics keeps its public Abstracts namespace. XEditSequenceAligner and XEditSortKeyComparer retain ordered alignment and keyed sorting respectively. [PapyrusUnusedDataPolicy](../DreadsMashedPatch/PropertyHandlers/Policies/PapyrusUnusedDataPolicy.cs) preserves destination object padding during script copies.
+In [Collections](../DreadsMashedPatch/PropertyHandlers/Collections), `ListSemantics` defines the ordering and matching modes. XEditSequenceAligner and XEditSortKeyComparer retain ordered alignment and keyed sorting respectively. [PapyrusUnusedDataPolicy](../DreadsMashedPatch/PropertyHandlers/Policies/PapyrusUnusedDataPolicy.cs) preserves destination object padding during script copies.
 
 ### Condition equality
 

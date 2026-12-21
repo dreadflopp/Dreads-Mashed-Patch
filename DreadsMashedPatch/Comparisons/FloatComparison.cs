@@ -1,4 +1,4 @@
-namespace DreadsMashedPatch;
+namespace DreadsMashedPatch.Comparisons;
 
 /// <summary>Processed keys for 32-bit SSEEdit 4.1.5f. Keys are never written.</summary>
 internal static class FloatComparison

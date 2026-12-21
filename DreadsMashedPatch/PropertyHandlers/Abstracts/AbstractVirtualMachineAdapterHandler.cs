@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Diagnostics;
 using DreadsMashedPatch.PropertyHandlers.Policies;
 using System;
 using System.Linq;

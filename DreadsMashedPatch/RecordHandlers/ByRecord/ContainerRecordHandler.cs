@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Reflection;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
@@ -5,13 +6,13 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.Container;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.Container;
 using DreadsMashedPatch.PropertyHandlers.General;
 using System.Collections.Generic;
 using System.Linq;
 using System;
 
-namespace DreadsMashedPatch.RecordHandlers
+namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
     // Inventory snapshots share NPC duplicate/COED reconciliation, but CONT permits new counts
     // and requires ownership only for baseline reversions. Count writes must retain COED metadata.

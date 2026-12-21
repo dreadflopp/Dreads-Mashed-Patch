@@ -1,12 +1,11 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Skyrim.Assets;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.General;
 
-namespace DreadsMashedPatch.PropertyHandlers.EffectShader
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.EffectShader
 {
     public class HolesTextureHandler : AbstractPropertyHandler<AssetLinkGetter<SkyrimTextureAssetType>>
     {

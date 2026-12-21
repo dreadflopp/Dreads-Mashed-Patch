@@ -1,7 +1,7 @@
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 
-namespace DreadsMashedPatch.PropertyHandlers.Flora
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Flora
 {
     public class DestructibleHandler : AbstractDestructibleHandler<IFloraGetter, IFlora>
     {

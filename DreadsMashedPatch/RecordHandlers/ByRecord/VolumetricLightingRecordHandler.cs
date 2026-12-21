@@ -7,10 +7,10 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using DreadsMashedPatch.PropertyHandlers.VolumetricLighting;
+using DreadsMashedPatch.PropertyHandlers.ByRecord.VolumetricLighting;
 using DreadsMashedPatch.RecordHandlers.Abstracts;
 
-namespace DreadsMashedPatch.RecordHandlers;
+namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 
 // All twelve nullable parameters form one authored lighting preset; do not mix their sources.
 public class VolumetricLightingRecordHandler : AbstractRecordHandler

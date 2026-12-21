@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.Settings;
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.Contexts.Interfaces;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
@@ -7,7 +9,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
 
-namespace DreadsMashedPatch.PropertyHandlers.ImpactDataSet;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.ImpactDataSet;
 
 public sealed class ImpactsHandler : IPropertyHandler<List<IImpactDataGetter>>
 {

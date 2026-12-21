@@ -1,3 +1,6 @@
+using DreadsMashedPatch.Diagnostics;
+using DreadsMashedPatch.PropertyHandlers.Collections;
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
@@ -6,12 +9,11 @@ using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins;
 using Noggog;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.General;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DreadsMashedPatch.PropertyHandlers.LeveledItem
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.LeveledItem
 {
     public class EntriesHandler : AbstractListPropertyHandler<ILeveledItemEntryGetter>
     {

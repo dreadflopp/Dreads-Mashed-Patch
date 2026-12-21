@@ -1,7 +1,7 @@
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Skyrim;
 
-namespace DreadsMashedPatch.PropertyHandlers.Ingredient;
+namespace DreadsMashedPatch.PropertyHandlers.ByRecord.Ingredient;
 
 public class EffectHandler : AbstractEffectsHandler<IIngredientGetter, IIngredient>
 {
