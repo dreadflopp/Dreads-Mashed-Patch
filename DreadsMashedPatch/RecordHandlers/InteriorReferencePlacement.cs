@@ -53,11 +53,28 @@ internal static class InteriorReferencePlacement
         var winner = Snapshot.Read(contexts[0]);
         if (contexts.Skip(1).All(c => Snapshot.Read(c).SameCell(winner)))
         {
-            // These contexts are resolved by this policy, never also by the
-            // ordinary pass. Same-parent histories retain the existing algorithm.
+            // Same-cell references may omit XLRL while the cell supplies XLCN.
+            // A later explicit copy of that location can revert a house edit.
+            var original = Snapshot.Read(contexts[^1]);
+            var locationContext = (SimplePropertyContext<IFormLinkNullableGetter<ILocationGetter>>)properties["LocationReference"];
+            var parent = original.Cell?.Record;
+            var fallback = original.World == null && locationContext.OriginalValueContext!.Value == null
+                && parent != null && !RecordPolicySources.IsPartialForm(parent)
+                && parent.Flags.HasFlag(Cell.Flag.IsInteriorCell) && !parent.Location.IsNull
+                && state.LinkCache.TryResolve<ILocationGetter>(parent.Location.FormKey, out _)
+                    ? parent.Location : null;
             foreach (var context in contexts.Reverse().Skip(1))
-            foreach (var key in SelectedProperties)
-                handlers[key].UpdatePropertyContext(context, state, properties[key]);
+            {
+                handlers["Placement"].UpdatePropertyContext(context, state, properties["Placement"]);
+                var handler = handlers["LocationReference"];
+                // Use the alias for comparison only. Never materialize it on
+                // the reference or change the meaning of an incoming null.
+                if (fallback != null && locationContext.ForwardValueContext!.Value != null
+                    && !((IPlacedGetter)context.Record).LocationReference.IsNull)
+                    locationContext.OriginalValueContext!.Value = fallback;
+                handler.UpdatePropertyContext(context, state, locationContext);
+                if (fallback != null) locationContext.OriginalValueContext!.Value = null;
+            }
             return assets;
         }
 

@@ -14,7 +14,7 @@ Interior relocation selects the containing cell with position/rotation. Scale is
 |---|---|
 | `Placement` and containing interior cell | Select cell, position and rotation together. |
 | `Scale` | Select independently of movement. |
-| `LocationReference` | Select within the accepted parent cell. |
+| `LocationReference` | Select within the accepted parent cell. When the reference originally omitted its location and stays in the same interior, copying the original cell location over an earlier edit requires reversion permission. |
 | `Ownership` (`Owner`, `FactionRank`) | Select the owner and rank together, including removal. |
 | `RagdollPose` (`RagdollData`, `RagdollBipedData`) | Select bones and biped rotation together. |
 | `Base`, `EncounterZone`, `LevelModifier`, `MerchantContainer`, `Count`, `Radius`, `Health`, `PersistentLocation`, `IsIgnoredBySandbox`, `HeadTrackingWeight`, `Horse`, `FavorCost`, `Emittance`, `MultiBoundReference`, `IsIgnoredBySandbox2` | Select each value separately. |
@@ -232,7 +232,7 @@ Ordinary interior relocation selects the containing cell with position/rotation;
 | `Base`, `ImageSpace`, `LightingTemplate`, `BoundHalfExtents`, `Radius`, `Emittance`, `TeleportMessageBox`, `MultiBoundReference`, `SpawnContainer`, `LeveledItemBaseObject`, `PersistentLocation`, `EncounterZone`, `IsMultiBoundPrimitive`, `IsIgnoredBySandbox`, `IsOpenByDefault`, `ItemCount`, `Charge`, `HeadTrackingWeight`, `FavorCost`, `CollisionLayer`, `LevelModifier`, `AttachRef`, `XCZR`, `XCZC` | Select each value separately. |
 | `Placement` and containing interior cell | Select cell, position and rotation together. |
 | `Scale` | Select independently of movement. |
-| `LocationReference` | Select within the accepted parent cell. |
+| `LocationReference` | Select within the accepted parent cell. When the reference originally omitted its location and stays in the same interior, copying the original cell location over an earlier edit requires reversion permission. |
 | `Ownership` (`Owner`, `FactionRank`) | Select the owner and rank together, including removal. |
 | `RagdollPose` (`RagdollData`, `RagdollBipedData`) | Select the complete pose, preserving each payload’s presence. |
 | `Action` | Merge registered flag bits separately. |

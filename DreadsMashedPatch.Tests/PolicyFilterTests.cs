@@ -1,3 +1,4 @@
+using System.Text.Json;
 using DreadsMashedPatch.Settings;
 using System.Drawing;
 using DreadsMashedPatch.Enums;
@@ -153,24 +154,36 @@ public sealed class PolicyFilterTests : IDisposable
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void CreationClubBaselineMembershipRemainsConfigurable(bool includeCreationClub)
+    [InlineData("{}")]
+    [InlineData("""{"Forwarding":{"TreatCreationClubAsVanilla":true}}""")]
+    [InlineData("""{"Forwarding":{"TreatCreationClubAsVanilla":false}}""")]
+    public void CreationClubEditsSurviveUnrelatedOverridesEvenWithLegacySettings(string json)
+    {
+        var creation = ModKey.FromNameAndExtension("ccPolicy.esl");
+        var settings = JsonSerializer.Deserialize<PatcherConfiguration>(json)!;
+        PatcherSettings.Apply(settings, [creation]);
+        using var state = State(Mod(Skyrim, "Original"), Mod(creation, "Original", 0x40000000), Mod(Later, "Original"));
+
+        Program.RunPatch(state);
+
+        Assert.Equal(0x40000000, Assert.Single(state.PatchMod.Keywords).MajorRecordFlagsRaw);
+        Assert.False(Utility.IsVanilla(creation));
+        Assert.DoesNotContain("TreatCreationClubAsVanilla", JsonSerializer.Serialize(settings.Copy()));
+    }
+
+    [Fact]
+    public void PreservedOfficialEditorIdExcludesCreationClub()
     {
         var creation = ModKey.FromNameAndExtension("ccPolicy.esl");
         PatcherSettings.Apply(new PatcherConfiguration
         {
-            Forwarding = new ForwardingSettings
-            {
-                EditorIdPolicy = EditorIdForwardingPolicy.PreserveBaseline,
-                TreatCreationClubAsVanilla = includeCreationClub
-            }
+            Forwarding = new ForwardingSettings { EditorIdPolicy = EditorIdForwardingPolicy.PreserveBaseline }
         }, [creation]);
         using var state = State(Mod(Skyrim, "Original"), Mod(creation, "Creation"), Mod(Later, "Changed"));
 
         Program.RunPatch(state);
 
-        Assert.Equal(includeCreationClub ? "Creation" : "Original", Assert.Single(state.PatchMod.Keywords).EditorID);
+        Assert.Equal("Original", Assert.Single(state.PatchMod.Keywords).EditorID);
     }
 
     [Theory]

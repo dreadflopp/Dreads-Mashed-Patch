@@ -79,6 +79,26 @@ DefaultAssetFamiliesForwardEarlierGroupChanges and TreeOptionControlsOnlyItsComp
 Old mutually exclusive permission cases were replaced by normal-forwarding cases;
 there is no test-only mutable override of the constants.
 
+## String-backed asset paths
+
+The Skyrim getter audit covers raw string fields in the decompiled interfaces
+and their scalar and nested row registrations. Compare confirmed resource paths
+with `AssetPathHelper.PathsEqual` (ordinal ignore-case and equivalent slash
+directions). Preserve the selected spelling on write. Null and empty remain
+distinct. Never apply path normalization to arbitrary strings.
+
+| Record | Decision |
+|---|---|
+| CELL | WaterNoiseTexture and WaterEnvironmentMap use the shared reflection string handler with path equality. The former custom setters only assigned strings. WaterDisplay still selects the pair together, so case changes cannot displace an earlier removal. |
+| CLAS | Icon uses path equality in its existing reflection handler. Description retains ordinary text semantics. |
+| BPTD | Compare LimbReplacementModel separately from the generated equality mask. Keep PartNode matching, duplicate occurrence, replacement scale and texture hashes in the existing keyed mesh projection. |
+
+See `ICellGetter`, `IClassGetter`, `IBodyPartGetter`, the TES5 CELL XNAM/XWEM,
+CLAS ICON and BPTD NAM1 definitions, `AssetReferenceScopeTests.cs` and
+`LightingFloatTests.WaterDisplayRemovalRequiresPermissionDespiteCaseOnlyRestoration`.
+WRLD water fields already use typed asset links. Script fragment FileName values
+are VMAD metadata. See the exclusions below for ambiguous string fields.
+
 ## One selection path, existing copy paths
 
 For every record type in AssetGroupCatalog, AbstractRecordHandler initializes

@@ -301,7 +301,7 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
                             : propertyContext.GetForwardValue();
                         if (propertyName == "EditorID" && hasBaselineEditorId)
                         {
-                            // EditorID preservation uses the latest configured official baseline.
+                            // EditorID preservation uses the latest official baseline.
                             forwardValue = baselineEditorId;
                         }
                         var spatialMove = propertyName == "Placement" && coordination.OverrideContext != null;

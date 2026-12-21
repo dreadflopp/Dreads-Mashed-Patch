@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.PropertyHandlers.Reflection;
 using System;
 using Mutagen.Bethesda;
@@ -21,7 +22,7 @@ namespace DreadsMashedPatch.RecordHandlers.ByRecord
             { "MajorRecordFlagsRaw", new MajorRecordFlagsRawHandler(typeof(SkyrimMajorRecord.SkyrimMajorRecordFlag)) },
             { "Name", new TranslatedStringReflectionPropertyHandler<IClass, IClassGetter>("Name", required: true) },
             { "Description", new SimpleReflectionPropertyHandler<string, IClass, IClassGetter>("Description") },
-            { "Icon", new SimpleReflectionPropertyHandler<string, IClass, IClassGetter>("Icon") },
+            { "Icon", new SimpleReflectionPropertyHandler<string, IClass, IClassGetter>("Icon", equals: AssetPathHelper.PathsEqual) },
             { "Teaches", new SimpleReflectionPropertyHandler<Skill?, IClass, IClassGetter>("Teaches") },
             { "MaxTrainingLevel", new SimpleReflectionPropertyHandler<byte, IClass, IClassGetter>("MaxTrainingLevel") },
             { "SkillWeights", new ClassWeightsHandler<Skill>("SkillWeights", record => record.SkillWeights, record => record.SkillWeights) },

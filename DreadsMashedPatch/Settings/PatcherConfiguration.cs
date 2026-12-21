@@ -50,6 +50,8 @@ public sealed class PatcherConfiguration
     [
         Rule("Navigator-NavFixes.esl", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("SurvivalModeImproved.esp", "Unofficial Skyrim Special Edition Patch.esp"),
+        // Hidden Pockets replaces both Survival Mode variants of Extra Pockets (00096592).
+        Rule("Ordinator - Perks of Skyrim.esp", "ccQDRSSE001-SurvivalMode.esl"),
         Rule("King-Priest.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("Window Shadows Ultimate.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("Dawnguard HQ.esp", "Unofficial Skyrim Special Edition Patch.esp", "castle volkihar rebuilt.esp"),
@@ -167,7 +169,6 @@ public sealed class PatcherConfiguration
             AlwaysWinningMods = [.. AlwaysWinningMods],
             Forwarding = new ForwardingSettings
             {
-                TreatCreationClubAsVanilla = Forwarding.TreatCreationClubAsVanilla,
                 EnforceSingleVanillaWeaponTypeKeyword = Forwarding.EnforceSingleVanillaWeaponTypeKeyword,
                 ForwardTreeGroups = Forwarding.ForwardTreeGroups,
                 VanillaWeaponTypeKeywords = new HashSet<string>(
@@ -246,8 +247,6 @@ public sealed class ForwardingSettings
         "01E712:Skyrim.esm", // WeapTypeWarAxe
         "06D930:Skyrim.esm"  // WeapTypeWarhammer
     ];
-
-    public bool TreatCreationClubAsVanilla { get; set; } = true;
 
     /// <summary>
     /// When an override successfully introduces exactly one configured weapon type keyword,

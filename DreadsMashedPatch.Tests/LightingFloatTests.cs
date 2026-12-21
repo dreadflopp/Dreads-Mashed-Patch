@@ -13,6 +13,29 @@ public sealed class LightingFloatTests : IDisposable
 {
     public void Dispose() => CoverageTestHistory.Reset();
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void WaterDisplayRemovalRequiresPermissionDespiteCaseOnlyRestoration(bool authorized)
+    {
+        CoverageTestHistory.Configure(authorized);
+        var mods = CoverageTestHistory.Mods();
+        string?[] paths = [@"Data\Textures\Cubemaps\WRTemple_e.dds", null, @"data\textures\Cubemaps\wrtemple_e.dds"];
+        for (var i = 0; i < mods.Length; i++)
+        {
+            AddCell(mods[i], CoverageTestHistory.RecordKey, 0);
+            var cell = Assert.Single(mods[i].EnumerateMajorRecords<ICell>());
+            cell.WaterEnvironmentMap = paths[i];
+            cell.WaterNoiseTexture = i == 2 ? "water/noise.dds" : @"Water\Noise.dds";
+        }
+        using var state = CoverageTestHistory.State(mods);
+        var report = Program.RunPatchWithReport(state);
+        Assert.Empty(report.Errors);
+        Assert.Empty(report.SkippedRecords);
+        if (authorized) Assert.Empty(state.PatchMod.Cells);
+        else Assert.Null(Assert.Single(state.PatchMod.EnumerateMajorRecords<ICellGetter>()).WaterEnvironmentMap);
+    }
+
     [Fact]
     public void DeepDiveReportsFirstSemanticDifferenceWithRawBitsAndKeys()
     {
@@ -30,6 +53,40 @@ public sealed class LightingFloatTests : IDisposable
         Assert.Equal("Lighting presence", handler.FormatDifference(null, right));
         right.AmbientColors.Scale = 1;
         Assert.Contains("Lighting.AmbientColors.Scale", handler.FormatDifference(left, right));
+    }
+
+    [Fact]
+    public void DeepDiveIdentifiesNestedLightingColorsAndBothValues()
+    {
+        var handler = new LightingHandler();
+        var left = new CellLighting();
+        left.AmbientColors.Specular = System.Drawing.Color.FromArgb(0, 135, 121, 90);
+        var right = left.DeepCopy();
+        right.AmbientColors.Specular = System.Drawing.Color.FromArgb(0, 0, 0, 0);
+
+        Assert.False(handler.AreValuesEqual(left, right));
+        Assert.Equal("Lighting.AmbientColors.Specular (XCLL): Color [A=0, R=135, G=121, B=90] -> Color [A=0, R=0, G=0, B=0]",
+            handler.FormatDifference(left, right));
+        right.AmbientColors.DirectionalZMinus = System.Drawing.Color.Red;
+        Assert.Contains("Lighting.AmbientColors.DirectionalZMinus", handler.FormatDifference(left, right));
+    }
+
+    [Fact]
+    public void DeepDiveDistinguishesInheritanceChangesFromRotationEdits()
+    {
+        var handler = new LightingHandler();
+        var left = new CellLighting { Inherits = (CellLighting.Inherit)0x009F };
+        var right = new CellLighting { Inherits = (CellLighting.Inherit)0x07FF };
+        var diff = handler.FormatDifference(left, right);
+        Assert.Contains("Lighting.Inherits (XCLL): 0x009F -> 0x07FF", diff);
+        Assert.Contains("DirectionalRotation", diff);
+        Assert.Contains("DirectionalFade", diff);
+        Assert.Contains("FogPower", diff);
+        Assert.Contains("FogMax", diff);
+        Assert.Contains("LightFadeDistances", diff);
+        Assert.DoesNotContain("ClipDistance", diff);
+        right.DirectionalRotationXY = 90;
+        Assert.Equal("Lighting.DirectionalRotationXY (XCLL): 0 -> 90", handler.FormatDifference(left, right));
     }
 
     [Theory]

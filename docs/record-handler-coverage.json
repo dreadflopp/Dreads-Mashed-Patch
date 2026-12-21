@@ -3145,127 +3145,127 @@
       {
         "Key": "EditorID",
         "HandlerType": "EditorIDHandler",
-        "SourceLine": 49
+        "SourceLine": 50
       },
       {
         "Key": "MajorRecordFlagsRaw",
         "HandlerType": "MajorRecordFlagsRawHandler",
-        "SourceLine": 50
+        "SourceLine": 51
       },
       {
         "Key": "Name",
         "HandlerType": "TranslatedStringReflectionPropertyHandler",
-        "SourceLine": 51
+        "SourceLine": 52
       },
       {
         "Key": "Flags",
         "HandlerType": "SimpleReflectionFlagPropertyHandler",
-        "SourceLine": 52
+        "SourceLine": 53
       },
       {
         "Key": "Regions",
         "HandlerType": "SimpleReflectionListPropertyHandler",
-        "SourceLine": 54
+        "SourceLine": 55
       },
       {
         "Key": "Location",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 55
+        "SourceLine": 56
       },
       {
         "Key": "Ownership",
         "HandlerType": "OwnershipPropertyHandler",
-        "SourceLine": 56
+        "SourceLine": 57
       },
       {
         "Key": "Water",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 57
+        "SourceLine": 58
       },
       {
         "Key": "Lighting",
         "HandlerType": "LightingHandler",
-        "SourceLine": 58
+        "SourceLine": 59
       },
       {
         "Key": "LightingTemplate",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 59
+        "SourceLine": 60
       },
       {
         "Key": "AcousticSpace",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 60
+        "SourceLine": 61
       },
       {
         "Key": "EncounterZone",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 61
+        "SourceLine": 62
       },
       {
         "Key": "Music",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 62
+        "SourceLine": 63
       },
       {
         "Key": "ImageSpace",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 63
+        "SourceLine": 64
       },
       {
         "Key": "SkyAndWeatherFromRegion",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 64
+        "SourceLine": 65
       },
       {
         "Key": "Grid",
         "HandlerType": "GridHandler",
-        "SourceLine": 65
+        "SourceLine": 66
       },
       {
         "Key": "MaxHeightData",
         "HandlerType": "MaxHeightDataHandler",
-        "SourceLine": 66
+        "SourceLine": 67
       },
       {
         "Key": "WaterNoiseTexture",
-        "HandlerType": "WaterNoiseTextureHandler",
-        "SourceLine": 67
+        "HandlerType": "SimpleReflectionPropertyHandler",
+        "SourceLine": 68
       },
       {
         "Key": "WaterVelocity",
         "HandlerType": "WaterVelocityHandler",
-        "SourceLine": 68
+        "SourceLine": 69
       },
       {
         "Key": "XWCN",
         "HandlerType": "WaterCurrentCountHandler",
-        "SourceLine": 69
+        "SourceLine": 70
       },
       {
         "Key": "XWCS",
         "HandlerType": "WaterCurrentCountOldHandler",
-        "SourceLine": 70
+        "SourceLine": 71
       },
       {
         "Key": "OcclusionData",
         "HandlerType": "OcclusionDataHandler",
-        "SourceLine": 71
+        "SourceLine": 72
       },
       {
         "Key": "LNAM",
         "HandlerType": "LNAMHandler",
-        "SourceLine": 72
+        "SourceLine": 73
       },
       {
         "Key": "LockList",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 73
+        "SourceLine": 74
       },
       {
         "Key": "WaterEnvironmentMap",
-        "HandlerType": "WaterEnvironmentMapHandler",
-        "SourceLine": 74
+        "HandlerType": "SimpleReflectionPropertyHandler",
+        "SourceLine": 75
       }
     ],
     "Properties": [
@@ -3673,57 +3673,57 @@
       {
         "Key": "EditorID",
         "HandlerType": "EditorIDHandler",
-        "SourceLine": 20
+        "SourceLine": 21
       },
       {
         "Key": "MajorRecordFlagsRaw",
         "HandlerType": "MajorRecordFlagsRawHandler",
-        "SourceLine": 21
+        "SourceLine": 22
       },
       {
         "Key": "Name",
         "HandlerType": "TranslatedStringReflectionPropertyHandler",
-        "SourceLine": 22
+        "SourceLine": 23
       },
       {
         "Key": "Description",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 23
+        "SourceLine": 24
       },
       {
         "Key": "Icon",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 24
+        "SourceLine": 25
       },
       {
         "Key": "Teaches",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 25
+        "SourceLine": 26
       },
       {
         "Key": "MaxTrainingLevel",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 26
+        "SourceLine": 27
       },
       {
         "Key": "SkillWeights",
         "HandlerType": "ClassWeightsHandler",
-        "SourceLine": 27
+        "SourceLine": 28
       },
       {
         "Key": "BleedoutDefault",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 28
+        "SourceLine": 29
       },
       {
         "Key": "VoicePoints",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 29
+        "SourceLine": 30
       },
       {
         "Key": "StatWeights",
         "HandlerType": "ClassWeightsHandler",
-        "SourceLine": 30
+        "SourceLine": 31
       }
     ],
     "Properties": [

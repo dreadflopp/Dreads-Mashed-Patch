@@ -19,11 +19,11 @@ internal static class AssetPathHelper
             return left == null && right == null;
         }
 
-        return string.Equals(
-            NormalizeForComparison(left.GivenPath),
-            NormalizeForComparison(right.GivenPath),
-            StringComparison.OrdinalIgnoreCase);
+        return PathsEqual(left.GivenPath, right.GivenPath);
     }
+
+    public static bool PathsEqual(string left, string right) =>
+        string.Equals(NormalizeForComparison(left), NormalizeForComparison(right), StringComparison.OrdinalIgnoreCase);
 
     public static string NormalizeForComparison(string path) => path.Replace('/', '\\');
 

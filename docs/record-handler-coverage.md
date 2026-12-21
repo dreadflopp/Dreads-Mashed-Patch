@@ -1,6 +1,6 @@
 # Record handler property coverage audit
 
-Generated: 2026-12-21 10:06:32 +01:00
+Generated: 2026-12-21 12:32:34 +01:00
 
 This is a static registration audit. `Covered` is an exact registration, `AggregateCovered` is inferred from a specialized handler implementation, `Partial` indicates nested/split handling, and `MissingCandidate` has no detected handler. Reviewed aliases and non-property surfaces are classified through the tracked overrides file.
 

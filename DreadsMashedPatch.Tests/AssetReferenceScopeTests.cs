@@ -18,6 +18,37 @@ public sealed partial class AssetForwardingPolicyTests
 {
 
     [Fact]
+    public void StringAssetPathsIgnoreCaseAndSeparatorsButPreserveTextAndAbsence()
+    {
+        var cell = new CellRecordHandler().PropertyHandlers;
+        var classes = new ClassRecordHandler().PropertyHandlers;
+        foreach (var handler in new[] { cell["WaterNoiseTexture"], cell["WaterEnvironmentMap"], classes["Icon"] })
+        {
+            Assert.True(handler.AreValuesEqual(@"Data\Textures\A.dds", "data/textures/a.DDS"));
+            Assert.False(handler.AreValuesEqual("a.dds", "b.dds"));
+            Assert.False(handler.AreValuesEqual(null, ""));
+        }
+        Assert.False(classes["Description"].AreValuesEqual("Mage", "mage"));
+        Assert.False(cell["EditorID"].AreValuesEqual("CellA", "cella"));
+    }
+
+    [Fact]
+    public void LimbMeshPathCasingCannotDisplaceAnEarlierMeshChange()
+    {
+        var original = new BodyPartData(Key, SkyrimRelease.SkyrimSE);
+        original.Parts.Add(new BodyPart { PartNode = "Head", LimbReplacementModel = @"Actors\Head.nif" });
+        var earlier = original.DeepCopy();
+        earlier.Parts[0].LimbReplacementModel = @"Actors\Custom.nif";
+        var winner = original.DeepCopy();
+        winner.Parts[0].LimbReplacementModel = "actors/head.NIF";
+        winner.Parts[0].DamageMult = 2;
+        var patch = Run(new BodyPartDataRecordHandler(), new PatcherConfiguration(), original, earlier, winner);
+        var saved = Assert.IsType<BodyPartData>(Assert.Single(patch.EnumerateMajorRecords()));
+        Assert.Equal(@"Actors\Custom.nif", saved.Parts[0].LimbReplacementModel);
+        Assert.Equal(2, saved.Parts[0].DamageMult);
+    }
+
+    [Fact]
     public void RegionGrassContentAndAudioReferencesForwardNormally()
     {
         var original = new Region(Key, SkyrimRelease.SkyrimSE)

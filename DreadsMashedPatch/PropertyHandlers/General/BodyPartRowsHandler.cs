@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Reflection;
@@ -11,10 +12,11 @@ namespace DreadsMashedPatch.PropertyHandlers.General;
 public sealed class BodyPartRowsHandler() : GeneratedCopyReflectionListPropertyHandler<IBodyPartGetter, BodyPart, IBodyPartData, IBodyPartDataGetter>(
     "Parts", ListSemantics.SortedKeyed, value => value.DeepCopy(), RowsEqual, keySelector: value => value.PartNode)
 {
-    private static readonly BodyPart.TranslationMask NonFloatFields = new(true)
+    private static readonly BodyPart.TranslationMask RemainingFields = new(true)
     {
         DamageMult = false, TrackingMaxAngle = false, ExplodableDebrisScale = false,
-        SeverableDebrisScale = false, GorePositioning = false, GoreRotation = false, LimbReplacementScale = false
+        SeverableDebrisScale = false, GorePositioning = false, GoreRotation = false,
+        LimbReplacementScale = false, LimbReplacementModel = false
     };
 
     private static bool RowsEqual(IBodyPartGetter left, IBodyPartGetter right) =>
@@ -25,7 +27,8 @@ public sealed class BodyPartRowsHandler() : GeneratedCopyReflectionListPropertyH
         && FloatComparison.AreEqual(left.LimbReplacementScale, right.LimbReplacementScale)
         && P3FloatComparison.AreEqual(left.GorePositioning, right.GorePositioning)
         && P3FloatComparison.RotationsEqual(left.GoreRotation, right.GoreRotation)
-        && BodyPartMixIn.Equals(left, right, NonFloatFields);
+        && AssetPathHelper.PathsEqual(left.LimbReplacementModel, right.LimbReplacementModel)
+        && BodyPartMixIn.Equals(left, right, RemainingFields);
 
     private static readonly BodyPart.TranslationMask MeshMask = new(false)
     { PartNode = true, LimbReplacementModel = true, LimbReplacementScale = true, TextureFilesHashes = true };

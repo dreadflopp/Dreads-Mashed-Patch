@@ -29,6 +29,53 @@ public sealed class InteriorReferencePlacementTests : IDisposable
     private static Version House => new(1, 2068, Location(1));
     public void Dispose() => CoverageTestHistory.Reset();
 
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void NorthTowerSameCellLocationBaseline(bool explicitOriginal, bool authorized)
+    {
+        // An implicit original dungeon location must protect the house edit just like an explicit one.
+        var original = Mine with { Location = explicitOriginal ? Location(0) : null };
+        var house = Mine with { Location = Location(1) };
+        var copied = Mine with { Location = Location(0) };
+        using var h = new History(false, [original, house, copied], authorized ? "declared" : "none",
+            edit: (i, actor) => actor.Scale = i == 1 ? 2 : 1, // ensure readback includes an unauthorized REFR edit
+            editMod: (i, mod) => mod.EnumerateMajorRecords<ICell>().Single(c => c.FormKey == Cell(0))
+                .Location.SetTo(Location(i == 1 ? 1 : 0)));
+        h.Run(fullPipeline: true);
+        var saved = h.ReloadOrWinner();
+        var cell = saved.EnumerateMajorRecords<ICellGetter>().Single(c => c.FormKey == Cell(0));
+        Assert.Equal(Location(authorized ? 0 : 1), cell.Location.FormKey);
+        var chest = Assert.Single(cell.Temporary.OfType<IPlacedObjectGetter>());
+        Assert.Equal(Location(authorized ? 0 : 1), chest.LocationReference.FormKey);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ParentLocationDoesNotCreateLinksOrSuppressDistinctReferenceEdits(bool npc)
+    {
+        void SetLocation(int i, SkyrimMod mod) =>
+            mod.EnumerateMajorRecords<ICell>().Single(c => c.FormKey == Cell(0)).Location.SetTo(Location(0));
+        var owned = Mine with { Location = Location(1) };
+        var other = Mine with { Location = Correction };
+        foreach (var (versions, expected) in new (Version[], FormKey?)[]
+        {
+            ([Mine, Mine, Mine], null),
+            ([Mine, owned, Mine], Location(1)),
+            ([Mine, owned, other], Correction),
+            ([other, owned, Mine with { Location = Location(0) }], Location(0)),
+            ([Mine, Mine, Mine with { Location = Location(0) }], Location(0))
+        })
+        {
+            using var h = new History(npc, versions, editMod: SetLocation);
+            h.Run();
+            AssertPlacement(h.ReloadOrWinner(), Cell(0), Mine.X, expected);
+        }
+    }
+
     [Fact]
     public void PartialHouseParentsRetainChildMoveAndUseOriginalInteriorMetadata()
     {

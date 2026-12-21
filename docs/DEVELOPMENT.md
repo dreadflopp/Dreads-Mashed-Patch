@@ -142,6 +142,27 @@ and atomic snapshots. Compare against the oldest eligible value since the last
 ownership reset. Use the registered comparer for nulls, normalized values and
 complete groups.
 
+Official membership affects ordinary skip decisions and the optional
+EditorID baseline. Keep `PatcherSettings.TreatCreationClubAsVanilla` fixed
+at false so an unrelated override after a CC edit still enters conflict
+resolution. The standalone app includes installed Skyrim.ccc entries in
+load order. Legacy JSON values are ignored and omitted on save. See
+`PolicyFilterTests.CreationClubEditsSurviveUnrelatedOverridesEvenWithLegacySettings`.
+Official membership does not truncate the ordinary history. For example,
+002FCF:Update.esm has null Music, Dawnfang supplies A, ECSS supplies B, and
+True Light CC supplies A. With Dawnfang in the configured Creation Club list,
+the last A still counts as a non-original addition. A latest-official baseline
+would treat A as a reversion against ECSS. Keep this distinction separate from
+arbitrary historical matches in `ReversionHistoryTests`.
+
+For 00C9BA:Dawnguard.esm see
+`InteriorReferencePlacementTests.NorthTowerSameCellLocationBaseline`.
+The original REFR has no explicit location. Same-cell REFR and ACHR histories
+use the original interior CELL location as a comparison fallback when a later
+explicit link would replace an earlier link. Keep the actual null on read and
+write. Require a complete interior parent and a resolvable location. Explicit
+original links and cross-cell moves retain their existing selection rules.
+
 - Equal input leaves the selection and owner intact. A different non-original
   value takes ownership, even if it matches an earlier edit.
 - Only a return to the comparison original can undo changes. Check the current

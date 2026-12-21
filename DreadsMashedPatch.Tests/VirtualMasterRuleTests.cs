@@ -9,6 +9,17 @@ namespace DreadsMashedPatch.Tests;
 public sealed class VirtualMasterRuleTests
 {
     [Fact]
+    public void DefaultRulesAllowOrdinatorToReplaceSurvivalModeExtraPockets()
+    {
+        var ordinator = ModKey.FromNameAndExtension("Ordinator - Perks of Skyrim.esp");
+        var survival = ModKey.FromNameAndExtension("ccQDRSSE001-SurvivalMode.esl");
+        PatcherSettings.Apply(new PatcherConfiguration());
+
+        Assert.True(PatcherSettings.HasMasterOrVirtualMaster(ordinator, [], survival));
+        Assert.False(PatcherSettings.HasMasterOrVirtualMaster(survival, [], ordinator));
+    }
+
+    [Fact]
     public void AlwaysWinListUsesNormalizedPluginKeys()
     {
         PatcherSettings.Apply(new PatcherConfiguration

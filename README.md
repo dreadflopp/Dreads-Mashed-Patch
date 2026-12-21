@@ -67,7 +67,7 @@ Enter one full plugin filename per line to leave its overrides out of conflict d
 
 | Setting or rule | What it does |
 | --- | --- |
-| Treat Creation Club content as official baseline | Enabled by default. Treats installed Creation Club plugins as official game content. Disable it to evaluate their changes like ordinary mods. |
+| Creation Club content | The patcher treats Creation Club plugins like other mods when resolving conflicts. |
 | Keep one vanilla weapon type keyword | Enabled by default. When an accepted change gives a weapon exactly one configured vanilla type, removes the other configured types. Other keywords and deliberately authored combinations of several types are preserved. |
 | Configured vanilla weapon type keywords | The types used by the option above. Enter one FormKey per line, such as `01E711:Skyrim.esm` for swords. The defaults cover the vanilla weapon types. |
 | Editor IDs (EDID) | Controls internal record names. **Forward only on an existing patch record** (default) carries renames only when another change needs a patch. **Preserve the official Editor ID** keeps the latest official name. **Forward Editor ID changes** allows renames to create overrides on their own. |

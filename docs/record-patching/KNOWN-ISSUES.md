@@ -106,11 +106,39 @@ would mix door connectivity, room geometry, water data and ordinary item tuning.
 | `AttachRef` | Depends on the selected target and an appropriate animation/NIF attachment node. Physical co-location and a common movement owner do not establish that compatibility. Keep separate and report obvious target/type problems. |
 | `DistantLodData` | Keep complete payload/presence behavior. LOD also depends on placement, Base, flags and externally generated assets; grouping cannot regenerate LOD or prove that deployed LOD matches. |
 
+### XRMR provenance when adding room links
+
+Keep the current writer pending a narrow provenance check. For Skyrim.esm
+0C0291, USSEP supplies XRMR `01 00 01 00` and XLRM 065631. Growl has no
+header. Adding the link to Growl produces `01 00 00 00`. The last two bytes
+are opaque. Both 0 and 1 occur on Skyrim room records with links. In the
+inspected USSEP build, ten Skyrim-origin references newly gained an XRMR
+with one link, five with each value. The link count cannot recover the bytes.
+
+1. Establish whether a winning XRMR was present, including an explicit all-zero
+   header. Verify overlay and mutable input behavior. If absence cannot be
+   distinguished reliably, preserve the winner and report the ambiguity.
+2. Only when adding a header, look for one eligible contributor whose complete
+   room links, lighting template and image space match the selected result.
+   Copy its opaque short as part of the bound-data write. For multiple matching
+   sources require agreement. Keep the winning value on conflicts, mixed
+   provenance, or an existing header. Never forward the short independently.
+3. Check raw bytes after binary reload for 0C0291, a zero-valued donor,
+   conflicting donors, an existing header, template-only and image-only data,
+   a merged list and removal of the final link. Keep count and flags derived
+   by Mutagen. Verify graph visibility in game before assuming a runtime fix.
+
+References include xEdit TES5 definitions 9665–9683 and Mutagen 0.54.4
+`PlacedObjectBinaryWriteTranslation.WriteBinaryBoundDataCustom`. The runtime
+meaning of the short remains unknown.
+
 ### Implemented boundary
 
 Placement and LocationReference have one selection path in InteriorReferencePlacement;
 the registered member handlers remain their only writers. Same-parent histories
-use the existing ordinary algorithm. Different-parent histories use a selection-only
+use ordinary permissions. For an absent original XLRL in a complete interior,
+a later copy of the resolved original parent XLCN can revert an explicit edit.
+Different-parent histories use a selection-only
 cell/DATA adapter and same-cell XLRL history, retaining global-original permissions.
 Scale and approved flags stay independent.
 

@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Helpers;
 using DreadsMashedPatch.Diagnostics;
 using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Reflection;
@@ -64,14 +65,14 @@ namespace DreadsMashedPatch.RecordHandlers.ByRecord
                 { "SkyAndWeatherFromRegion", new SimpleReflectionFormLinkPropertyHandler<IRegionGetter, ICell, ICellGetter>("SkyAndWeatherFromRegion") },
                 { "Grid", new GridHandler() },
                 { "MaxHeightData", new MaxHeightDataHandler() },
-                { "WaterNoiseTexture", new WaterNoiseTextureHandler() },
+                { "WaterNoiseTexture", new SimpleReflectionPropertyHandler<string, ICell, ICellGetter>("WaterNoiseTexture", equals: AssetPathHelper.PathsEqual) },
                 { "WaterVelocity", new WaterVelocityHandler() },
                 { "XWCN", new WaterCurrentCountHandler() },
                 { "XWCS", new WaterCurrentCountOldHandler() },
                 { "OcclusionData", new OcclusionDataHandler() },
                 { "LNAM", new LNAMHandler() },
                 { "LockList", new SimpleReflectionFormLinkPropertyHandler<ILockListGetter, ICell, ICellGetter>("LockList") },
-                { "WaterEnvironmentMap", new WaterEnvironmentMapHandler() },
+                { "WaterEnvironmentMap", new SimpleReflectionPropertyHandler<string, ICell, ICellGetter>("WaterEnvironmentMap", equals: AssetPathHelper.PathsEqual) },
 
             };
         }

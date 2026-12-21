@@ -17,7 +17,9 @@ namespace DreadsMashedPatch.Settings
         private static Dictionary<ModKey, HashSet<ModKey>> _virtualMastersByTarget = [];
         private static HashSet<FormKey> _vanillaWeaponTypeKeywords = [];
 
-        public static bool TreatCreationClubAsVanilla => _current.Forwarding.TreatCreationClubAsVanilla;
+        // Keep CC edits eligible when only one later plugin overrides them.
+        // Fixed policy so legacy settings cannot re-enable the vanilla skip.
+        public const bool TreatCreationClubAsVanilla = false;
 
         public static bool EnforceSingleVanillaWeaponTypeKeyword =>
             _current.Forwarding.EnforceSingleVanillaWeaponTypeKeyword;

@@ -448,12 +448,6 @@
                         <TextBlock Style="{StaticResource HelpText}"
                                    Text="Choose how the patcher handles records with related properties or special forwarding rules."/>
 
-                        <CheckBox Content="Treat Creation Club content as official baseline"
-                                  FontWeight="SemiBold"
-                                  IsChecked="{Binding Settings.Patcher.Forwarding.TreatCreationClubAsVanilla}"/>
-                        <TextBlock Style="{StaticResource HelpText}"
-                                   Text="Recommended. Treats Creation Club plugins like Bethesda's base-game files, so their original values are not mistaken for ordinary mod changes."/>
-
                         <CheckBox Content="Keep one vanilla weapon type keyword"
                                   FontWeight="SemiBold"
                                   IsChecked="{Binding Settings.Patcher.Forwarding.EnforceSingleVanillaWeaponTypeKeyword}"/>
