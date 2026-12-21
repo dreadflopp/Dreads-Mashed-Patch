@@ -30,6 +30,11 @@ public sealed class ReverbDataHandler : AbstractPropertyHandler<ReverbDataValue>
 {
     public override string PropertyName => "ReverbData";
 
+    public override bool AreValuesEqual(ReverbDataValue? left, ReverbDataValue? right) =>
+        ReferenceEquals(left, right) || left is not null && right is not null
+        && FloatComparison.StoredIntegersEqual(left.DecayHfRatio, right.DecayHfRatio, 100)
+        && left == right with { DecayHfRatio = left.DecayHfRatio };
+
     public override ReverbDataValue? GetValue(IMajorRecordGetter record) =>
         record is IReverbParametersGetter reverb
             ? new ReverbDataValue(

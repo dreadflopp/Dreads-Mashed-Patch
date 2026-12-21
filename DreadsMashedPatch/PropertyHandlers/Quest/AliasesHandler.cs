@@ -112,7 +112,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Quest
             if (!AreFindMatchingRefNearAliasesEqual(item1.FindMatchingRefNearAlias, item2.FindMatchingRefNearAlias)) return false;
             if (!AreFindMatchingRefFromEventsEqual(item1.FindMatchingRefFromEvent, item2.FindMatchingRefFromEvent)) return false;
 
-            if (!AreConditionsEqual(item1.Conditions, item2.Conditions)) return false;
+            if (!NestedConditionComparison.AreEqual(item1.Conditions, item2.Conditions)) return false;
 
             if (!AreFormLinkListsEqual(item1.Keywords, item2.Keywords)) return false;
             if (!AreFormLinkListsEqual(item1.Spells, item2.Spells)) return false;
@@ -170,23 +170,6 @@ namespace DreadsMashedPatch.PropertyHandlers.Quest
 
             return obj1.FromEvent == obj2.FromEvent &&
                    obj1.EventData == obj2.EventData;
-        }
-
-        private bool AreConditionsEqual(IReadOnlyList<IConditionGetter> conditions1, IReadOnlyList<IConditionGetter> conditions2)
-        {
-            if (conditions1.Count != conditions2.Count) return false;
-
-            // xEdit represents CTDA as an ordered array. Reordering can change OR-group semantics.
-            for (int i = 0; i < conditions1.Count; i++)
-            {
-                if (!AreConditionsEqual(conditions1[i], conditions2[i])) return false;
-            }
-            return true;
-        }
-
-        private bool AreConditionsEqual(IConditionGetter condition1, IConditionGetter condition2)
-        {
-            return ConditionMixIn.Equals(condition1, condition2);
         }
 
         private bool AreFormLinkListsEqual<T>(IReadOnlyList<IFormLinkGetter<T>>? list1, IReadOnlyList<IFormLinkGetter<T>>? list2) where T : class, IMajorRecordGetter

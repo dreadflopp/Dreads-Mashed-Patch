@@ -115,7 +115,7 @@ namespace DreadsMashedPatch.PropertyHandlers.LeveledItem
                 return false;
             }
 
-            if (!AreExtraDataEqual(item1.ExtraData, item2.ExtraData))
+            if (!OwnerTargetUtility.ExtraDataEqual(item1.ExtraData, item2.ExtraData))
             {
                 return false;
             }
@@ -133,24 +133,6 @@ namespace DreadsMashedPatch.PropertyHandlers.LeveledItem
                    data1.Reference.FormKey == data2.Reference.FormKey &&
                    data1.Count == data2.Count &&
                    data1.Unknown2 == data2.Unknown2;
-        }
-
-        private bool AreExtraDataEqual(IExtraDataGetter? extraData1, IExtraDataGetter? extraData2)
-        {
-            if (extraData1 == null && extraData2 == null) return true;
-            if (extraData1 == null || extraData2 == null) return false;
-
-            if (Math.Abs(extraData1.ItemCondition - extraData2.ItemCondition) > 0.0001f)
-            {
-                return false;
-            }
-
-            if (!OwnerTargetUtility.AreEqual(extraData1.Owner, extraData2.Owner))
-            {
-                return false;
-            }
-
-            return true;
         }
 
         private ExtraData DeepCopyExtraData(IExtraDataGetter extraData)

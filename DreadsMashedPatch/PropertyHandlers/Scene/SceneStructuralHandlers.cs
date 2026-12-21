@@ -36,7 +36,7 @@ public sealed class ScenePhasesHandler : AbstractPropertyHandler<List<IScenePhas
     }
 
     public override bool AreValuesEqual(List<IScenePhaseGetter>? left, List<IScenePhaseGetter>? right) =>
-        SceneSemanticComparison.SequenceEqual(
+        CollectionComparisonHelper.SequenceEqual(
             left,
             right,
             ArePhasesEqual);
@@ -71,7 +71,7 @@ public sealed class SceneActorsHandler : AbstractPropertyHandler<List<ISceneActo
     }
 
     public override bool AreValuesEqual(List<ISceneActorGetter>? left, List<ISceneActorGetter>? right) =>
-        SceneSemanticComparison.SequenceEqual(
+        CollectionComparisonHelper.SequenceEqual(
             left,
             right,
             (first, second) => SceneActorMixIn.Equals(first, second));
@@ -82,6 +82,12 @@ public sealed class SceneActionsHandler : AbstractPropertyHandler<List<ISceneAct
     private static readonly SceneAction.TranslationMask SemanticMask = new(defaultOn: true)
     {
         Unused = new ScenePhaseUnusedData.TranslationMask(defaultOn: false)
+    };
+
+    private static readonly SceneAction.TranslationMask NonFloatFields = new(true)
+    {
+        Unused = new ScenePhaseUnusedData.TranslationMask(false),
+        LoopingMax = false, LoopingMin = false, TimerSeconds = false
     };
 
     public override string PropertyName => "Actions";
@@ -103,27 +109,11 @@ public sealed class SceneActionsHandler : AbstractPropertyHandler<List<ISceneAct
     }
 
     public override bool AreValuesEqual(List<ISceneActionGetter>? left, List<ISceneActionGetter>? right) =>
-        SceneSemanticComparison.SequenceEqual(
+        CollectionComparisonHelper.SequenceEqual(
             left,
             right,
-            (first, second) => SceneActionMixIn.Equals(first, second, SemanticMask));
-}
-
-internal static class SceneSemanticComparison
-{
-    public static bool SequenceEqual<T>(
-        IReadOnlyList<T>? left,
-        IReadOnlyList<T>? right,
-        Func<T, T, bool> equals)
-    {
-        if (left == null || right == null) return left == null && right == null;
-        if (left.Count != right.Count) return false;
-
-        for (var index = 0; index < left.Count; index++)
-        {
-            if (!equals(left[index], right[index])) return false;
-        }
-
-        return true;
-    }
+            (first, second) => SceneActionMixIn.Equals(first, second, NonFloatFields)
+                && FloatComparison.AreEqual(first.LoopingMax, second.LoopingMax)
+                && FloatComparison.AreEqual(first.LoopingMin, second.LoopingMin)
+                && FloatComparison.AreEqual(first.TimerSeconds, second.TimerSeconds));
 }

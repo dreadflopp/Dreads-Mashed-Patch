@@ -53,7 +53,7 @@ public class PerkRecordHandler : AbstractRecordHandler
         { "EditorID", new EditorIDHandler() },
         { "MajorRecordFlagsRaw", new MajorRecordFlagsRawHandler(typeof(SkyrimMajorRecord.SkyrimMajorRecordFlag), typeof(Perk.MajorFlag)) },
         { "VirtualMachineAdapter", new GeneratedCopyReflectionPropertyHandler<IPerkAdapterGetter, PerkAdapter, IPerk, IPerkGetter>(
-            "VirtualMachineAdapter", value => value.DeepCopy(), PerkAdapterMixIn.Equals) },
+            "VirtualMachineAdapter", value => value.DeepCopy(), CollectionEntryComparison.PerkAdapterEqual) },
         { "Name", new TranslatedStringReflectionPropertyHandler<IPerk, IPerkGetter>("Name") },
         { "Description", new TranslatedStringReflectionPropertyHandler<IPerk, IPerkGetter>("Description") },
         { "Icons", new SimpleReflectionIconsPropertyHandler<IPerk, IPerkGetter>("Icons") },

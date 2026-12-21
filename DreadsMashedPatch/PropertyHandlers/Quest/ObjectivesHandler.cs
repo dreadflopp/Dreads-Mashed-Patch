@@ -167,26 +167,9 @@ namespace DreadsMashedPatch.PropertyHandlers.Quest
             if (target1.AliasID != target2.AliasID) return false;
             if (target1.Flags != target2.Flags) return false;
 
-            if (!AreConditionsEqual(target1.Conditions, target2.Conditions)) return false;
+            if (!NestedConditionComparison.AreEqual(target1.Conditions, target2.Conditions)) return false;
 
             return true;
-        }
-
-        private bool AreConditionsEqual(IReadOnlyList<IConditionGetter> conditions1, IReadOnlyList<IConditionGetter> conditions2)
-        {
-            if (conditions1.Count != conditions2.Count) return false;
-
-            // xEdit represents CTDA as an ordered array. Reordering can change OR-group semantics.
-            for (int i = 0; i < conditions1.Count; i++)
-            {
-                if (!AreConditionsEqual(conditions1[i], conditions2[i])) return false;
-            }
-            return true;
-        }
-
-        private bool AreConditionsEqual(IConditionGetter condition1, IConditionGetter condition2)
-        {
-            return ConditionMixIn.Equals(condition1, condition2);
         }
     }
 }

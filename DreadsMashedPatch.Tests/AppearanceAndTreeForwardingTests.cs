@@ -246,11 +246,13 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
     }
 
     [Theory]
+    [InlineData(0.9000001f, false, 0.9f)]
+    [InlineData(0.9000001f, true, 0.98f)]
     [InlineData(0.90005f, false, 0.9f)]
     [InlineData(1.1f, false, 0.9f)]
-    [InlineData(0.90005f, true, 0.98f)]
+    [InlineData(0.90005f, true, 0.90005f)]
     [InlineData(1.1f, true, 1.1f)]
-    public void NpcHeightToleranceDeterminesWhetherANewValueTakesOwnership(
+    public void NpcHeightKeyDeterminesWhetherANewValueTakesOwnership(
         float laterHeight, bool knowsEarlier, float expectedHeight)
     {
         var original = new Npc(RecordKey, SkyrimRelease.SkyrimSE)

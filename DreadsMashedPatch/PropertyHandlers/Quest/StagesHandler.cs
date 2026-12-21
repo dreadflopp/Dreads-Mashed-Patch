@@ -164,7 +164,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Quest
         private bool AreLogEntriesEqual(IQuestLogEntryGetter logEntry1, IQuestLogEntryGetter logEntry2)
         {
             if (logEntry1.Flags != logEntry2.Flags) return false;
-            if (!AreConditionsEqual(logEntry1.Conditions, logEntry2.Conditions)) return false;
+            if (!NestedConditionComparison.AreEqual(logEntry1.Conditions, logEntry2.Conditions)) return false;
             if (!AreTranslatedStringsEqual(logEntry1.Entry, logEntry2.Entry)) return false;
             if (logEntry1.NextQuest.FormKey != logEntry2.NextQuest.FormKey) return false;
             if (!AreByteSlicesEqual(logEntry1.SCHR, logEntry2.SCHR)) return false;
@@ -186,23 +186,6 @@ namespace DreadsMashedPatch.PropertyHandlers.Quest
             if (!slice1.HasValue || !slice2.HasValue) return false;
             if (slice1.Value.Length != slice2.Value.Length) return false;
             return slice1.Value.Span.SequenceEqual(slice2.Value.Span);
-        }
-
-        private bool AreConditionsEqual(IReadOnlyList<IConditionGetter> conditions1, IReadOnlyList<IConditionGetter> conditions2)
-        {
-            if (conditions1.Count != conditions2.Count) return false;
-
-            // xEdit represents CTDA as an ordered array. Reordering can change OR-group semantics.
-            for (int i = 0; i < conditions1.Count; i++)
-            {
-                if (!AreConditionsEqual(conditions1[i], conditions2[i])) return false;
-            }
-            return true;
-        }
-
-        private bool AreConditionsEqual(IConditionGetter condition1, IConditionGetter condition2)
-        {
-            return ConditionMixIn.Equals(condition1, condition2);
         }
     }
 }

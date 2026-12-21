@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.General;
 using System.Collections.Generic;
 using Mutagen.Bethesda.Skyrim;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
@@ -8,6 +9,9 @@ namespace DreadsMashedPatch.PropertyHandlers.ConstructibleObject
     {
         public override string PropertyName => "Items";
         public override ListSemantics Semantics => ListSemantics.SortedKeyed;
+
+        protected override bool IsItemEqual(IContainerEntryGetter? left, IContainerEntryGetter? right) =>
+            OwnerTargetUtility.EntriesEqual(left, right);
 
         protected override bool IsItemIdentityEqual(IContainerEntryGetter? left, IContainerEntryGetter? right) =>
             left?.Item.Item.FormKey == right?.Item.Item.FormKey;

@@ -22,6 +22,21 @@ public sealed class LightingPresetHandler : AbstractPropertyHandler<LightingPres
                 lighting.SamplingRepartitionRangeFactor)
             : null;
 
+    public override bool AreValuesEqual(LightingPresetValue? left, LightingPresetValue? right) =>
+        left is null || right is null ? left is null && right is null
+            : FloatComparison.AreEqual(left.Intensity, right.Intensity)
+                && FloatComparison.AreEqual(left.CustomColorContribution, right.CustomColorContribution)
+                && FloatComparison.ColorChannelsEqual(left.ColorR, right.ColorR)
+                && FloatComparison.ColorChannelsEqual(left.ColorG, right.ColorG)
+                && FloatComparison.ColorChannelsEqual(left.ColorB, right.ColorB)
+                && FloatComparison.AreEqual(left.DensityContribution, right.DensityContribution)
+                && FloatComparison.AreEqual(left.DensitySize, right.DensitySize)
+                && FloatComparison.AreEqual(left.DensityWindSpeed, right.DensityWindSpeed)
+                && FloatComparison.AreEqual(left.DensityFallingSpeed, right.DensityFallingSpeed)
+                && FloatComparison.AreEqual(left.PhaseFunctionContribution, right.PhaseFunctionContribution)
+                && FloatComparison.AreEqual(left.PhaseFunctionScattering, right.PhaseFunctionScattering)
+                && FloatComparison.AreEqual(left.SamplingRepartitionRangeFactor, right.SamplingRepartitionRangeFactor);
+
     public override void SetValue(IMajorRecord record, LightingPresetValue? value)
     {
         if (record is not IVolumetricLighting lighting || value is null) return;

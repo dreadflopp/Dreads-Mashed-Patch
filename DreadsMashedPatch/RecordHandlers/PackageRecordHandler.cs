@@ -38,7 +38,7 @@ public class PackageRecordHandler : AbstractRecordHandler
         { "EditorID", new EditorIDHandler() },
         { "MajorRecordFlagsRaw", new MajorRecordFlagsRawHandler(typeof(SkyrimMajorRecord.SkyrimMajorRecordFlag)) },
         { "VirtualMachineAdapter", new GeneratedCopyReflectionPropertyHandler<IPackageAdapterGetter, PackageAdapter, IPackage, IPackageGetter>(
-            "VirtualMachineAdapter", value => value.DeepCopy(), PackageAdapterMixIn.Equals) },
+            "VirtualMachineAdapter", value => value.DeepCopy(), CollectionEntryComparison.PackageAdapterEqual) },
         { "Flags", new SimpleReflectionFlagPropertyHandler<Package.Flag, IPackage, IPackageGetter>("Flags") },
         { "Type", new SimpleReflectionPropertyHandler<Package.Types, IPackage, IPackageGetter>("Type") },
         { "InterruptOverride", new SimpleReflectionPropertyHandler<Package.Interrupt, IPackage, IPackageGetter>("InterruptOverride") },
@@ -52,7 +52,7 @@ public class PackageRecordHandler : AbstractRecordHandler
         { "ScheduleDurationInMinutes", new SimpleReflectionPropertyHandler<int, IPackage, IPackageGetter>("ScheduleDurationInMinutes") },
         { "Conditions", new ConditionsHandler<IPackage, IPackageGetter>(record => record.Conditions, record => record.Conditions) },
         { "IdleAnimations", new GeneratedCopyReflectionPropertyHandler<IPackageIdlesGetter, PackageIdles, IPackage, IPackageGetter>(
-            "IdleAnimations", value => value.DeepCopy(), PackageIdlesMixIn.Equals) },
+            "IdleAnimations", value => value.DeepCopy(), AggregateComparison.PackageIdlesEqual) },
         { "CombatStyle", new SimpleReflectionFormLinkPropertyHandler<ICombatStyleGetter, IPackage, IPackageGetter>("CombatStyle") },
         { "OwnerQuest", new SimpleReflectionFormLinkPropertyHandler<IQuestGetter, IPackage, IPackageGetter>("OwnerQuest") },
         { "OnBegin", new GeneratedCopyReflectionPropertyHandler<IPackageEventGetter, PackageEvent, IPackage, IPackageGetter>(

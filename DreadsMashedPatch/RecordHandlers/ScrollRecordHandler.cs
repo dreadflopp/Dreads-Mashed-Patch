@@ -49,11 +49,11 @@ public class ScrollRecordHandler : AbstractRecordHandler
         { "BaseCost", new SimpleReflectionPropertyHandler<uint, IScroll, IScrollGetter>("BaseCost") },
         { "Flags", new SimpleReflectionFlagPropertyHandler<SpellDataFlag, IScroll, IScrollGetter>("Flags") },
         { "Type", new SimpleReflectionPropertyHandler<SpellType, IScroll, IScrollGetter>("Type") },
-        { "ChargeTime", new SimpleReflectionPropertyHandler<float, IScroll, IScrollGetter>("ChargeTime", 0.001f) },
+        { "ChargeTime", new SimpleReflectionPropertyHandler<float, IScroll, IScrollGetter>("ChargeTime") },
         { "CastType", new SimpleReflectionPropertyHandler<CastType, IScroll, IScrollGetter>("CastType") },
         { "TargetType", new SimpleReflectionPropertyHandler<TargetType, IScroll, IScrollGetter>("TargetType") },
-        { "CastDuration", new SimpleReflectionPropertyHandler<float, IScroll, IScrollGetter>("CastDuration", 0.001f) },
-        { "Range", new SimpleReflectionPropertyHandler<float, IScroll, IScrollGetter>("Range", 0.001f) },
+        { "CastDuration", new SimpleReflectionPropertyHandler<float, IScroll, IScrollGetter>("CastDuration") },
+        { "Range", new SimpleReflectionPropertyHandler<float, IScroll, IScrollGetter>("Range") },
         { "HalfCostPerk", new SimpleReflectionFormLinkPropertyHandler<IPerkGetter, IScroll, IScrollGetter>("HalfCostPerk") },
         { "Effects", new EffectsHandler() }
     };

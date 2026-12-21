@@ -50,7 +50,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Race
 
             foreach (var kvp in value1)
             {
-                if (!value2.TryGetValue(kvp.Key, out var rhsValue) || kvp.Value != rhsValue)
+                if (!value2.TryGetValue(kvp.Key, out var rhsValue) || !FloatComparison.AreEqual(kvp.Value, rhsValue))
                 {
                     return false;
                 }

@@ -20,8 +20,8 @@ public class SoundCategoryRecordHandler : AbstractRecordHandler
         { "Name", new TranslatedStringReflectionPropertyHandler<ISoundCategory, ISoundCategoryGetter>("Name") },
         { "Flags", new SimpleReflectionFlagPropertyHandler<SoundCategory.Flag, ISoundCategory, ISoundCategoryGetter>("Flags") },
         { "Parent", new SimpleReflectionFormLinkPropertyHandler<ISoundCategoryGetter, ISoundCategory, ISoundCategoryGetter>("Parent") },
-        { "StaticVolumeMultiplier", new SimpleReflectionPropertyHandler<float?, ISoundCategory, ISoundCategoryGetter>("StaticVolumeMultiplier") },
-        { "DefaultMenuVolume", new SimpleReflectionPropertyHandler<float?, ISoundCategory, ISoundCategoryGetter>("DefaultMenuVolume") }
+        { "StaticVolumeMultiplier", new SimpleReflectionPropertyHandler<float?, ISoundCategory, ISoundCategoryGetter>("StaticVolumeMultiplier", equals: FloatComparison.SoundVolumesEqual) },
+        { "DefaultMenuVolume", new SimpleReflectionPropertyHandler<float?, ISoundCategory, ISoundCategoryGetter>("DefaultMenuVolume", equals: FloatComparison.SoundVolumesEqual) }
     };
 
     public override IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter>[] GetRecordContexts(

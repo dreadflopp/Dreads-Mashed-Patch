@@ -15,19 +15,8 @@ public class PlacementPropertyHandler<TRecord, TRecordGetter>
     where TRecordGetter : class, IMajorRecordGetter
 {
     public PlacementPropertyHandler()
-        : base("Placement", value => value.DeepCopy(), PlacementMixIn.Equals)
+        : base("Placement", value => value.DeepCopy(), GeometryComparison.Placement)
     {
-    }
-
-    public override bool AreValuesEqual(IPlacementGetter? value1, IPlacementGetter? value2)
-    {
-        if (value1 == null || value2 == null)
-        {
-            return value1 == null && value2 == null;
-        }
-
-        return P3FloatComparison.PositionsEqual(value1.Position, value2.Position)
-            && P3FloatComparison.RotationsEqual(value1.Rotation, value2.Rotation);
     }
 
     public override string FormatValue(object? value)
@@ -58,13 +47,13 @@ public class PlacementPropertyHandler<TRecord, TRecordGetter>
 
     private static string FormatPositionComponent(float value)
     {
-        var normalized = value == 0f ? 0f : value;
+        var normalized = FloatComparison.GetKey(value) / 1_000_000d;
         return normalized.ToString("F6", CultureInfo.InvariantCulture);
     }
 
     private static string FormatRotationComponent(float radians)
     {
-        return P3FloatComparison.NormalizedDegreesAtXEditPrecision(radians)
+        return (FloatComparison.RotationKey(radians) / 10_000d)
             .ToString("F4", CultureInfo.InvariantCulture);
     }
 }

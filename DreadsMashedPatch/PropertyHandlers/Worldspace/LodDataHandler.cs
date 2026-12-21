@@ -59,10 +59,6 @@ public sealed class LodDataHandler : AbstractPropertyHandler<WorldspaceLodDataVa
         }
 
         return value1.Water.Equals(value2.Water)
-            && NullableFloatEquals(value1.Height, value2.Height);
+            && FloatComparison.AreEqual(value1.Height, value2.Height);
     }
-
-    private static bool NullableFloatEquals(float? left, float? right)
-        => left.HasValue == right.HasValue
-            && (!left.HasValue || Math.Abs(left.Value - right!.Value) < 0.0001f);
 }

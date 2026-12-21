@@ -33,13 +33,13 @@ public sealed class FlareDefinitionHandler : AbstractPropertyHandler<FlareDefini
     public override bool AreValuesEqual(FlareDefinitionValue? left, FlareDefinitionValue? right)
     {
         if (left is null || right is null) return left is null && right is null;
-        if (left.ColorInfluence != right.ColorInfluence || left.FadeDistanceRadiusScale != right.FadeDistanceRadiusScale)
+        if (!FloatComparison.AreEqual(left.ColorInfluence, right.ColorInfluence)
+            || !FloatComparison.AreEqual(left.FadeDistanceRadiusScale, right.FadeDistanceRadiusScale))
             return false;
         if (left.Sprites is null || right.Sprites is null) return left.Sprites is null && right.Sprites is null;
         return left.Sprites.Count == right.Sprites.Count && left.Sprites.Zip(right.Sprites)
             .All(pair => SpritesEqual(pair.First, pair.Second));
     }
-    private static readonly LensFlareSpriteData.TranslationMask NonTintMask = new(true) { Tint = false };
 
     private static bool SpritesEqual(ILensFlareSpriteGetter left, ILensFlareSpriteGetter right)
     {
@@ -49,6 +49,11 @@ public sealed class FlareDefinitionHandler : AbstractPropertyHandler<FlareDefini
         // LFSD stores NoAlphaFloat RGB; Opacity is the independent authored opacity field.
         return left.Data.Tint.R == right.Data.Tint.R && left.Data.Tint.G == right.Data.Tint.G
             && left.Data.Tint.B == right.Data.Tint.B
-            && LensFlareSpriteDataMixIn.Equals(left.Data, right.Data, NonTintMask);
+            && left.Data.Flags == right.Data.Flags
+            && FloatComparison.AreEqual(left.Data.Width, right.Data.Width)
+            && FloatComparison.AreEqual(left.Data.Height, right.Data.Height)
+            && FloatComparison.AreEqual(left.Data.Position, right.Data.Position)
+            && FloatComparison.AreEqual(left.Data.AngularFade, right.Data.AngularFade)
+            && FloatComparison.AreEqual(left.Data.Opacity, right.Data.Opacity);
     }
 }

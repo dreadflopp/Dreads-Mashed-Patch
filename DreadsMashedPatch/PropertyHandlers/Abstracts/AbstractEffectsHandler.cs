@@ -67,7 +67,13 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
             if (item1 == null && item2 == null) return true;
             if (item1 == null || item2 == null) return false;
 
-            return item1.Equals(item2);
+            var a = item1.Data;
+            var b = item2.Data;
+            return item1.BaseEffect.FormKey == item2.BaseEffect.FormKey
+                && (a is null || b is null ? a is null && b is null
+                    : FloatComparison.AreEqual(a.Magnitude, b.Magnitude)
+                        && a.Area == b.Area && a.Duration == b.Duration)
+                && NestedConditionComparison.AreEqual(item1.Conditions, item2.Conditions);
         }
 
         protected override IEffectGetter CopyItemForForwardContext(IEffectGetter item)

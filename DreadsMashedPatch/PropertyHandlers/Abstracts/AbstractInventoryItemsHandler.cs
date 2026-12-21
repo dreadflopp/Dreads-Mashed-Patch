@@ -66,30 +66,12 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
             var unmatched = value2.ToList();
             foreach (var item1 in value1)
             {
-                var matchIndex = unmatched.FindIndex(item2 => AreItemContentsEqual(item1, item2));
+                var matchIndex = unmatched.FindIndex(item2 => OwnerTargetUtility.EntriesEqual(item1, item2));
                 if (matchIndex < 0) return false;
                 unmatched.RemoveAt(matchIndex);
             }
 
             return true;
-        }
-
-        private static bool AreItemContentsEqual(ContainerEntry? item1, ContainerEntry? item2)
-        {
-            if (item1 == null && item2 == null) return true;
-            if (item1 == null || item2 == null) return false;
-            if (item1.Item.Item.FormKey != item2.Item.Item.FormKey) return false;
-            if (item1.Item.Count != item2.Item.Count) return false;
-
-            var data1 = item1.Data;
-            var data2 = item2.Data;
-            if (data1 == null || data2 == null)
-            {
-                return data1 == null && data2 == null;
-            }
-
-            return Math.Abs(data1.ItemCondition - data2.ItemCondition) <= 0.001f
-                   && OwnerTargetUtility.AreEqual(data1.Owner, data2.Owner);
         }
 
         protected override bool IsItemEqual(ContainerEntry? item1, ContainerEntry? item2)
@@ -232,7 +214,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
 
             var hasChanges = false;
 
-            if (Math.Abs(recordData.ItemCondition - forwardData.ItemCondition) > 0.001f)
+            if (!FloatComparison.AreEqual(recordData.ItemCondition, forwardData.ItemCondition))
             {
                 if (HasPermissionsToModify(recordMod, forwardItem.OwnerMod))
                 {
@@ -279,7 +261,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
             {
                 var exactIndex = recordItemsForFormKey.FindIndex(candidate =>
                     !usedRecordIndices.Contains(candidate.Index)
-                    && AreItemContentsEqual(forwardItem.Value, candidate.Item));
+                    && OwnerTargetUtility.EntriesEqual(forwardItem.Value, candidate.Item));
                 if (exactIndex < 0)
                 {
                     remainingForwardItems.Add(forwardItem);
@@ -328,7 +310,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
                 return cost;
             }
 
-            if (Math.Abs(forwardItem.Data.ItemCondition - recordItem.Data.ItemCondition) > 0.001f) cost += 1;
+            if (!FloatComparison.AreEqual(forwardItem.Data.ItemCondition, recordItem.Data.ItemCondition)) cost += 1;
 
             if (!OwnerTargetUtility.AreEqual(forwardItem.Data.Owner, recordItem.Data.Owner)) cost += 1;
 

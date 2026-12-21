@@ -86,7 +86,7 @@ public sealed class PlacedObjectPlacementHandlerTests
 
         Assert.True(handler.AreValuesEqual(original, winning));
         Assert.Equal(
-            "Position=(2002.195312, -568.987854, -5.750885), RotationDegrees=(306.5770, 314.8619, 308.9492)",
+            "Position=(2002.195312, -568.987854, -5.750885), RotationDegrees=(306.5771, 314.8619, 308.9492)",
             handler.FormatValue(original));
     }
 

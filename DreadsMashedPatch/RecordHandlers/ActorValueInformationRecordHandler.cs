@@ -23,7 +23,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "Description", new TranslatedStringReflectionPropertyHandler<IActorValueInformation, IActorValueInformationGetter>("Description") },
             { "Abbreviation", new SimpleReflectionPropertyHandler<string, IActorValueInformation, IActorValueInformationGetter>("Abbreviation") },
             { "Skill", new GeneratedCopyReflectionPropertyHandler<IActorValueSkillGetter, ActorValueSkill, IActorValueInformation, IActorValueInformationGetter>(
-                "Skill", value => value.DeepCopy(), ActorValueSkillMixIn.Equals) },
+                "Skill", value => value.DeepCopy(), AggregateComparison.ActorValueSkillEqual) },
             { "PerkTree", new PerkTreeHandler() }
         };
 

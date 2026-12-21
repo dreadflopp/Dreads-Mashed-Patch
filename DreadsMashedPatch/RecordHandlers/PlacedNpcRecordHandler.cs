@@ -44,7 +44,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "EncounterZone", new SimpleReflectionFormLinkPropertyHandler<IEncounterZoneGetter, IPlacedNpc, IPlacedNpcGetter>("EncounterZone") },
             { "RagdollPose", new RagdollPosePropertyHandler<IPlacedNpc, IPlacedNpcGetter>() },
             { "Patrol", new GeneratedCopyReflectionPropertyHandler<IPatrolGetter, Patrol, IPlacedNpc, IPlacedNpcGetter>(
-                "Patrol", value => value.DeepCopy(), PatrolMixIn.Equals) },
+                "Patrol", value => value.DeepCopy(), AggregateComparison.PatrolEqual) },
             { "LevelModifier", new SimpleReflectionPropertyHandler<Level?, IPlacedNpc, IPlacedNpcGetter>("LevelModifier") },
             { "MerchantContainer", new SimpleReflectionFormLinkPropertyHandler<IPlacedObjectGetter, IPlacedNpc, IPlacedNpcGetter>("MerchantContainer") },
             { "Count", new SimpleReflectionPropertyHandler<int?, IPlacedNpc, IPlacedNpcGetter>("Count") },
@@ -53,7 +53,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "LinkedReferences", new GeneratedCopyReflectionListPropertyHandler<ILinkedReferencesGetter, LinkedReferences, IPlacedNpc, IPlacedNpcGetter>(
                 "LinkedReferences", ListSemantics.SortedKeyed, value => value.DeepCopy(), LinkedReferencesMixIn.Equals,
                 keySelector: entry => entry.KeywordOrReference.FormKey) },
-            { "ActivateParents", new GeneratedCopyReflectionPropertyHandler<IActivateParentsGetter, ActivateParents, IPlacedNpc, IPlacedNpcGetter>("ActivateParents", value => value.DeepCopy(), ActivateParentsMixIn.Equals) },
+            { "ActivateParents", new GeneratedCopyReflectionPropertyHandler<IActivateParentsGetter, ActivateParents, IPlacedNpc, IPlacedNpcGetter>("ActivateParents", value => value.DeepCopy(), CollectionEntryComparison.ActivateParentsEqual) },
             { "LinkedReferenceColor", new GeneratedCopyReflectionPropertyHandler<ILinkedReferenceColorGetter, LinkedReferenceColor, IPlacedNpc, IPlacedNpcGetter>(
                 "LinkedReferenceColor", value => value.DeepCopy(), LinkedReferenceColorMixIn.Equals) },
             { "PersistentLocation", new SimpleReflectionFormLinkPropertyHandler<ILocationGetter, IPlacedNpc, IPlacedNpcGetter>("PersistentLocation") },

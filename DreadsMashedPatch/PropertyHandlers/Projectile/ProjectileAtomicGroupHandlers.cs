@@ -56,6 +56,15 @@ public sealed class ProjectileTrajectoryHandler : AbstractPropertyHandler<Projec
             projectile.RelaunchInterval);
     }
 
+    public override bool AreValuesEqual(ProjectileTrajectoryGroup left, ProjectileTrajectoryGroup right) =>
+        left.Type == right.Type
+        && FloatComparison.AreEqual(left.Gravity, right.Gravity)
+        && FloatComparison.AreEqual(left.Speed, right.Speed)
+        && FloatComparison.AreEqual(left.Range, right.Range)
+        && FloatComparison.AreEqual(left.ConeSpread, right.ConeSpread)
+        && FloatComparison.AreEqual(left.Lifetime, right.Lifetime)
+        && FloatComparison.AreEqual(left.RelaunchInterval, right.RelaunchInterval);
+
     public override void SetValue(IMajorRecord record, ProjectileTrajectoryGroup value)
     {
         var projectile = RequireSetter(record);
@@ -101,6 +110,14 @@ public sealed class ProjectileExplosionHandler : AbstractPropertyHandler<Project
             projectile.ExplosionAltTriggerTimer,
             projectile.CountdownSound.FormKey);
     }
+
+    public override bool AreValuesEqual(ProjectileExplosionGroup left, ProjectileExplosionGroup right) =>
+        left.ExplosionEnabled == right.ExplosionEnabled
+        && left.AlternateTriggerEnabled == right.AlternateTriggerEnabled
+        && left.Explosion == right.Explosion
+        && left.CountdownSound == right.CountdownSound
+        && FloatComparison.AreEqual(left.Proximity, right.Proximity)
+        && FloatComparison.AreEqual(left.Timer, right.Timer);
 
     public override void SetValue(IMajorRecord record, ProjectileExplosionGroup value)
     {
@@ -164,7 +181,7 @@ public sealed class ProjectileMuzzleFlashHandler : AbstractPropertyHandler<Proje
         if (value1 == null || value2 == null) return value1 == null && value2 == null;
         return value1.Enabled == value2.Enabled
             && value1.Light == value2.Light
-            && value1.Duration.Equals(value2.Duration)
+            && FloatComparison.AreEqual(value1.Duration, value2.Duration)
             && string.Equals(
                 AssetPathHelper.NormalizeForComparison(value1.ModelPath),
                 AssetPathHelper.NormalizeForComparison(value2.ModelPath),
@@ -243,6 +260,10 @@ public sealed class ProjectileCollisionHandler : AbstractPropertyHandler<Project
         var projectile = (IProjectileGetter)record;
         return new(projectile.CollisionRadius, projectile.CollisionLayer.FormKey);
     }
+
+    public override bool AreValuesEqual(ProjectileCollisionGroup left, ProjectileCollisionGroup right) =>
+        left.Layer == right.Layer
+        && FloatComparison.AreEqual(left.Radius, right.Radius);
 
     public override void SetValue(IMajorRecord record, ProjectileCollisionGroup value)
     {

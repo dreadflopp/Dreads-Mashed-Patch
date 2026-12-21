@@ -25,7 +25,7 @@ public class SoundOutputModelRecordHandler : AbstractRecordHandler
         { "CNAM", new SimpleReflectionBinaryDataPropertyHandler<ISoundOutputModel, ISoundOutputModelGetter>("CNAM") },
         { "SNAM", new SimpleReflectionBinaryDataPropertyHandler<ISoundOutputModel, ISoundOutputModelGetter>("SNAM") },
         { "OutputChannels", new GeneratedCopyReflectionPropertyHandler<ISoundOutputChannelsGetter, SoundOutputChannels, ISoundOutputModel, ISoundOutputModelGetter>("OutputChannels", value => value.DeepCopy(), SoundOutputChannelsMixIn.Equals) },
-        { "Attenuation", new GeneratedCopyReflectionPropertyHandler<ISoundOutputAttenuationGetter, SoundOutputAttenuation, ISoundOutputModel, ISoundOutputModelGetter>("Attenuation", value => value.DeepCopy(), SoundOutputAttenuationMixIn.Equals) }
+        { "Attenuation", new GeneratedCopyReflectionPropertyHandler<ISoundOutputAttenuationGetter, SoundOutputAttenuation, ISoundOutputModel, ISoundOutputModelGetter>("Attenuation", value => value.DeepCopy(), AggregateComparison.SoundOutputAttenuationEqual) }
     };
 
     public override IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter>[] GetRecordContexts(

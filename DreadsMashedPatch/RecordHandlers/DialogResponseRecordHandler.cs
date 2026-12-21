@@ -39,7 +39,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "VirtualMachineAdapter", new VirtualMachineAdapterHandler() },
             { "Flags", new FlagsHandler() },
 
-            { "ResetHours", new SimpleReflectionPropertyHandler<float, IDialogResponses, IDialogResponsesGetter>("Flags.ResetHours") },
+            { "ResetHours", new SimpleReflectionPropertyHandler<float, IDialogResponses, IDialogResponsesGetter>("Flags.ResetHours", equals: FloatComparison.StoredInteger(ushort.MaxValue, 24)) },
             { "Topic", new SimpleReflectionFormLinkPropertyHandler<IDialogTopicGetter, IDialogResponses, IDialogResponsesGetter>("Topic") },
             { "FavorLevel", new SimpleReflectionPropertyHandler<FavorLevel?, IDialogResponses, IDialogResponsesGetter>("FavorLevel") },
             { "LinkTo", new SimpleReflectionListPropertyHandler<IFormLinkGetter<IDialogTopicGetter>, IDialogResponses, IDialogResponsesGetter>("LinkTo", ListSemantics.AlignedOrdered) },

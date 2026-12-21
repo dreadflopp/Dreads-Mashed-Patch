@@ -119,6 +119,20 @@ public sealed class NpcItemExtraDataTests
             [other, first, first]));
     }
 
+    [Theory]
+    [InlineData(0.5000004f, false)]
+    [InlineData(0.5000006f, true)]
+    public void DuplicateMatchingAndReconciliationAgreeOnConditionKeys(float candidate, bool changed)
+    {
+        var forward = ForwardItem(ExtraData(0.5f), PatchModKey);
+        var other = Entry(ItemFormKey, ExtraData(0.50001f));
+        var incoming = Entry(ItemFormKey, ExtraData(candidate));
+        Assert.Equal(!changed, Handler.AreValuesEqual([forward.Value, other], [other, incoming]));
+        var mod = new SkyrimMod(PatchModKey, SkyrimRelease.SkyrimSE);
+        Assert.Equal(changed, Handler.ReconcileExtraData(PatchModKey.ToString(), mod, forward, incoming.Data, []));
+        Assert.Equal(changed ? candidate : 0.5f, forward.Value.Data!.ItemCondition);
+    }
+
     private static ListPropertyValueContext<ContainerEntry> ForwardItem(
         ExtraData? data,
         ModKey ownerMod)

@@ -75,7 +75,7 @@ public abstract class AbstractScriptListPropertyHandler : AbstractListPropertyHa
             IScriptIntPropertyGetter value1 when property2 is IScriptIntPropertyGetter value2 =>
                 value1.Data == value2.Data,
             IScriptFloatPropertyGetter value1 when property2 is IScriptFloatPropertyGetter value2 =>
-                value1.Data.Equals(value2.Data),
+                FloatComparison.AreEqual(value1.Data, value2.Data),
             IScriptStringPropertyGetter value1 when property2 is IScriptStringPropertyGetter value2 =>
                 string.Equals(value1.Data, value2.Data, StringComparison.Ordinal),
             IScriptObjectPropertyGetter value1 when property2 is IScriptObjectPropertyGetter value2 =>
@@ -85,7 +85,7 @@ public abstract class AbstractScriptListPropertyHandler : AbstractListPropertyHa
             IScriptIntListPropertyGetter value1 when property2 is IScriptIntListPropertyGetter value2 =>
                 value1.Data.SequenceEqual(value2.Data),
             IScriptFloatListPropertyGetter value1 when property2 is IScriptFloatListPropertyGetter value2 =>
-                value1.Data.SequenceEqual(value2.Data),
+                CollectionComparisonHelper.FloatsEqual(value1.Data, value2.Data),
             IScriptStringListPropertyGetter value1 when property2 is IScriptStringListPropertyGetter value2 =>
                 value1.Data.SequenceEqual(value2.Data, StringComparer.Ordinal),
             IScriptObjectListPropertyGetter value1 when property2 is IScriptObjectListPropertyGetter value2 =>

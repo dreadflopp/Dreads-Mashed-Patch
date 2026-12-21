@@ -7,8 +7,24 @@ namespace DreadsMashedPatch.PropertyHandlers.General;
 
 /// <summary>Keep keyed row reconciliation; limb mesh fields have an independent resource owner.</summary>
 public sealed class BodyPartRowsHandler() : GeneratedCopyReflectionListPropertyHandler<IBodyPartGetter, BodyPart, IBodyPartData, IBodyPartDataGetter>(
-    "Parts", ListSemantics.SortedKeyed, value => value.DeepCopy(), BodyPartMixIn.Equals, keySelector: value => value.PartNode)
+    "Parts", ListSemantics.SortedKeyed, value => value.DeepCopy(), RowsEqual, keySelector: value => value.PartNode)
 {
+    private static readonly BodyPart.TranslationMask NonFloatFields = new(true)
+    {
+        DamageMult = false, TrackingMaxAngle = false, ExplodableDebrisScale = false,
+        SeverableDebrisScale = false, GorePositioning = false, GoreRotation = false, LimbReplacementScale = false
+    };
+
+    private static bool RowsEqual(IBodyPartGetter left, IBodyPartGetter right) =>
+        FloatComparison.AreEqual(left.DamageMult, right.DamageMult)
+        && FloatComparison.AreEqual(left.TrackingMaxAngle, right.TrackingMaxAngle)
+        && FloatComparison.AreEqual(left.ExplodableDebrisScale, right.ExplodableDebrisScale)
+        && FloatComparison.AreEqual(left.SeverableDebrisScale, right.SeverableDebrisScale)
+        && FloatComparison.AreEqual(left.LimbReplacementScale, right.LimbReplacementScale)
+        && P3FloatComparison.AreEqual(left.GorePositioning, right.GorePositioning)
+        && P3FloatComparison.RotationsEqual(left.GoreRotation, right.GoreRotation)
+        && BodyPartMixIn.Equals(left, right, NonFloatFields);
+
     private static readonly BodyPart.TranslationMask MeshMask = new(false)
     { PartNode = true, LimbReplacementModel = true, LimbReplacementScale = true, TextureFilesHashes = true };
     private static readonly BodyPart.TranslationMask DataMask = new(true)
@@ -23,7 +39,7 @@ public sealed class BodyPartRowsHandler() : GeneratedCopyReflectionListPropertyH
     public static IPropertyHandler Meshes()
     {
         var aggregate = new GeneratedCopyReflectionListPropertyHandler<IBodyPartGetter, BodyPart, IBodyPartData, IBodyPartDataGetter>(
-            "Parts", ListSemantics.SortedKeyed, value => value.DeepCopy(), BodyPartMixIn.Equals, keySelector: value => value.PartNode);
+            "Parts", ListSemantics.SortedKeyed, value => value.DeepCopy(), RowsEqual, keySelector: value => value.PartNode);
         return new NestedAssetPropertyHandler<List<IBodyPartGetter>>("Parts.LimbMeshes", aggregate, ProjectMeshes,
             (value, destination) => Merge(destination, value, mesh: true),
             (value, destination) => ProjectMeshes(Merge(destination, value, mesh: true)),
@@ -34,7 +50,7 @@ public sealed class BodyPartRowsHandler() : GeneratedCopyReflectionListPropertyH
         (value ?? []).GroupBy(row => row.PartNode, StringComparer.OrdinalIgnoreCase).SelectMany(group =>
         {
             var rows = group.ToList();
-            var last = rows.FindLastIndex(row => row.LimbReplacementModel.Length != 0 || row.LimbReplacementScale != 0 || row.TextureFilesHashes != null);
+            var last = rows.FindLastIndex(row => row.LimbReplacementModel.Length != 0 || !FloatComparison.AreEqual(row.LimbReplacementScale, 0f) || row.TextureFilesHashes != null);
             return rows.Take(last + 1).Select(row => (IBodyPartGetter)row.DeepCopy(MeshMask));
         }).ToList();
 

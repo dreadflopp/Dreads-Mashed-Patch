@@ -1,9 +1,6 @@
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
-using DreadsMashedPatch;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
-using Noggog;
 
 namespace DreadsMashedPatch.PropertyHandlers.PlacedObject
 {
@@ -52,11 +49,10 @@ namespace DreadsMashedPatch.PropertyHandlers.PlacedObject
             if (value1 == null && value2 == null) return true;
             if (value1 == null || value2 == null) return false;
 
-            const float eps = P3FloatComparison.Float5DecimalsEpsilon;
-            return value1.FovOffset.EqualsWithin(value2.FovOffset, eps)
-                   && value1.FadeOffset.EqualsWithin(value2.FadeOffset, eps)
-                   && value1.EndDistanceCap.EqualsWithin(value2.EndDistanceCap, eps)
-                   && value1.ShadowDepthBias.EqualsWithin(value2.ShadowDepthBias, eps)
+            return FloatComparison.AreEqual(value1.FovOffset, value2.FovOffset)
+                   && FloatComparison.AreEqual(value1.FadeOffset, value2.FadeOffset)
+                   && FloatComparison.AreEqual(value1.EndDistanceCap, value2.EndDistanceCap)
+                   && FloatComparison.AreEqual(value1.ShadowDepthBias, value2.ShadowDepthBias)
                    && value1.Unknown == value2.Unknown;
         }
 

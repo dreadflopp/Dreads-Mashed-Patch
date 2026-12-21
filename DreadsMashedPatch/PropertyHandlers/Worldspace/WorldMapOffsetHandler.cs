@@ -51,7 +51,7 @@ public sealed class WorldMapOffsetHandler : AbstractPropertyHandler<WorldspaceMa
             return value1 == null && value2 == null;
         }
 
-        return Math.Abs(value1.Scale - value2.Scale) < 0.0001f
-            && P3FloatComparison.EqualsWithin(value1.CellOffset, value2.CellOffset);
+        return FloatComparison.AreEqual(value1.Scale, value2.Scale)
+            && P3FloatComparison.AreEqual(value1.CellOffset, value2.CellOffset);
     }
 }

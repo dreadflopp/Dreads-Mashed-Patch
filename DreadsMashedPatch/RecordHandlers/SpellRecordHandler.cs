@@ -28,11 +28,11 @@ namespace DreadsMashedPatch.RecordHandlers
             { "EquipmentType", new SimpleReflectionFormLinkPropertyHandler<IEquipTypeGetter, ISpell, ISpellGetter>("EquipmentType") },
             { "BaseCost", new SimpleReflectionPropertyHandler<uint, ISpell, ISpellGetter>("BaseCost") },
             { "Type", new SimpleReflectionPropertyHandler<SpellType, ISpell, ISpellGetter>("Type") },
-            { "ChargeTime", new SimpleReflectionPropertyHandler<float, ISpell, ISpellGetter>("ChargeTime", 0.001f) },
+            { "ChargeTime", new SimpleReflectionPropertyHandler<float, ISpell, ISpellGetter>("ChargeTime") },
             { "CastType", new SimpleReflectionPropertyHandler<CastType, ISpell, ISpellGetter>("CastType") },
             { "TargetType", new SimpleReflectionPropertyHandler<TargetType, ISpell, ISpellGetter>("TargetType") },
-            { "CastDuration", new SimpleReflectionPropertyHandler<float, ISpell, ISpellGetter>("CastDuration", 0.001f) },
-            { "Range", new SimpleReflectionPropertyHandler<float, ISpell, ISpellGetter>("Range", 0.001f) },
+            { "CastDuration", new SimpleReflectionPropertyHandler<float, ISpell, ISpellGetter>("CastDuration") },
+            { "Range", new SimpleReflectionPropertyHandler<float, ISpell, ISpellGetter>("Range") },
             { "HalfCostPerk", new SimpleReflectionFormLinkPropertyHandler<IPerkGetter, ISpell, ISpellGetter>("HalfCostPerk") },
             { "Effects", new EffectsHandler() }
         };

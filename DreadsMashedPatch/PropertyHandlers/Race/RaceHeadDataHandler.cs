@@ -13,6 +13,8 @@ public sealed class RaceHeadDataHandler : AbstractPropertyHandler<IHeadDataGette
 {
     private readonly MaleFemaleGender _gender;
     private readonly HeadData.TranslationMask _mask;
+    private readonly bool _compareTints;
+    private static readonly TintAssets.TranslationMask TintMetadata = new(true) { Presets = false };
     public override string PropertyName { get; }
     public IReadOnlySet<string> GroupedProperties { get; }
 
@@ -39,6 +41,7 @@ public sealed class RaceHeadDataHandler : AbstractPropertyHandler<IHeadDataGette
                 fields = ["FaceDetails", "DefaultFaceTexture"];
                 break;
             case RaceHeadDataPart.Tints:
+                _compareTints = true;
                 _mask.TintMasks = true;
                 fields = ["TintMasks"];
                 break;
@@ -65,7 +68,15 @@ public sealed class RaceHeadDataHandler : AbstractPropertyHandler<IHeadDataGette
     }
 
     public override bool AreValuesEqual(IHeadDataGetter? left, IHeadDataGetter? right) =>
-        HeadDataMixIn.Equals(left ?? new HeadData(), right ?? new HeadData(), _mask);
+        _compareTints
+            ? CollectionComparisonHelper.SequenceEqual(left?.TintMasks ?? [], right?.TintMasks ?? [], TintsEqual)
+            : HeadDataMixIn.Equals(left ?? new HeadData(), right ?? new HeadData(), _mask);
+
+    private static bool TintsEqual(ITintAssetsGetter a, ITintAssetsGetter b) =>
+        TintAssetsMixIn.Equals(a, b, TintMetadata)
+        && CollectionComparisonHelper.SequenceEqual(a.Presets, b.Presets, (x, y) =>
+            x.Color.Equals(y.Color) && x.Index == y.Index
+            && FloatComparison.AreEqual(x.DefaultValue, y.DefaultValue));
 }
 
 public sealed record RaceHeadDataPresence(bool Present, bool Male, bool Female);

@@ -43,7 +43,7 @@ public class StoryManagerQuestNodeRecordHandler : AbstractRecordHandler
         { "MaxConcurrentQuests", new SimpleReflectionPropertyHandler<uint?, IStoryManagerQuestNode, IStoryManagerQuestNodeGetter>("MaxConcurrentQuests") },
         { "MaxNumQuestsToRun", new SimpleReflectionPropertyHandler<uint?, IStoryManagerQuestNode, IStoryManagerQuestNodeGetter>("MaxNumQuestsToRun") },
         { "Quests", new GeneratedCopyReflectionListPropertyHandler<IStoryManagerQuestGetter, StoryManagerQuest, IStoryManagerQuestNode, IStoryManagerQuestNodeGetter>(
-            "Quests", ListSemantics.AlignedOrdered, value => value.DeepCopy(), StoryManagerQuestMixIn.Equals,
+            "Quests", ListSemantics.AlignedOrdered, value => value.DeepCopy(), CollectionEntryComparison.StoryQuestsEqual,
             keySelector: quest => quest.Quest.FormKey) }
     };
 

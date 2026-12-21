@@ -48,6 +48,13 @@ public sealed class ImpactDecalBoundsHandler : AbstractPropertyHandler<ImpactDec
             decal.MaxHeight);
     }
 
+    public override bool AreValuesEqual(ImpactDecalBounds? left, ImpactDecalBounds? right) =>
+        left is null || right is null ? left is null && right is null
+            : FloatComparison.AreEqual(left.Value.MinWidth, right.Value.MinWidth)
+                && FloatComparison.AreEqual(left.Value.MaxWidth, right.Value.MaxWidth)
+                && FloatComparison.AreEqual(left.Value.MinHeight, right.Value.MinHeight)
+                && FloatComparison.AreEqual(left.Value.MaxHeight, right.Value.MaxHeight);
+
     public override void SetValue(IMajorRecord record, ImpactDecalBounds? value)
     {
         if (record is not IImpact impact || value is not { } bounds) return;
@@ -79,6 +86,11 @@ public sealed class ImpactDecalParallaxHandler : AbstractPropertyHandler<ImpactD
         if (record is not IImpactGetter { Decal: { } decal }) return null;
         return new ImpactDecalParallax(decal.ParallaxScale, decal.ParallaxPasses);
     }
+
+    public override bool AreValuesEqual(ImpactDecalParallax? left, ImpactDecalParallax? right) =>
+        left is null || right is null ? left is null && right is null
+            : left.Value.Passes == right.Value.Passes
+                && FloatComparison.AreEqual(left.Value.Scale, right.Value.Scale);
 
     public override void SetValue(IMajorRecord record, ImpactDecalParallax? value)
     {

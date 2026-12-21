@@ -26,7 +26,4 @@ public sealed class DistantLodMultiplierHandler : AbstractPropertyHandler<float>
 
         worldspace.DistantLodMultiplier = value;
     }
-
-    public override bool AreValuesEqual(float value1, float value2)
-        => Math.Abs(value1 - value2) < 0.0001f;
 }

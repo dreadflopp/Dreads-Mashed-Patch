@@ -48,7 +48,7 @@ public class PlacedMissileRecordHandler : AbstractRecordHandler
             "LinkedReferences", ListSemantics.SortedKeyed, value => value.DeepCopy(), LinkedReferencesMixIn.Equals,
             keySelector: entry => entry.KeywordOrReference.FormKey) },
         { "ActivateParents", new GeneratedCopyReflectionPropertyHandler<IActivateParentsGetter, ActivateParents, IPlacedMissile, IPlacedMissileGetter>(
-            "ActivateParents", value => value.DeepCopy(), ActivateParentsMixIn.Equals) },
+            "ActivateParents", value => value.DeepCopy(), CollectionEntryComparison.ActivateParentsEqual) },
         { "EnableParent", new GeneratedCopyReflectionPropertyHandler<IEnableParentGetter, EnableParent, IPlacedMissile, IPlacedMissileGetter>(
             "EnableParent", value => value.DeepCopy(), EnableParentMixIn.Equals) },
         { "Emittance", new SimpleReflectionFormLinkPropertyHandler<IEmittanceGetter, IPlacedMissile, IPlacedMissileGetter>("Emittance") },
@@ -58,7 +58,7 @@ public class PlacedMissileRecordHandler : AbstractRecordHandler
             "LocationRefTypes", ListSemantics.AlignedOrdered, canBeNull: true) },
         { "LocationReference", new SimpleReflectionFormLinkPropertyHandler<ILocationGetter, IPlacedMissile, IPlacedMissileGetter>("LocationReference") },
         { "DistantLodData", new GeneratedCopyReflectionPropertyHandler<IReadOnlyList<float>, ExtendedList<float>, IPlacedMissile, IPlacedMissileGetter>(
-            "DistantLodData", value => new ExtendedList<float>(value), (left, right) => left.SequenceEqual(right)) },
+            "DistantLodData", value => new ExtendedList<float>(value), CollectionComparisonHelper.FloatsEqual) },
         { "Transform", new TransformPropertyHandler<IPlacedMissile, IPlacedMissileGetter>() }
     };
 

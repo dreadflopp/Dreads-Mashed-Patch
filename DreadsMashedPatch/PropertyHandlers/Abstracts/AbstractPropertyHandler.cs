@@ -24,6 +24,10 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
             if (value1 == null && value2 == null) return true;
             if (value1 == null || value2 == null) return false;
 
+            if ((typeof(T) == typeof(float) || typeof(T) == typeof(float?))
+                && value1 is float a && value2 is float b)
+                return FloatComparison.AreEqual(a, b);
+
             if (value1 is string s1 && value2 is string s2)
             {
                 return StringComparisonHelper.EqualsNormalized(s1, s2);

@@ -52,7 +52,7 @@ public static class RegionDataHandlers
 
     public static IPropertyHandler Audio(bool music)
     {
-        var aggregate = Aggregate<IRegionSoundsGetter, RegionSounds>("Sounds", value => value.DeepCopy(), (a, b) => a.Equals(b));
+        var aggregate = Aggregate<IRegionSoundsGetter, RegionSounds>("Sounds", value => value.DeepCopy(), CollectionEntryComparison.RegionSoundsEqual);
         var name = music ? "Sounds.Music" : "Sounds.Sounds";
         return new NestedAssetPropertyHandler<IRegionSoundsGetter>(name, aggregate, value =>
         {

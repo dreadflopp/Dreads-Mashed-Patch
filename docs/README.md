@@ -21,6 +21,7 @@ source code and executable tests determine actual behavior.
 | Exact Mutagen/xEdit member and writer surfaces | [Reference exporters](REFERENCE_SOURCES.md) |
 | Desktop build, publish, WPF and Proton constraints | [Standalone development](STANDALONE_DEVELOPMENT.md) |
 | NPC perk-write or GLOB/GMST cast failures | [Failure diagnosis](USER-REPORTED-FAILURES-2026-10-10.md) |
+| Float comparisons, plugin evidence and migration | [Migration queue and filters](FLOAT_COMPARISONS.md#finding-the-next-comparisons), [float audit](FLOAT_COMPARISONS.md), [scalar decisions](float-scalars.tsv), [field inventory](float-fields.tsv), [typed sites](float-sites.tsv) |
 | Check registration coverage | [Generated property report](record-handler-coverage.md), [JSON](record-handler-coverage.json) |
 | Check collection drift | [Generated comparison](collection-semantics-comparison.md), [manifest](collection-semantics-manifest.json), [independent expectations](xedit-collection-expectations.json) |
 

@@ -18,24 +18,24 @@ namespace DreadsMashedPatch.RecordHandlers
         {
             { "EditorID", new EditorIDHandler() },
             { "MajorRecordFlagsRaw", new MajorRecordFlagsRawHandler(typeof(SkyrimMajorRecord.SkyrimMajorRecordFlag), typeof(CombatStyle.MajorFlag)) },
-            { "OffensiveMult", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("OffensiveMult", 0.0001f) },
-            { "DefensiveMult", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("DefensiveMult", 0.0001f) },
-            { "GroupOffensiveMult", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("GroupOffensiveMult", 0.0001f) },
-            { "EquipmentScoreMultMelee", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultMelee", 0.0001f) },
-            { "EquipmentScoreMultMagic", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultMagic", 0.0001f) },
-            { "EquipmentScoreMultRanged", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultRanged", 0.0001f) },
-            { "EquipmentScoreMultShout", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultShout", 0.0001f) },
-            { "EquipmentScoreMultUnarmed", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultUnarmed", 0.0001f) },
-            { "EquipmentScoreMultStaff", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultStaff", 0.0001f) },
-            { "AvoidThreatChance", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("AvoidThreatChance", 0.0001f) },
+            { "OffensiveMult", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("OffensiveMult") },
+            { "DefensiveMult", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("DefensiveMult") },
+            { "GroupOffensiveMult", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("GroupOffensiveMult") },
+            { "EquipmentScoreMultMelee", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultMelee") },
+            { "EquipmentScoreMultMagic", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultMagic") },
+            { "EquipmentScoreMultRanged", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultRanged") },
+            { "EquipmentScoreMultShout", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultShout") },
+            { "EquipmentScoreMultUnarmed", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultUnarmed") },
+            { "EquipmentScoreMultStaff", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("EquipmentScoreMultStaff") },
+            { "AvoidThreatChance", new SimpleReflectionPropertyHandler<float, ICombatStyle, ICombatStyleGetter>("AvoidThreatChance") },
             { "CSMD", new SimpleReflectionPropertyHandler<ReadOnlyMemorySlice<byte>?, ICombatStyle, ICombatStyleGetter>("CSMD") },
             { "Melee", new GeneratedCopyReflectionPropertyHandler<ICombatStyleMeleeGetter, CombatStyleMelee, ICombatStyle, ICombatStyleGetter>(
-                "Melee", value => value.DeepCopy(), CombatStyleMeleeMixIn.Equals) },
+                "Melee", value => value.DeepCopy(), AggregateComparison.CombatStyleMeleeEqual) },
             { "CloseRange", new GeneratedCopyReflectionPropertyHandler<ICombatStyleCloseRangeGetter, CombatStyleCloseRange, ICombatStyle, ICombatStyleGetter>(
-                "CloseRange", value => value.DeepCopy(), CombatStyleCloseRangeMixIn.Equals) },
-            { "LongRangeStrafeMult", new SimpleReflectionPropertyHandler<float?, ICombatStyle, ICombatStyleGetter>("LongRangeStrafeMult", 0.0001f) },
+                "CloseRange", value => value.DeepCopy(), AggregateComparison.CombatStyleCloseRangeEqual) },
+            { "LongRangeStrafeMult", new SimpleReflectionPropertyHandler<float?, ICombatStyle, ICombatStyleGetter>("LongRangeStrafeMult") },
             { "Flight", new GeneratedCopyReflectionPropertyHandler<ICombatStyleFlightGetter, CombatStyleFlight, ICombatStyle, ICombatStyleGetter>(
-                "Flight", value => value.DeepCopy(), CombatStyleFlightMixIn.Equals) },
+                "Flight", value => value.DeepCopy(), AggregateComparison.CombatStyleFlightEqual) },
             { "Flags", new SimpleReflectionFlagPropertyHandler<Mutagen.Bethesda.Skyrim.CombatStyle.Flag, ICombatStyle, ICombatStyleGetter>("Flags") },
 
         };

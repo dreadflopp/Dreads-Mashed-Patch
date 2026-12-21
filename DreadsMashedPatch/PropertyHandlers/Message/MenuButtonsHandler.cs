@@ -42,7 +42,9 @@ namespace DreadsMashedPatch.PropertyHandlers.Message
 
         protected override bool IsItemEqual(IMessageButtonGetter? item1, IMessageButtonGetter? item2)
         {
-            return object.Equals(item1, item2);
+            if (item1 is null || item2 is null) return item1 is null && item2 is null;
+            return Equals(item1.Text, item2.Text)
+                && NestedConditionComparison.AreEqual(item1.Conditions, item2.Conditions);
         }
     }
 }

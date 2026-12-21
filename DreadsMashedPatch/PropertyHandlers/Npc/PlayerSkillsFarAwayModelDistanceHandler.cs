@@ -1,4 +1,3 @@
-using System;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
@@ -36,11 +35,6 @@ namespace DreadsMashedPatch.PropertyHandlers.Npc
             {
                 LogCollector.AddError(PropertyName, $"Error: Record does not implement INpc for {PropertyName}");
             }
-        }
-
-        public override bool AreValuesEqual(float value1, float value2)
-        {
-            return Math.Abs(value1 - value2) < 0.001f;
         }
     }
 }

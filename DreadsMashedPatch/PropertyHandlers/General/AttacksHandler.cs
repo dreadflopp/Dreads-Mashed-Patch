@@ -82,17 +82,17 @@ namespace DreadsMashedPatch.PropertyHandlers.General
             var data1 = item1.AttackData;
             var data2 = item2.AttackData;
 
-            return data1.DamageMult == data2.DamageMult &&
-                   data1.Chance == data2.Chance &&
+            return FloatComparison.AreEqual(data1.DamageMult, data2.DamageMult) &&
+                   FloatComparison.AreEqual(data1.Chance, data2.Chance) &&
                    data1.Spell.FormKey == data2.Spell.FormKey &&
                    data1.Flags == data2.Flags &&
-                   data1.AttackAngle == data2.AttackAngle &&
-                   data1.StrikeAngle == data2.StrikeAngle &&
-                   data1.Stagger == data2.Stagger &&
+                   FloatComparison.AreEqual(data1.AttackAngle, data2.AttackAngle) &&
+                   FloatComparison.AreEqual(data1.StrikeAngle, data2.StrikeAngle) &&
+                   FloatComparison.AreEqual(data1.Stagger, data2.Stagger) &&
                    data1.AttackType.FormKey == data2.AttackType.FormKey &&
-                   data1.Knockdown == data2.Knockdown &&
-                   data1.RecoveryTime == data2.RecoveryTime &&
-                   data1.StaminaMult == data2.StaminaMult;
+                   FloatComparison.AreEqual(data1.Knockdown, data2.Knockdown) &&
+                   FloatComparison.AreEqual(data1.RecoveryTime, data2.RecoveryTime) &&
+                   FloatComparison.AreEqual(data1.StaminaMult, data2.StaminaMult);
         }
 
         protected override string FormatItem(IAttackGetter? item)

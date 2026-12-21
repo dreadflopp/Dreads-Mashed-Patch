@@ -48,7 +48,7 @@ public class PlacedTrapRecordHandler : AbstractRecordHandler
             "LinkedReferences", ListSemantics.SortedKeyed, value => value.DeepCopy(), LinkedReferencesMixIn.Equals,
             keySelector: entry => entry.KeywordOrReference.FormKey) },
         { "ActivateParents", new GeneratedCopyReflectionPropertyHandler<IActivateParentsGetter, ActivateParents, IPlacedTrap, IPlacedTrapGetter>(
-            "ActivateParents", value => value.DeepCopy(), ActivateParentsMixIn.Equals) },
+            "ActivateParents", value => value.DeepCopy(), CollectionEntryComparison.ActivateParentsEqual) },
         { "EnableParent", new GeneratedCopyReflectionPropertyHandler<IEnableParentGetter, EnableParent, IPlacedTrap, IPlacedTrapGetter>(
             "EnableParent", value => value.DeepCopy(), EnableParentMixIn.Equals) },
         { "Emittance", new SimpleReflectionFormLinkPropertyHandler<IEmittanceGetter, IPlacedTrap, IPlacedTrapGetter>("Emittance") },
@@ -58,7 +58,7 @@ public class PlacedTrapRecordHandler : AbstractRecordHandler
             "LocationRefTypes", ListSemantics.AlignedOrdered, canBeNull: true) },
         { "LocationReference", new SimpleReflectionFormLinkPropertyHandler<ILocationGetter, IPlacedTrap, IPlacedTrapGetter>("LocationReference") },
         { "DistantLodData", new GeneratedCopyReflectionPropertyHandler<IReadOnlyList<float>, ExtendedList<float>, IPlacedTrap, IPlacedTrapGetter>(
-            "DistantLodData", value => new ExtendedList<float>(value), (left, right) => left.SequenceEqual(right)) },
+            "DistantLodData", value => new ExtendedList<float>(value), CollectionComparisonHelper.FloatsEqual) },
         { "Transform", new TransformPropertyHandler<IPlacedTrap, IPlacedTrapGetter>() }
     };
 

@@ -45,7 +45,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "FalloffExponent", new SimpleReflectionPropertyHandler<float, ILight, ILightGetter>("FalloffExponent") },
             { "FOV", new SimpleReflectionPropertyHandler<float, ILight, ILightGetter>("FOV") },
             { "NearClip", new SimpleReflectionPropertyHandler<float, ILight, ILightGetter>("NearClip") },
-            { "FlickerPeriod", new SimpleReflectionPropertyHandler<float, ILight, ILightGetter>("FlickerPeriod") },
+            { "FlickerPeriod", new SimpleReflectionPropertyHandler<float, ILight, ILightGetter>("FlickerPeriod", equals: FloatComparison.LightPeriodsEqual) },
             { "FlickerIntensityAmplitude", new SimpleReflectionPropertyHandler<float, ILight, ILightGetter>("FlickerIntensityAmplitude") },
             { "FlickerMovementAmplitude", new SimpleReflectionPropertyHandler<float, ILight, ILightGetter>("FlickerMovementAmplitude") },
             { "Value", new ValueHandler() },

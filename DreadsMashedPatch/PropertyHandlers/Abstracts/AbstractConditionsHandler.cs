@@ -10,11 +10,6 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
         where TRecordGetter : class, IMajorRecordGetter
         where TRecord : class, IMajorRecord
     {
-        private static readonly ConditionFloat.TranslationMask FloatValueComparisonMask = new(false)
-        {
-            ComparisonValue = true
-        };
-
         private static readonly ConditionGlobal.TranslationMask GlobalValueComparisonMask = new(false)
         {
             ComparisonValue = true
@@ -132,12 +127,12 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
                 return false;
             }
 
-            // Compare only the generated float/global value. The rest was compared above so
+            // Compare only the active float/global value. The rest was compared above so
             // CTDA padding and generated unused parameter storage cannot affect identity.
             return (item1, item2) switch
             {
                 (IConditionFloatGetter float1, IConditionFloatGetter float2) =>
-                    ConditionFloatMixIn.Equals(float1, float2, FloatValueComparisonMask),
+                    FloatComparison.AreEqual(float1.ComparisonValue, float2.ComparisonValue),
                 (IConditionGlobalGetter global1, IConditionGlobalGetter global2) =>
                     ConditionGlobalMixIn.Equals(global1, global2, GlobalValueComparisonMask),
                 _ => false
@@ -220,6 +215,9 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
         {
             if (ReferenceEquals(parameter1, parameter2)) return true;
             if (parameter1 == null || parameter2 == null) return false;
+
+            if (parameter1 is float a && parameter2 is float b)
+                return FloatComparison.AreEqual(a, b);
 
             if (parameter1 is IFormLinkGetter formLink1 && parameter2 is IFormLinkGetter formLink2)
             {

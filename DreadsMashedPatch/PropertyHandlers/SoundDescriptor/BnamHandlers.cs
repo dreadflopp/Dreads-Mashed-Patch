@@ -42,6 +42,10 @@ public sealed class SoundDescriptorVolumeHandler : AbstractPropertyHandler<Sound
 {
     public override string PropertyName => "Volume";
 
+    public override bool AreValuesEqual(SoundDescriptorVolume left, SoundDescriptorVolume right) =>
+        left.Variance == right.Variance
+        && FloatComparison.StoredIntegersEqual(left.StaticAttenuation, right.StaticAttenuation, 100);
+
     public override SoundDescriptorVolume GetValue(IMajorRecordGetter record)
     {
         var descriptor = RequireGetter(record);

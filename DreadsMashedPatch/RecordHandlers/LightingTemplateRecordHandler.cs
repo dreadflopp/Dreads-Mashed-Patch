@@ -29,13 +29,13 @@ namespace DreadsMashedPatch.RecordHandlers
             { "FogClipDistance", new SimpleReflectionPropertyHandler<float, ILightingTemplate, ILightingTemplateGetter>("FogClipDistance") },
             { "FogPower", new SimpleReflectionPropertyHandler<float, ILightingTemplate, ILightingTemplateGetter>("FogPower") },
             { "AmbientColors", new GeneratedCopyReflectionPropertyHandler<IAmbientColorsGetter, AmbientColors, ILightingTemplate, ILightingTemplateGetter>(
-                "AmbientColors", value => value.DeepCopy(), AmbientColorsMixIn.Equals) },
+                "AmbientColors", value => value.DeepCopy(), AmbientColorsComparison.AreEqual) },
             { "FogFarColor", new SimpleReflectionPropertyHandler<Color, ILightingTemplate, ILightingTemplateGetter>("FogFarColor") },
             { "FogMax", new SimpleReflectionPropertyHandler<float, ILightingTemplate, ILightingTemplateGetter>("FogMax") },
             { "LightFadeStartDistance", new SimpleReflectionPropertyHandler<float, ILightingTemplate, ILightingTemplateGetter>("LightFadeStartDistance") },
             { "LightFadeEndDistance", new SimpleReflectionPropertyHandler<float, ILightingTemplate, ILightingTemplateGetter>("LightFadeEndDistance") },
             { "DirectionalAmbientColors", new GeneratedCopyReflectionPropertyHandler<IAmbientColorsGetter, AmbientColors, ILightingTemplate, ILightingTemplateGetter>(
-                "DirectionalAmbientColors", value => value.DeepCopy(), AmbientColorsMixIn.Equals) },
+                "DirectionalAmbientColors", value => value.DeepCopy(), AmbientColorsComparison.AreEqual) },
         };
 
         public override IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter>[] GetRecordContexts(

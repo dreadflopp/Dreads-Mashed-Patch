@@ -20,7 +20,7 @@ public class NavigationMeshRecordHandler : AbstractRecordHandler
         { "EditorID", new EditorIDHandler() },
         { "MajorRecordFlagsRaw", new MajorRecordFlagsRawHandler(typeof(SkyrimMajorRecord.SkyrimMajorRecordFlag), typeof(NavigationMesh.MajorFlag)) },
         { "Data", new GeneratedCopyReflectionPropertyHandler<INavigationMeshDataGetter, NavigationMeshData, INavigationMesh, INavigationMeshGetter>(
-            "Data", value => value.DeepCopy(), NavigationMeshDataMixIn.Equals) },
+            "Data", value => value.DeepCopy(), GeometryComparison.Navmesh) },
         { "ONAM", new SimpleReflectionBinaryDataPropertyHandler<INavigationMesh, INavigationMeshGetter>("ONAM") },
         { "PNAM", new SimpleReflectionBinaryDataPropertyHandler<INavigationMesh, INavigationMeshGetter>("PNAM") },
         { "NNAM", new SimpleReflectionBinaryDataPropertyHandler<INavigationMesh, INavigationMeshGetter>("NNAM") },

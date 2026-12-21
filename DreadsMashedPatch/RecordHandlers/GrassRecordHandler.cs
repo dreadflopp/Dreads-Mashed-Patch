@@ -37,10 +37,10 @@ namespace DreadsMashedPatch.RecordHandlers
             { "MaxSlope", new SimpleReflectionPropertyHandler<byte, IGrass, IGrassGetter>("MaxSlope") },
             { "UnitsFromWater", new SimpleReflectionPropertyHandler<ushort, IGrass, IGrassGetter>("UnitsFromWater") },
             { "UnitsFromWaterType", new SimpleReflectionPropertyHandler<Mutagen.Bethesda.Skyrim.Grass.UnitsFromWaterTypeEnum, IGrass, IGrassGetter>("UnitsFromWaterType") },
-            { "PositionRange", new SimpleReflectionPropertyHandler<float, IGrass, IGrassGetter>("PositionRange", 0.001f) },
-            { "HeightRange", new SimpleReflectionPropertyHandler<float, IGrass, IGrassGetter>("HeightRange", 0.001f) },
-            { "ColorRange", new SimpleReflectionPropertyHandler<float, IGrass, IGrassGetter>("ColorRange", 0.001f) },
-            { "WavePeriod", new SimpleReflectionPropertyHandler<float, IGrass, IGrassGetter>("WavePeriod", 0.001f) },
+            { "PositionRange", new SimpleReflectionPropertyHandler<float, IGrass, IGrassGetter>("PositionRange") },
+            { "HeightRange", new SimpleReflectionPropertyHandler<float, IGrass, IGrassGetter>("HeightRange") },
+            { "ColorRange", new SimpleReflectionPropertyHandler<float, IGrass, IGrassGetter>("ColorRange") },
+            { "WavePeriod", new SimpleReflectionPropertyHandler<float, IGrass, IGrassGetter>("WavePeriod") },
             { "Flags", new SimpleReflectionFlagPropertyHandler<Mutagen.Bethesda.Skyrim.Grass.Flag, IGrass, IGrassGetter>("Flags") },
         };
 

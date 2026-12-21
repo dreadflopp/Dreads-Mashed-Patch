@@ -82,8 +82,8 @@ public sealed class RegionAreasHandler : AbstractPropertyHandler<List<IRegionAre
         {
             var leftPoint = left[reverseLeft ? left.Count - 1 - index : index];
             var rightPoint = right[reverseRight ? right.Count - 1 - index : index];
-            if (!leftPoint.X.EqualsWithin(rightPoint.X, P3FloatComparison.DefaultEpsilon)
-                || !leftPoint.Y.EqualsWithin(rightPoint.Y, P3FloatComparison.DefaultEpsilon))
+            if (!FloatComparison.AreEqual(leftPoint.X, rightPoint.X)
+                || !FloatComparison.AreEqual(leftPoint.Y, rightPoint.Y))
             {
                 return false;
             }

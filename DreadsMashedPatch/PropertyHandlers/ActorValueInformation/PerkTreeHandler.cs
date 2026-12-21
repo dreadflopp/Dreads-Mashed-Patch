@@ -6,6 +6,9 @@ namespace DreadsMashedPatch.PropertyHandlers.ActorValueInformation
 {
     public class PerkTreeHandler : AbstractPropertyHandler<IReadOnlyList<IActorValuePerkNodeGetter>>
     {
+        private static readonly ActorValuePerkNode.TranslationMask NonFloatFields = new(true)
+            { HorizontalPosition = false, VerticalPosition = false };
+
         public override string PropertyName => "PerkTree";
 
         public override IReadOnlyList<IActorValuePerkNodeGetter>? GetValue(IMajorRecordGetter record)
@@ -43,7 +46,9 @@ namespace DreadsMashedPatch.PropertyHandlers.ActorValueInformation
 
             for (var i = 0; i < value1.Count; i++)
             {
-                if (!ActorValuePerkNodeMixIn.Equals(value1[i], value2[i]))
+                if (!FloatComparison.AreEqual(value1[i].HorizontalPosition, value2[i].HorizontalPosition)
+                    || !FloatComparison.AreEqual(value1[i].VerticalPosition, value2[i].VerticalPosition)
+                    || !ActorValuePerkNodeMixIn.Equals(value1[i], value2[i], NonFloatFields))
                 {
                     return false;
                 }

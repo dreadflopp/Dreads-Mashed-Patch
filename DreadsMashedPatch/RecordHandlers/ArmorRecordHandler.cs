@@ -63,7 +63,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "Armature", new AtomicFormLinkListPropertyHandler<IArmorAddonGetter, IArmor, IArmorGetter>("Armature") },
             { "Value", new ValueHandler() },
             { "Weight", new WeightHandler() },
-            { "ArmorRating", new SimpleReflectionPropertyHandler<float, IArmor, IArmorGetter>("ArmorRating") },
+            { "ArmorRating", new SimpleReflectionPropertyHandler<float, IArmor, IArmorGetter>("ArmorRating", equals: FloatComparison.StoredInteger(100)) },
             { "TemplateArmor", new SimpleReflectionFormLinkPropertyHandler<IArmorGetter, IArmor, IArmorGetter>("TemplateArmor") }
         };
 

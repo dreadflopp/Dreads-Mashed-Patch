@@ -331,6 +331,21 @@ public sealed class ConditionHandlerTests
         };
     }
 
+    [Fact]
+    public void FloatParametersAlignByKeyWhileComparisonValueIsOnlyContent()
+    {
+        var handler = new InspectableConditionsHandler();
+        static ConditionFloat Row(float value, float distance) => new()
+        {
+            ComparisonValue = value,
+            Data = new GetWithinDistanceConditionData { Distance = distance }
+        };
+        var baseline = Row(0, 0);
+        Assert.True(handler.AlignmentEquals(baseline, Row(1, 4e-7f)));
+        Assert.False(handler.AreValuesEqual([baseline], [Row(1, 4e-7f)]));
+        Assert.False(handler.AlignmentEquals(baseline, Row(0, 6e-7f)));
+    }
+
     private sealed class InspectableConditionsHandler :
         AbstractConditionsHandler<IConstructibleObjectGetter, IConstructibleObject>
     {

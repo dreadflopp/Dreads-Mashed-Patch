@@ -49,6 +49,39 @@ public sealed class AdditionalRecordSupportTests : IDisposable
         Assert.Equal(selected, handler.GetValue(records[1]));
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void LightingPresetUsesColorKeysForOwnershipAndCopiesRawSiblings(bool changeIntensity)
+    {
+        CoverageTestHistory.Configure();
+        var mods = CoverageTestHistory.Mods();
+        for (int i = 0; i < mods.Length; i++)
+        {
+            var preset = Lighting();
+            if (i == 1)
+            {
+                preset.ColorR = 0.251f; // Both 0.25 and 0.251 have key 64.
+                if (changeIntensity) preset.Intensity = 0.250001f;
+            }
+            mods[i].VolumetricLightings.Add(preset);
+        }
+        using var state = CoverageTestHistory.State(mods);
+        var report = Program.RunPatchWithReport(state);
+        Assert.Empty(report.Errors);
+        Assert.Empty(report.SkippedRecords);
+        if (!changeIntensity)
+        {
+            Assert.Empty(state.PatchMod.VolumetricLightings);
+            return;
+        }
+        using var stream = Write(state.PatchMod);
+        using var overlay = SkyrimMod.CreateFromBinaryOverlay(stream, SkyrimRelease.SkyrimSE, state.PatchMod.ModKey);
+        var saved = Assert.Single(overlay.VolumetricLightings);
+        Assert.Equal(0.251f, saved.ColorR);
+        Assert.Equal(0.250001f, saved.Intensity);
+    }
+
     [Fact]
     public void LightingPresetsRemainAtomicWhileFlareGlobalsAreIndependentOfSprites()
     {

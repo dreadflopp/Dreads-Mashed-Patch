@@ -53,13 +53,13 @@ namespace DreadsMashedPatch.RecordHandlers
             { "LightingTemplate", new SimpleReflectionFormLinkPropertyHandler<ILightingTemplateGetter, IPlacedObject, IPlacedObjectGetter>("LightingTemplate") },
             { "BoundHalfExtents", new SimpleReflectionPropertyHandler<P3Float?, IPlacedObject, IPlacedObjectGetter>("BoundHalfExtents") },
             { "Primitive", new GeneratedCopyReflectionPropertyHandler<IPlacedPrimitiveGetter, PlacedPrimitive, IPlacedObject, IPlacedObjectGetter>(
-                "Primitive", value => value.DeepCopy(), PlacedPrimitiveMixIn.Equals) },
+                "Primitive", value => value.DeepCopy(), GeometryComparison.Primitive) },
             { "OcclusionPlane", new GeneratedCopyReflectionPropertyHandler<IBoundingGetter, Bounding, IPlacedObject, IPlacedObjectGetter>(
-                "OcclusionPlane", value => value.DeepCopy(), BoundingMixIn.Equals) },
+                "OcclusionPlane", value => value.DeepCopy(), GeometryComparison.Bounding) },
             { "Portals", new AtomicGeneratedCopyReflectionListPropertyHandler<IPortalGetter, Portal, IPlacedObject, IPlacedObjectGetter>(
                 "Portals", value => value.DeepCopy(), PortalMixIn.Equals) },
             { "RoomPortal", new GeneratedCopyReflectionPropertyHandler<IBoundingGetter, Bounding, IPlacedObject, IPlacedObjectGetter>(
-                "RoomPortal", value => value.DeepCopy(), BoundingMixIn.Equals) },
+                "RoomPortal", value => value.DeepCopy(), GeometryComparison.Bounding) },
             { "Radius", new SimpleReflectionPropertyHandler<float?, IPlacedObject, IPlacedObjectGetter>("Radius") },
             { "Reflections", new GeneratedCopyReflectionListPropertyHandler<IWaterReflectionGetter, WaterReflection, IPlacedObject, IPlacedObjectGetter>(
                 "Reflections", ListSemantics.SortedKeyed, value => value.DeepCopy(), WaterReflectionMixIn.Equals,
@@ -85,8 +85,8 @@ namespace DreadsMashedPatch.RecordHandlers
             { "CollisionLayer", new SimpleReflectionPropertyHandler<uint?, IPlacedObject, IPlacedObjectGetter>("CollisionLayer") },
             { "LevelModifier", new SimpleReflectionPropertyHandler<Level?, IPlacedObject, IPlacedObjectGetter>("LevelModifier") },
             { "TeleportDestination", new GeneratedCopyReflectionPropertyHandler<ITeleportDestinationGetter, TeleportDestination, IPlacedObject, IPlacedObjectGetter>(
-                "TeleportDestination", value => value.DeepCopy(), TeleportDestinationMixIn.Equals) },
-            { "ActivateParents", new GeneratedCopyReflectionPropertyHandler<IActivateParentsGetter, ActivateParents, IPlacedObject, IPlacedObjectGetter>("ActivateParents", value => value.DeepCopy(), ActivateParentsMixIn.Equals) },
+                "TeleportDestination", value => value.DeepCopy(), GeometryComparison.Teleport) },
+            { "ActivateParents", new GeneratedCopyReflectionPropertyHandler<IActivateParentsGetter, ActivateParents, IPlacedObject, IPlacedObjectGetter>("ActivateParents", value => value.DeepCopy(), CollectionEntryComparison.ActivateParentsEqual) },
             { "Lock", new GeneratedCopyReflectionPropertyHandler<ILockDataGetter, LockData, IPlacedObject, IPlacedObjectGetter>(
                 "Lock", value => value.DeepCopy(), LockDataMixIn.Equals) },
             { "AttachRef", new SimpleReflectionFormLinkPropertyHandler<IPlacedThingGetter, IPlacedObject, IPlacedObjectGetter>("AttachRef") },
@@ -95,7 +95,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "Alpha", new GeneratedCopyReflectionPropertyHandler<IAlphaGetter, Alpha, IPlacedObject, IPlacedObjectGetter>(
                 "Alpha", value => value.DeepCopy(), AlphaMixIn.Equals) },
             { "Patrol", new GeneratedCopyReflectionPropertyHandler<IPatrolGetter, Patrol, IPlacedObject, IPlacedObjectGetter>(
-                "Patrol", value => value.DeepCopy(), PatrolMixIn.Equals) },
+                "Patrol", value => value.DeepCopy(), AggregateComparison.PatrolEqual) },
             { "MapMarker", new GeneratedCopyReflectionPropertyHandler<IMapMarkerGetter, MapMarker, IPlacedObject, IPlacedObjectGetter>(
                 "MapMarker", value => value.DeepCopy(), MapMarkerMixIn.Equals) },
             { "Placement", new PlacementPropertyHandler<IPlacedObject, IPlacedObjectGetter>() },
@@ -104,7 +104,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "EnableParent", new GeneratedCopyReflectionPropertyHandler<IEnableParentGetter, EnableParent, IPlacedObject, IPlacedObjectGetter>(
                 "EnableParent", value => value.DeepCopy(), EnableParentMixIn.Equals) },
             { "WaterVelocity", new GeneratedCopyReflectionPropertyHandler<IWaterVelocityGetter, WaterVelocity, IPlacedObject, IPlacedObjectGetter>(
-                "WaterVelocity", value => value.DeepCopy(), WaterVelocityMixIn.Equals) },
+                "WaterVelocity", value => value.DeepCopy(), GeometryComparison.WaterVelocity) },
             { "XCZR", new SimpleReflectionFormLinkPropertyHandler<ILinkedReferenceGetter, IPlacedObject, IPlacedObjectGetter>("XCZR") },
             { "XCZC", new SimpleReflectionFormLinkPropertyHandler<ICellGetter, IPlacedObject, IPlacedObjectGetter>("XCZC") },
             { "XORD", new SimpleReflectionBinaryDataPropertyHandler<IPlacedObject, IPlacedObjectGetter>("XORD") },

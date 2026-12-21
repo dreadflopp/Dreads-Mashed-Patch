@@ -33,8 +33,10 @@ public sealed class TreeDataHandler : AbstractPropertyHandler<TreeDataValue>, IP
 
     public override bool AreValuesEqual(TreeDataValue? left, TreeDataValue? right) =>
         left is null || right is null ? left is null && right is null
-            : left.TrunkFlexibility.Equals(right.TrunkFlexibility) && left.BranchFlexibility.Equals(right.BranchFlexibility)
-                && left.LeafAmplitude.Equals(right.LeafAmplitude) && left.LeafFrequency.Equals(right.LeafFrequency)
+            : FloatComparison.AreEqual(left.TrunkFlexibility, right.TrunkFlexibility)
+                && FloatComparison.AreEqual(left.BranchFlexibility, right.BranchFlexibility)
+                && FloatComparison.AreEqual(left.LeafAmplitude, right.LeafAmplitude)
+                && FloatComparison.AreEqual(left.LeafFrequency, right.LeafFrequency)
                 && left.Unknown.AsSpan().SequenceEqual(right.Unknown);
 
     public override string FormatValue(object? value) => value is TreeDataValue tree

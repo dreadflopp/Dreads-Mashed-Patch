@@ -17,4 +17,23 @@ internal static class CollectionComparisonHelper
 
         return true;
     }
+
+    public static bool SequenceEqual<T>(
+        IReadOnlyList<T>? left,
+        IReadOnlyList<T>? right,
+        Func<T, T, bool> equals)
+    {
+        if (left == null || right == null) return left == null && right == null;
+        if (left.Count != right.Count) return false;
+
+        for (var index = 0; index < left.Count; index++)
+        {
+            if (!equals(left[index], right[index])) return false;
+        }
+
+        return true;
+    }
+
+    public static bool FloatsEqual(IReadOnlyList<float>? left, IReadOnlyList<float>? right) =>
+        SequenceEqual(left, right, FloatComparison.AreEqual);
 }

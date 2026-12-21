@@ -37,7 +37,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "Decal", new GeneratedCopyReflectionPropertyHandler<IDecalGetter, Decal, ITextureSet, ITextureSetGetter>(
                 "Decal",
                 value => value.DeepCopy(),
-                DecalMixIn.Equals) },
+                AggregateComparison.DecalEqual) },
         };
 
         public override IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter>[] GetRecordContexts(

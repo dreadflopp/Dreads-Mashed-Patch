@@ -45,7 +45,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "Value", new ValueHandler() },
             { "Keywords", new KeywordListHandler() },
             { "Addiction", new SimpleReflectionFormLinkPropertyHandler<ISkyrimMajorRecordGetter, IIngestible, IIngestibleGetter>("Addiction") },
-            { "AddictionChance", new SimpleReflectionPropertyHandler<float, IIngestible, IIngestibleGetter>("AddictionChance", 0.001f) },
+            { "AddictionChance", new SimpleReflectionPropertyHandler<float, IIngestible, IIngestibleGetter>("AddictionChance") },
             { "ConsumeSound", new SimpleReflectionFormLinkPropertyHandler<ISoundDescriptorGetter, IIngestible, IIngestibleGetter>("ConsumeSound") },
             { "Effects", new EffectHandler() },
             { "Flags", new FlagsHandler() },

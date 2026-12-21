@@ -39,21 +39,7 @@ namespace DreadsMashedPatch.PropertyHandlers.MusicTrack
             }
         }
 
-        public override bool AreValuesEqual(List<float>? value1, List<float>? value2)
-        {
-            if (value1 == null && value2 == null) return true;
-            if (value1 == null || value2 == null) return false;
-            if (value1.Count != value2.Count) return false;
-
-            for (var i = 0; i < value1.Count; i++)
-            {
-                if (value1[i] != value2[i])
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }
+        public override bool AreValuesEqual(List<float>? value1, List<float>? value2) =>
+            CollectionComparisonHelper.FloatsEqual(value1, value2);
     }
 }

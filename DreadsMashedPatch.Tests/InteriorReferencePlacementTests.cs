@@ -100,11 +100,16 @@ public sealed class InteriorReferencePlacementTests : IDisposable
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void CopiedPlacementDoesNotTakeOwnership(bool npc)
+    [InlineData(false, 0f)]
+    [InlineData(true, 0f)]
+    [InlineData(false, 6.283183f)]
+    [InlineData(true, 6.283183f)]
+    public void CopiedPlacementDoesNotTakeOwnership(bool npc, float rotation)
     {
-        using var h = new History(npc, [Mine, House, House, Mine], "declared");
+        using var h = new History(npc, [Mine, House, House, Mine], "declared", edit: (index, actor) =>
+        {
+            if (index == 2) actor.Placement!.Rotation = new P3Float(0, 0, rotation);
+        });
         h.Run();
         AssertPlacement(h.ReloadOrWinner(), Cell(0), 182, null);
     }

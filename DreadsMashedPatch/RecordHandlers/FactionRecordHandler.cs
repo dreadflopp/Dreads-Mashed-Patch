@@ -35,7 +35,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "SharedCrimeFactionList", new SimpleReflectionFormLinkPropertyHandler<IFormListGetter, IFaction, IFactionGetter>("SharedCrimeFactionList") },
             { "JailOutfit", new SimpleReflectionFormLinkPropertyHandler<IOutfitGetter, IFaction, IFactionGetter>("JailOutfit") },
             { "CrimeValues", new GeneratedCopyReflectionPropertyHandler<ICrimeValuesGetter, CrimeValues, IFaction, IFactionGetter>(
-                "CrimeValues", value => value.DeepCopy(), CrimeValuesMixIn.Equals) },
+                "CrimeValues", value => value.DeepCopy(), AggregateComparison.CrimeValuesEqual) },
             { "VendorBuySellList", new SimpleReflectionFormLinkPropertyHandler<IFormListGetter, IFaction, IFactionGetter>("VendorBuySellList") },
             { "MerchantContainer", new SimpleReflectionFormLinkPropertyHandler<IPlacedObjectGetter, IFaction, IFactionGetter>("MerchantContainer") },
             { "VendorValues", new GeneratedCopyReflectionPropertyHandler<IVendorValuesGetter, VendorValues, IFaction, IFactionGetter>(

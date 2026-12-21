@@ -20,7 +20,7 @@ namespace DreadsMashedPatch.RecordHandlers
             { "EditorID", new EditorIDHandler() },
             { "MajorRecordFlagsRaw", new MajorRecordFlagsRawHandler(typeof(SkyrimMajorRecord.SkyrimMajorRecordFlag)) },
             { "Name", new TranslatedStringReflectionPropertyHandler<IDialogTopic, IDialogTopicGetter>("Name") },
-            { "Priority", new SimpleReflectionPropertyHandler<float, IDialogTopic, IDialogTopicGetter>("Priority", 0.001f) },
+            { "Priority", new SimpleReflectionPropertyHandler<float, IDialogTopic, IDialogTopicGetter>("Priority") },
             { "Branch", new SimpleReflectionFormLinkPropertyHandler<IDialogBranchGetter, IDialogTopic, IDialogTopicGetter>("Branch") },
             { "Quest", new SimpleReflectionFormLinkPropertyHandler<IQuestGetter, IDialogTopic, IDialogTopicGetter>("Quest") },
             { "TopicFlags", new TopicFlagsHandler() },

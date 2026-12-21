@@ -1,11 +1,8 @@
 using System;
-using System.Globalization;
 using System.Reflection;
 using System.Linq;
 using Mutagen.Bethesda.Plugins.Records;
-using DreadsMashedPatch;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using Noggog;
 
 namespace DreadsMashedPatch.PropertyHandlers.General
@@ -25,9 +22,10 @@ namespace DreadsMashedPatch.PropertyHandlers.General
         private readonly PropertyInfo[]? _getterPathProperties;
         private readonly PropertyInfo[]? _setterPathProperties;
         private readonly Type[]? _setterPathTypes;
-        private readonly float? _p3FloatEpsilon;
+        private readonly Func<TValue, TValue, bool>? _equals;
 
-        public SimpleReflectionPropertyHandler(string propertyName, float? p3FloatEpsilon = null)
+        public SimpleReflectionPropertyHandler(string propertyName,
+            Func<TValue, TValue, bool>? equals = null)
         {
             if (!typeof(TValue).IsValueType && typeof(TValue) != typeof(string))
             {
@@ -37,7 +35,7 @@ namespace DreadsMashedPatch.PropertyHandlers.General
             }
 
             _propertyName = propertyName;
-            _p3FloatEpsilon = p3FloatEpsilon;
+            _equals = equals;
             _propertyPath = propertyName.Split('.');
 
             _getterProperty = FindProperty(typeof(TRecordGetter), _propertyPath);
@@ -265,83 +263,13 @@ namespace DreadsMashedPatch.PropertyHandlers.General
             if (value1 == null && value2 == null) return true;
             if (value1 == null || value2 == null) return false;
 
-            if (value1 is string s1 && value2 is string s2)
-            {
-                return StringComparisonHelper.EqualsNormalized(s1, s2);
-            }
+            if (_equals != null) return _equals(value1, value2);
 
-            if (typeof(TValue).IsGenericType && typeof(TValue).GetGenericTypeDefinition() == typeof(Nullable<>))
-            {
-                var underlyingType = typeof(TValue).GetGenericArguments()[0];
+            if (typeof(TValue) == typeof(float) || typeof(TValue) == typeof(float?) || value1 is string)
+                return base.AreValuesEqual(value1, value2);
 
-                if (underlyingType == typeof(float))
-                {
-                    var v1 = value1 as float?;
-                    var v2 = value2 as float?;
-                    if (v1.HasValue && v2.HasValue)
-                    {
-                        return Math.Abs(v1.Value - v2.Value) < 0.0001f;
-                    }
-                }
-
-                // Nullable vectors use the same configured tolerance as non-nullable vectors,
-                // so serialization noise cannot change reversion classification.
-                if (underlyingType == typeof(P3Float))
-                {
-                    var hasValueProp = typeof(TValue).GetProperty("HasValue");
-                    var valueProp = typeof(TValue).GetProperty("Value");
-                    if (hasValueProp != null && valueProp != null)
-                    {
-                        var hasValue1 = (bool)(hasValueProp.GetValue(value1) ?? false);
-                        var hasValue2 = (bool)(hasValueProp.GetValue(value2) ?? false);
-
-                        if (!hasValue1 && !hasValue2) return true;
-                        if (!hasValue1 || !hasValue2) return false;
-
-                        var v1 = valueProp.GetValue(value1);
-                        var v2 = valueProp.GetValue(value2);
-
-                        if (v1 != null && v2 != null)
-                        {
-                            if (v1 is P3Float p1 && v2 is P3Float p2)
-                            {
-                                return P3FloatComparison.EqualsWithin(p1, p2, _p3FloatEpsilon ?? P3FloatComparison.DefaultEpsilon);
-                            }
-
-                            try
-                            {
-                                var p1Fallback = (P3Float)v1;
-                                var p2Fallback = (P3Float)v2;
-                                return P3FloatComparison.EqualsWithin(p1Fallback, p2Fallback, _p3FloatEpsilon ?? P3FloatComparison.DefaultEpsilon);
-                            }
-                            catch (Exception ex)
-                            {
-                                LogCollector.AddDiagnostic(
-                                    PropertyName,
-                                    "Nullable P3Float conversion failed; trying another equality strategy",
-                                    ex);
-                            }
-                        }
-
-                    }
-                }
-            }
-
-            if (typeof(TValue) == typeof(P3Float))
-            {
-                if (value1 is P3Float p1 && value2 is P3Float p2)
-                {
-                    return P3FloatComparison.EqualsWithin(p1, p2, _p3FloatEpsilon ?? P3FloatComparison.DefaultEpsilon);
-                }
-            }
-
-            if (typeof(TValue) == typeof(float))
-            {
-                if (value1 is float f1 && value2 is float f2)
-                {
-                    return Math.Abs(f1 - f2) < 0.0001f;
-                }
-            }
+            if (value1 is P3Float p1 && value2 is P3Float p2)
+                return P3FloatComparison.AreEqual(p1, p2);
 
             // Mutagen value types can implement IEquatable against a getter interface.
             var valueType = value1.GetType();
@@ -394,47 +322,17 @@ namespace DreadsMashedPatch.PropertyHandlers.General
 
         public override string FormatValue(object? value)
         {
-            if (value == null) return "null";
-
-            string FormatP3Float(P3Float p3Float)
+            // Non-null nullable values are boxed as their underlying type.
+            if (value is P3Float vector)
             {
-                // Use invariant culture to ensure period as decimal separator
-                // Also handle -0.0 by converting to 0.0
-                float x = p3Float.X == 0f ? 0f : p3Float.X;
-                float y = p3Float.Y == 0f ? 0f : p3Float.Y;
-                float z = p3Float.Z == 0f ? 0f : p3Float.Z;
+                if (_equals == null && LogCollector.IsDeepDiveMode)
+                    return $"X={FloatComparison.DescribeOrdinary(vector.X)}, Y={FloatComparison.DescribeOrdinary(vector.Y)}, Z={FloatComparison.DescribeOrdinary(vector.Z)}";
 
-                return $"{x.ToString("F4", CultureInfo.InvariantCulture)}, {y.ToString("F4", CultureInfo.InvariantCulture)}, {z.ToString("F4", CultureInfo.InvariantCulture)}";
+                return FormattableString.Invariant($"{vector.X:R}, {vector.Y:R}, {vector.Z:R}");
             }
 
-            if (typeof(TValue).IsGenericType && typeof(TValue).GetGenericTypeDefinition() == typeof(Nullable<>))
-            {
-                var underlyingType = typeof(TValue).GetGenericArguments()[0];
-                if (underlyingType == typeof(P3Float))
-                {
-                    var hasValueProp = typeof(TValue).GetProperty("HasValue");
-                    var valueProp = typeof(TValue).GetProperty("Value");
-                    if (hasValueProp != null && valueProp != null)
-                    {
-                        var hasValue = (bool)(hasValueProp.GetValue(value) ?? false);
-                        if (!hasValue) return "null";
-
-                        var p3FloatValue = valueProp.GetValue(value);
-                        if (p3FloatValue is P3Float p3Float)
-                        {
-                            return FormatP3Float(p3Float);
-                        }
-                    }
-                }
-            }
-
-            if (typeof(TValue) == typeof(P3Float))
-            {
-                if (value is P3Float p3Float)
-                {
-                    return FormatP3Float(p3Float);
-                }
-            }
+            if (value is float single && _equals == null && LogCollector.IsDeepDiveMode)
+                return FloatComparison.DescribeOrdinary(single);
 
             return base.FormatValue(value);
         }

@@ -9,6 +9,20 @@ namespace DreadsMashedPatch.PropertyHandlers.Weather
 {
     public class CloudLayersHandler : AbstractPropertyHandler<IReadOnlyList<ICloudLayerGetter>>
     {
+        private static readonly CloudLayer.TranslationMask NonFloatFields = new(true)
+            { XSpeed = false, YSpeed = false, Alphas = false };
+
+        // WeatherBinaryWriteTranslation.ConvertFromSpeed uses single arithmetic before rounding.
+        private static double? SpeedCode(float? speed) =>
+            speed.HasValue ? Math.Round(speed.Value * 10f * 127f + 127f) : null;
+
+        private static bool AlphasEqual(IWeatherAlphaGetter? a, IWeatherAlphaGetter? b) =>
+            a is null || b is null ? a is null && b is null
+                : FloatComparison.AreEqual(a.Sunrise, b.Sunrise)
+                    && FloatComparison.AreEqual(a.Day, b.Day)
+                    && FloatComparison.AreEqual(a.Sunset, b.Sunset)
+                    && FloatComparison.AreEqual(a.Night, b.Night);
+
         public override string PropertyName => "Clouds";
 
         public override IReadOnlyList<ICloudLayerGetter>? GetValue(IMajorRecordGetter record)
@@ -65,7 +79,10 @@ namespace DreadsMashedPatch.PropertyHandlers.Weather
                     return false;
                 }
 
-                if (!v1.Equals(v2))
+                if (!CloudLayerMixIn.Equals(v1, v2, NonFloatFields)
+                    || !Nullable.Equals(SpeedCode(v1.XSpeed), SpeedCode(v2.XSpeed))
+                    || !Nullable.Equals(SpeedCode(v1.YSpeed), SpeedCode(v2.YSpeed))
+                    || !AlphasEqual(v1.Alphas, v2.Alphas))
                 {
                     return false;
                 }

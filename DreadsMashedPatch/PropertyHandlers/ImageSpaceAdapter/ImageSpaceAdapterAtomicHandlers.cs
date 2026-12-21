@@ -55,7 +55,7 @@ public sealed class AnimationSettingsHandler : AbstractPropertyHandler<Animation
         }
 
         return value1.Animatable == value2.Animatable
-            && value1.Duration.EqualsWithin(value2.Duration, 0.001f);
+            && FloatComparison.AreEqual(value1.Duration, value2.Duration);
     }
 }
 
@@ -220,7 +220,8 @@ public sealed class RadialBlurHandler : AbstractPropertyHandler<RadialBlurValue>
         }
 
         return value1.UseTarget == value2.UseTarget
-            && value1.Center.Equals(value2.Center)
+            && FloatComparison.AreEqual(value1.Center.X, value2.Center.X)
+            && FloatComparison.AreEqual(value1.Center.Y, value2.Center.Y)
             && ImageSpaceAdapterCurveComparison.AreEqual(value1.Strength, value2.Strength)
             && ImageSpaceAdapterCurveComparison.AreEqual(value1.RampUp, value2.RampUp)
             && ImageSpaceAdapterCurveComparison.AreEqual(value1.Start, value2.Start)
@@ -287,8 +288,8 @@ internal static class ImageSpaceAdapterCurveComparison
 
         for (var i = 0; i < value1.Count; i++)
         {
-            if (!value1[i].Time.EqualsWithin(value2[i].Time, 1E-09f)
-                || !value1[i].Value.EqualsWithin(value2[i].Value, 1E-09f))
+            if (!FloatComparison.AreEqual(value1[i].Time, value2[i].Time)
+                || !FloatComparison.AreEqual(value1[i].Value, value2[i].Value))
             {
                 return false;
             }
@@ -313,7 +314,7 @@ internal static class ImageSpaceAdapterCurveComparison
 
         for (var i = 0; i < value1.Count; i++)
         {
-            if (!value1[i].Time.EqualsWithin(value2[i].Time, 1E-09f)
+            if (!FloatComparison.AreEqual(value1[i].Time, value2[i].Time)
                 || !ColorsEqual(value1[i].Color, value2[i].Color))
             {
                 return false;

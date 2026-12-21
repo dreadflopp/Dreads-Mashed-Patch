@@ -1,10 +1,7 @@
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
-using Mutagen.Bethesda.Plugins.Cache;
 using Noggog;
-using DreadsMashedPatch;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
-using DreadsMashedPatch.PropertyHandlers.Interfaces;
 
 namespace DreadsMashedPatch.PropertyHandlers.Cell
 {
@@ -39,9 +36,9 @@ namespace DreadsMashedPatch.PropertyHandlers.Cell
             if (value1 == null && value2 == null) return true;
             if (value1 == null || value2 == null) return false;
 
-            return value1.Offset.Equals(value2.Offset) &&
+            return P3FloatComparison.AreEqual(value1.Offset, value2.Offset) &&
                    value1.Unknown == value2.Unknown &&
-                   value1.Angle.Equals(value2.Angle) &&
+                   P3FloatComparison.AreEqual(value1.Angle, value2.Angle) &&
                    AreByteArraysEqual(value1.Unknown2, value2.Unknown2);
         }
 

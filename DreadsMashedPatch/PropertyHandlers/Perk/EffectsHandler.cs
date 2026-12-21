@@ -38,12 +38,75 @@ public sealed class EffectsHandler : AbstractListPropertyHandler<IAPerkEffectGet
         }
     }
 
+    // Use concrete masks so each subtype keeps its own nonnumeric fields.
+    private static readonly PerkQuestEffect.TranslationMask PerkQuestEffectMask = new(true)
+        { Conditions = false };
+    private static readonly PerkAbilityEffect.TranslationMask PerkAbilityEffectMask = new(true)
+        { Conditions = false };
+    private static readonly PerkEntryPointAbsoluteValue.TranslationMask AbsoluteValueMask = new(true)
+        { Conditions = false };
+    private static readonly PerkEntryPointModifyValue.TranslationMask ModifyValueMask = new(true)
+        { Conditions = false, Value = false };
+    private static readonly PerkEntryPointModifyValues.TranslationMask ModifyValuesMask = new(true)
+        { Conditions = false, Value = false, Value2 = false };
+    private static readonly PerkEntryPointAddRangeToValue.TranslationMask AddRangeToValueMask = new(true)
+        { Conditions = false, From = false, To = false };
+    private static readonly PerkEntryPointModifyActorValue.TranslationMask ModifyActorValueMask = new(true)
+        { Conditions = false, Value = false };
+    private static readonly PerkEntryPointAddLeveledItem.TranslationMask AddLeveledItemMask = new(true)
+        { Conditions = false };
+    private static readonly PerkEntryPointAddActivateChoice.TranslationMask AddActivateChoiceMask = new(true)
+        { Conditions = false };
+    private static readonly PerkEntryPointSelectSpell.TranslationMask SelectSpellMask = new(true)
+        { Conditions = false };
+    private static readonly PerkEntryPointSelectText.TranslationMask SelectTextMask = new(true)
+        { Conditions = false };
+    private static readonly PerkEntryPointSetText.TranslationMask SetTextMask = new(true)
+        { Conditions = false };
+
     protected override bool IsItemEqual(IAPerkEffectGetter? item1, IAPerkEffectGetter? item2)
     {
         if (ReferenceEquals(item1, item2)) return true;
         if (item1 == null || item2 == null) return false;
 
-        return APerkEffectMixIn.Equals(item1, item2);
+        if (!CollectionComparisonHelper.SequenceEqual(item1.Conditions, item2.Conditions, (a, b) =>
+            a.RunOnTabIndex == b.RunOnTabIndex && NestedConditionComparison.AreEqual(a.Conditions, b.Conditions)))
+            return false;
+
+        return (item1, item2) switch
+        {
+            (IPerkQuestEffectGetter a, IPerkQuestEffectGetter b) =>
+                PerkQuestEffectMixIn.Equals(a, b, PerkQuestEffectMask),
+            (IPerkAbilityEffectGetter a, IPerkAbilityEffectGetter b) =>
+                PerkAbilityEffectMixIn.Equals(a, b, PerkAbilityEffectMask),
+            (IPerkEntryPointAbsoluteValueGetter a, IPerkEntryPointAbsoluteValueGetter b) =>
+                PerkEntryPointAbsoluteValueMixIn.Equals(a, b, AbsoluteValueMask),
+            (IPerkEntryPointModifyValueGetter a, IPerkEntryPointModifyValueGetter b) =>
+                FloatComparison.AreEqual(a.Value, b.Value)
+                && PerkEntryPointModifyValueMixIn.Equals(a, b, ModifyValueMask),
+            (IPerkEntryPointModifyValuesGetter a, IPerkEntryPointModifyValuesGetter b) =>
+                FloatComparison.AreEqual(a.Value, b.Value)
+                && FloatComparison.AreEqual(a.Value2, b.Value2)
+                && PerkEntryPointModifyValuesMixIn.Equals(a, b, ModifyValuesMask),
+            (IPerkEntryPointAddRangeToValueGetter a, IPerkEntryPointAddRangeToValueGetter b) =>
+                FloatComparison.AreEqual(a.From, b.From)
+                && FloatComparison.AreEqual(a.To, b.To)
+                && PerkEntryPointAddRangeToValueMixIn.Equals(a, b, AddRangeToValueMask),
+            (IPerkEntryPointModifyActorValueGetter a, IPerkEntryPointModifyActorValueGetter b) =>
+                FloatComparison.AreEqual(a.Value, b.Value)
+                && PerkEntryPointModifyActorValueMixIn.Equals(a, b, ModifyActorValueMask),
+            (IPerkEntryPointAddLeveledItemGetter a, IPerkEntryPointAddLeveledItemGetter b) =>
+                PerkEntryPointAddLeveledItemMixIn.Equals(a, b, AddLeveledItemMask),
+            (IPerkEntryPointAddActivateChoiceGetter a, IPerkEntryPointAddActivateChoiceGetter b) =>
+                PerkEntryPointAddActivateChoiceMixIn.Equals(a, b, AddActivateChoiceMask),
+            (IPerkEntryPointSelectSpellGetter a, IPerkEntryPointSelectSpellGetter b) =>
+                PerkEntryPointSelectSpellMixIn.Equals(a, b, SelectSpellMask),
+            (IPerkEntryPointSelectTextGetter a, IPerkEntryPointSelectTextGetter b) =>
+                PerkEntryPointSelectTextMixIn.Equals(a, b, SelectTextMask),
+            (IPerkEntryPointSetTextGetter a, IPerkEntryPointSetTextGetter b) =>
+                PerkEntryPointSetTextMixIn.Equals(a, b, SetTextMask),
+            _ => false
+        };
     }
 
     protected override bool IsItemIdentityEqual(IAPerkEffectGetter? left, IAPerkEffectGetter? right)

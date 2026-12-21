@@ -20,7 +20,7 @@ public class MusicTypeRecordHandler : AbstractRecordHandler
         { "MajorRecordFlagsRaw", new MajorRecordFlagsRawHandler(typeof(SkyrimMajorRecord.SkyrimMajorRecordFlag)) },
         { "Flags", new SimpleReflectionFlagPropertyHandler<MusicType.Flag, IMusicType, IMusicTypeGetter>("Flags") },
         { "Data", new GeneratedCopyReflectionPropertyHandler<IMusicTypeDataGetter, MusicTypeData, IMusicType, IMusicTypeGetter>(
-            "Data", value => value.DeepCopy(), MusicTypeDataMixIn.Equals) },
+            "Data", value => value.DeepCopy(), AggregateComparison.MusicTypeDataEqual) },
         { "FadeDuration", new SimpleReflectionPropertyHandler<float?, IMusicType, IMusicTypeGetter>("FadeDuration") },
         { "Tracks", new AtomicReflectionListPropertyHandler<IFormLinkGetter<IMusicTrackGetter>, IMusicType, IMusicTypeGetter>("Tracks", canBeNull: true) }
     };

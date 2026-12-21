@@ -18,13 +18,13 @@ namespace DreadsMashedPatch.RecordHandlers
             { "MajorRecordFlagsRaw", new MajorRecordFlagsRawHandler(typeof(SkyrimMajorRecord.SkyrimMajorRecordFlag)) },
             { "ENAM", new SimpleReflectionBinaryDataPropertyHandler<IImageSpace, IImageSpaceGetter>("ENAM") },
             { "Hdr", new GeneratedCopyReflectionPropertyHandler<IImageSpaceHdrGetter, ImageSpaceHdr, IImageSpace, IImageSpaceGetter>(
-                "Hdr", value => value.DeepCopy(), ImageSpaceHdrMixIn.Equals) },
+                "Hdr", value => value.DeepCopy(), AggregateComparison.ImageSpaceHdrEqual) },
             { "Cinematic", new GeneratedCopyReflectionPropertyHandler<IImageSpaceCinematicGetter, ImageSpaceCinematic, IImageSpace, IImageSpaceGetter>(
-                "Cinematic", value => value.DeepCopy(), ImageSpaceCinematicMixIn.Equals) },
+                "Cinematic", value => value.DeepCopy(), AggregateComparison.ImageSpaceCinematicEqual) },
             { "Tint", new GeneratedCopyReflectionPropertyHandler<IImageSpaceTintGetter, ImageSpaceTint, IImageSpace, IImageSpaceGetter>(
-                "Tint", value => value.DeepCopy(), ImageSpaceTintMixIn.Equals) },
+                "Tint", value => value.DeepCopy(), AggregateComparison.ImageSpaceTintEqual) },
             { "DepthOfField", new GeneratedCopyReflectionPropertyHandler<IImageSpaceDepthOfFieldGetter, ImageSpaceDepthOfField, IImageSpace, IImageSpaceGetter>(
-                "DepthOfField", value => value.DeepCopy(), ImageSpaceDepthOfFieldMixIn.Equals) }
+                "DepthOfField", value => value.DeepCopy(), AggregateComparison.ImageSpaceDepthOfFieldEqual) }
         };
 
         public override IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter>[] GetRecordContexts(

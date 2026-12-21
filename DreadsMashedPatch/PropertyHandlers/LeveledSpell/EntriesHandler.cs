@@ -116,7 +116,7 @@ namespace DreadsMashedPatch.PropertyHandlers.LeveledSpell
             if (item1 == null || item2 == null) return false;
 
             if (!AreDataEqual(item1.Data, item2.Data)) return false;
-            if (!AreExtraDataEqual(item1.ExtraData, item2.ExtraData)) return false;
+            if (!OwnerTargetUtility.ExtraDataEqual(item1.ExtraData, item2.ExtraData)) return false;
             return true;
         }
 
@@ -130,14 +130,6 @@ namespace DreadsMashedPatch.PropertyHandlers.LeveledSpell
                    data1.Reference.FormKey == data2.Reference.FormKey &&
                    data1.Count == data2.Count &&
                    data1.Unknown2 == data2.Unknown2;
-        }
-
-        private bool AreExtraDataEqual(IExtraDataGetter? extraData1, IExtraDataGetter? extraData2)
-        {
-            if (extraData1 == null && extraData2 == null) return true;
-            if (extraData1 == null || extraData2 == null) return false;
-            return Math.Abs(extraData1.ItemCondition - extraData2.ItemCondition) <= 0.0001f &&
-                   OwnerTargetUtility.AreEqual(extraData1.Owner, extraData2.Owner);
         }
 
         private ExtraData DeepCopyExtraData(IExtraDataGetter extraData)

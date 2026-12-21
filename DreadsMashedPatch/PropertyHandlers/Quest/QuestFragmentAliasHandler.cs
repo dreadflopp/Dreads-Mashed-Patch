@@ -102,63 +102,16 @@ namespace DreadsMashedPatch.PropertyHandlers.Quest
             return true;
         }
 
-        private bool AreScriptPropertiesEqual(IScriptPropertyGetter prop1, IScriptPropertyGetter prop2)
+        private static bool AreScriptPropertiesEqual(IScriptPropertyGetter prop1, IScriptPropertyGetter prop2)
         {
-            if (prop1.Name != prop2.Name) return false;
-            if (prop1.Flags != prop2.Flags) return false;
+            // Alias object arrays compare their targets and alias IDs without element metadata.
+            if (prop1 is IScriptObjectListPropertyGetter a && prop2 is IScriptObjectListPropertyGetter b)
+                return a.Name == b.Name && a.Flags == b.Flags && AreObjectListsEqual(a.Objects, b.Objects);
 
-            switch (prop1)
-            {
-                case IScriptBoolPropertyGetter bool1 when prop2 is IScriptBoolPropertyGetter bool2:
-                    return bool1.Data == bool2.Data;
-
-                case IScriptIntPropertyGetter int1 when prop2 is IScriptIntPropertyGetter int2:
-                    return int1.Data == int2.Data;
-
-                case IScriptFloatPropertyGetter float1 when prop2 is IScriptFloatPropertyGetter float2:
-                    return float1.Data == float2.Data;
-
-                case IScriptStringPropertyGetter string1 when prop2 is IScriptStringPropertyGetter string2:
-                    return string1.Data == string2.Data;
-
-                case IScriptObjectPropertyGetter obj1 when prop2 is IScriptObjectPropertyGetter obj2:
-                    return obj1.Object.FormKey == obj2.Object.FormKey && obj1.Alias == obj2.Alias;
-
-                case IScriptBoolListPropertyGetter boolList1 when prop2 is IScriptBoolListPropertyGetter boolList2:
-                    return AreListsEqual(boolList1.Data, boolList2.Data);
-
-                case IScriptIntListPropertyGetter intList1 when prop2 is IScriptIntListPropertyGetter intList2:
-                    return AreListsEqual(intList1.Data, intList2.Data);
-
-                case IScriptFloatListPropertyGetter floatList1 when prop2 is IScriptFloatListPropertyGetter floatList2:
-                    return AreListsEqual(floatList1.Data, floatList2.Data);
-
-                case IScriptStringListPropertyGetter stringList1 when prop2 is IScriptStringListPropertyGetter stringList2:
-                    return AreListsEqual(stringList1.Data, stringList2.Data);
-
-                case IScriptObjectListPropertyGetter objList1 when prop2 is IScriptObjectListPropertyGetter objList2:
-                    return AreObjectListsEqual(objList1.Objects, objList2.Objects);
-
-                default:
-                    return false; // Different types or unsupported types
-            }
+            return AbstractScriptListPropertyHandler.AreScriptPropertiesEqual(prop1, prop2);
         }
 
-        private bool AreListsEqual<T>(IReadOnlyList<T>? list1, IReadOnlyList<T>? list2)
-        {
-            if (list1 == null && list2 == null) return true;
-            if (list1 == null || list2 == null) return false;
-            if (list1.Count != list2.Count) return false;
-
-            for (int i = 0; i < list1.Count; i++)
-            {
-                if (!EqualityComparer<T>.Default.Equals(list1[i], list2[i]))
-                    return false;
-            }
-            return true;
-        }
-
-        private bool AreObjectListsEqual(IReadOnlyList<IScriptObjectPropertyGetter>? list1, IReadOnlyList<IScriptObjectPropertyGetter>? list2)
+        private static bool AreObjectListsEqual(IReadOnlyList<IScriptObjectPropertyGetter>? list1, IReadOnlyList<IScriptObjectPropertyGetter>? list2)
         {
             if (list1 == null && list2 == null) return true;
             if (list1 == null || list2 == null) return false;

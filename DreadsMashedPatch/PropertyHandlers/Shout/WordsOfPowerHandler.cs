@@ -47,7 +47,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Shout
             return value1.Zip(value2).All(pair =>
                 pair.First.Word.FormKey == pair.Second.Word.FormKey
                 && pair.First.Spell.FormKey == pair.Second.Spell.FormKey
-                && pair.First.RecoveryTime.Equals(pair.Second.RecoveryTime));
+                && FloatComparison.AreEqual(pair.First.RecoveryTime, pair.Second.RecoveryTime));
         }
     }
 }
