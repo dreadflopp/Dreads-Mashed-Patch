@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.RecordHandlers;

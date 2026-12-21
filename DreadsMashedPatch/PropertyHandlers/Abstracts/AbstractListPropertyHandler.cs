@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.Contexts.Interfaces;
 using DreadsMashedPatch.PropertyHandlers.Formatting;
@@ -8,18 +9,6 @@ using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Synthesis;
 
 namespace DreadsMashedPatch.PropertyHandlers.Abstracts;
-
-public enum ListSemantics
-{
-    Unordered,
-    SortedKeyed,
-    AlignedOrdered,
-    /// <summary>
-    /// Entries are identified by their zero-based position and compared as atomic
-    /// values. No sort key, value identity, or sequence alignment is applied.
-    /// </summary>
-    ExactOrdered
-}
 
 public abstract class AbstractListPropertyHandler<T> : IPropertyHandler<List<T>> where T : class
 {

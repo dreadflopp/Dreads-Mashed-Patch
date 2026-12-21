@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using DreadsMashedPatch.PropertyHandlers.General;
 using DreadsMashedPatch.RecordHandlers;
@@ -22,7 +23,7 @@ public sealed class CollectionFloatTests
     {
         var conditions = new DreadsMashedPatch.PropertyHandlers.ConstructibleObject.ConditionsHandler();
         foreach (var same in new Func<List<IConditionGetter>, List<IConditionGetter>, bool>[]
-                 { conditions.AreValuesEqual, NestedConditionComparison.AreEqual })
+                 { conditions.AreValuesEqual, ConditionComparison.AreSequencesEqual })
         {
             Assert.True(same([Condition(0)], [Condition(4e-7f, 4e-7f)]));
             Assert.False(same([Condition(0)], [Condition(6e-7f)]));

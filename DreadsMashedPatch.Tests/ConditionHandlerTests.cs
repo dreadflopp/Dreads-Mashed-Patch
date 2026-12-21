@@ -1,3 +1,6 @@
+using DreadsMashedPatch.Contexts;
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
+using DreadsMashedPatch.RecordHandlers;
 using DreadsMashedPatch.PropertyHandlers.ConstructibleObject;
 using DreadsMashedPatch.PropertyHandlers.Abstracts;
 using Mutagen.Bethesda.Plugins;
@@ -9,6 +12,117 @@ namespace DreadsMashedPatch.Tests;
 public sealed class ConditionHandlerTests
 {
     private static readonly ModKey SourceModKey = ModKey.FromNameAndExtension("ConditionSource.esp");
+
+    private static bool NestedEqual(IConditionGetter a, IConditionGetter b) =>
+        ConditionComparison.AreSequencesEqual([a], [b]);
+
+    [Theory]
+    [InlineData(1, 0, 0, true)]
+    [InlineData(0, 9704, 0, true)]
+    [InlineData(0, 0, 28795872, true)]
+    [InlineData(0, 0, 0, false)]
+    public void ParentHandlersDistinguishActiveChangesFromUnusedStorage(
+        byte padding, ushort unknown, int unused, bool equal)
+    {
+        var a = CreateGraphVariableCondition(0);
+        var b = CreateGraphVariableCondition(unused, equal ? "IsEquipping" : "IsMoving");
+        b.Unknown1 = new byte[] { padding, 0, 0 };
+        b.Unknown2 = unknown;
+        Assert.Equal(equal, new ConditionsHandler().AreValuesEqual([a], [b]));
+        Assert.Equal(equal, NestedEqual(a, b));
+
+        static List<IEffectGetter> Effects(Condition row) =>
+            [new Effect { Conditions = { row } }];
+        static List<IMessageButtonGetter> Buttons(Condition row) =>
+            [new MessageButton { Conditions = { row } }];
+        static List<IAPerkEffectGetter> Tabs(Condition row) =>
+            [new PerkEntryPointModifyValues { Conditions = { new PerkCondition { Conditions = { row } } } }];
+        static List<IQuestAliasGetter> Aliases(Condition row) =>
+            [new QuestAlias { Conditions = { row } }];
+        static List<IQuestStageGetter> Stages(Condition row) =>
+            [new QuestStage { LogEntries = { new QuestLogEntry { Conditions = { row } } } }];
+        static List<IQuestObjectiveGetter> Objectives(Condition row) =>
+            [new QuestObjective { Targets = { new QuestObjectiveTarget { Conditions = { row } } } }];
+
+        Assert.Equal(equal, new SpellRecordHandler().PropertyHandlers["Effects"].AreValuesEqual(Effects(a), Effects(b)));
+        Assert.Equal(equal, new MessageRecordHandler().PropertyHandlers["MenuButtons"].AreValuesEqual(Buttons(a), Buttons(b)));
+        Assert.Equal(equal, new PerkRecordHandler().PropertyHandlers["Effects"].AreValuesEqual(Tabs(a), Tabs(b)));
+        var quest = new QuestRecordHandler().PropertyHandlers;
+        Assert.Equal(equal, quest["Aliases"].AreValuesEqual(Aliases(a), Aliases(b)));
+        Assert.Equal(equal, quest["Stages"].AreValuesEqual(Stages(a), Stages(b)));
+        Assert.Equal(equal, quest["Objectives"].AreValuesEqual(Objectives(a), Objectives(b)));
+    }
+
+    private sealed class EffectProbe : DreadsMashedPatch.PropertyHandlers.Spell.EffectsHandler
+    {
+        public void Apply(ListPropertyValueContext<IEffectGetter> selected, Effect incoming) =>
+            ReplacePayload(selected, incoming, selected.Value, "Later.esp", _ => true);
+    }
+
+    [Fact]
+    public void PaddingCannotTakeOwnershipOfAnEffect()
+    {
+        var handler = new EffectProbe();
+        var original = new Effect { Conditions = { CreateGraphVariableCondition(0) } };
+        var selected = new ListPropertyValueContext<IEffectGetter>(original, "Earlier.esp");
+        var edited = CreateGraphVariableCondition(321);
+        edited.Unknown2 = 42;
+        var incoming = new Effect { Conditions = { edited } };
+        handler.Apply(selected, incoming);
+        Assert.Equal("Earlier.esp", selected.OwnerMod);
+        Assert.Same(original, selected.Value);
+
+        edited.ComparisonValue++;
+        handler.Apply(selected, incoming);
+        Assert.Equal("Later.esp", selected.OwnerMod);
+        Assert.Equal(42, Assert.Single(selected.Value.Conditions).Unknown2);
+    }
+
+    [Fact]
+    public void NestedConditionsPreserveActiveFieldsAndSpecializedParameters()
+    {
+        var first = new FormKey(SourceModKey, 0x800);
+        var second = new FormKey(SourceModKey, 0x801);
+        var global = CreateGlobalCondition(first);
+        global.Unknown2 = 9704;
+        Assert.True(NestedEqual(global, CreateGlobalCondition(first)));
+        Assert.False(NestedEqual(global, CreateGlobalCondition(second)));
+        var baseline = CreateGraphVariableCondition(0);
+        void Check(Action<ConditionFloat> change)
+        {
+            var edited = CreateGraphVariableCondition(0);
+            change(edited);
+            Assert.False(NestedEqual(baseline, edited));
+        }
+        Check(c => c.CompareOperator = CompareOperator.EqualTo);
+        Check(c => c.Flags = Condition.Flag.OR);
+        Check(c => c.Data.UseAliases = true);
+        Check(c => c.Data.UsePackageData = true);
+        Check(c => c.Data.RunOnType = Condition.RunOnType.Target);
+        Check(c => c.Data.RunOnTypeIndex = 5);
+        Check(c => c.Data.Reference.SetTo(first));
+        Check(c => c.Data = new GetGraphVariableFloatConditionData { GraphVariable = "IsEquipping" });
+        Assert.False(NestedEqual(CreateGetStageCondition(first), CreateGetStageCondition(second)));
+        Assert.False(NestedEqual(
+            CreateEventDataCondition(GetEventDataConditionData.EventMember.CreatedObject, first),
+            CreateEventDataCondition(GetEventDataConditionData.EventMember.NewLocation, first)));
+        Assert.False(NestedEqual(
+            CreateEventDataCondition(GetEventDataConditionData.EventMember.CreatedObject, first),
+            CreateEventDataCondition(GetEventDataConditionData.EventMember.CreatedObject, second)));
+    }
+
+    [Fact]
+    public void NestedConditionsRetainValuesOutsideTheGenericParameterGetters()
+    {
+        static ConditionFloat Row(ConditionData data) => new() { Data = data };
+        Assert.False(NestedEqual(Row(new GetVMQuestVariableConditionData { VariableName = "A" }),
+            Row(new GetVMQuestVariableConditionData { VariableName = "a" })));
+        Assert.False(NestedEqual(Row(new UnknownConditionData { ParameterOne = 1 }),
+            Row(new UnknownConditionData { ParameterOne = 2 })));
+        var vats = new GetVATSValueTargetConditionData();
+        vats.Value.SetTo(new FormKey(SourceModKey, 0x800));
+        Assert.False(NestedEqual(Row(vats), Row(new GetVATSValueTargetConditionData())));
+    }
 
     [Fact]
     public void GetStageReferencesIgnorePluginNameCasing()
@@ -156,6 +270,7 @@ public sealed class ConditionHandlerTests
         Assert.True(handler.AreValuesEqual(
             [overlayCondition],
             [CreateFurnitureCondition(FurnitureAnimType.Sit)]));
+        Assert.True(NestedEqual(overlayCondition, CreateFurnitureCondition(FurnitureAnimType.Sit)));
     }
 
     [Fact]
@@ -174,6 +289,7 @@ public sealed class ConditionHandlerTests
 
         var handler = new ConditionsHandler();
         Assert.True(handler.AreValuesEqual([overlayCondition], [CreateGraphVariableCondition(0)]));
+        Assert.True(NestedEqual(overlayCondition, CreateGraphVariableCondition(0)));
     }
 
     [Fact]
@@ -193,6 +309,7 @@ public sealed class ConditionHandlerTests
 
         var handler = new ConditionsHandler();
         Assert.True(handler.AreValuesEqual([overlayCondition], [CreateGetStageCondition(quest)]));
+        Assert.True(NestedEqual(overlayCondition, CreateGetStageCondition(quest)));
     }
 
     [Fact]
@@ -216,6 +333,7 @@ public sealed class ConditionHandlerTests
         Assert.True(handler.AreValuesEqual(
             [overlayCondition],
             [CreateEventDataCondition(GetEventDataConditionData.EventMember.CreatedObject, record)]));
+        Assert.True(NestedEqual(overlayCondition, CreateEventDataCondition(GetEventDataConditionData.EventMember.CreatedObject, record)));
     }
 
     [Fact]

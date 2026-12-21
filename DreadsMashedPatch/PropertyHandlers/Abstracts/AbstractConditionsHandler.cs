@@ -1,5 +1,5 @@
 using Mutagen.Bethesda.Skyrim;
-using Mutagen.Bethesda.Plugins;
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
 using Mutagen.Bethesda.Plugins.Records;
 using DreadsMashedPatch.PropertyHandlers.Formatting;
 using DreadsMashedPatch.PropertyHandlers.General;
@@ -10,11 +10,6 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
         where TRecordGetter : class, IMajorRecordGetter
         where TRecord : class, IMajorRecord
     {
-        private static readonly ConditionGlobal.TranslationMask GlobalValueComparisonMask = new(false)
-        {
-            ComparisonValue = true
-        };
-
         private static readonly bool ConditionsCanBeNull =
             ReflectionPropertyResolver.Find(typeof(TRecordGetter), "Conditions") is { } property
             && ReflectionPropertyResolver.IsNullable(property);
@@ -102,8 +97,8 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
                     + $"RunOn:{item.Data.RunOnType}, RunOnIdx:{item.Data.RunOnTypeIndex}, "
                     + $"Aliases:{item.Data.UseAliases}, PkgData:{item.Data.UsePackageData}, "
                     + $"Ref:{item.Data.Reference.FormKey}, "
-                    + $"Param1:{DiagnosticValueFormatter.Format(GetConditionParameter(item.Data, first: true))}, "
-                    + $"Param2:{DiagnosticValueFormatter.Format(GetConditionParameter(item.Data, first: false))}}})";
+                    + $"Param1:{DiagnosticValueFormatter.Format(ConditionComparison.GetConditionParameter(item.Data, first: true))}, "
+                    + $"Param2:{DiagnosticValueFormatter.Format(ConditionComparison.GetConditionParameter(item.Data, first: false))}}})";
             }
             catch (Exception ex)
             {
@@ -112,32 +107,8 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
             }
         }
 
-        protected override bool IsItemEqual(IConditionGetter? item1, IConditionGetter? item2)
-        {
-            if (item1 == null && item2 == null) return true;
-            if (item1 == null || item2 == null) return false;
-
-            if (item1.CompareOperator != item2.CompareOperator || item1.Flags != item2.Flags)
-            {
-                return false;
-            }
-
-            if (!AreConditionDataEqual(item1.Data, item2.Data))
-            {
-                return false;
-            }
-
-            // Compare only the active float/global value. The rest was compared above so
-            // CTDA padding and generated unused parameter storage cannot affect identity.
-            return (item1, item2) switch
-            {
-                (IConditionFloatGetter float1, IConditionFloatGetter float2) =>
-                    FloatComparison.AreEqual(float1.ComparisonValue, float2.ComparisonValue),
-                (IConditionGlobalGetter global1, IConditionGlobalGetter global2) =>
-                    ConditionGlobalMixIn.Equals(global1, global2, GlobalValueComparisonMask),
-                _ => false
-            };
-        }
+        protected override bool IsItemEqual(IConditionGetter? item1, IConditionGetter? item2) =>
+            ConditionComparison.AreEqual(item1, item2);
 
         /// <summary>
         /// Mirrors Skyrim xEdit's condition alignment sort key: CTDA Function,
@@ -155,12 +126,12 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
 
             var parameters1 = (IConditionParametersGetter)item1.Data;
             var parameters2 = (IConditionParametersGetter)item2.Data;
-            return AreConditionParametersEqual(
-                    GetConditionParameter(item1.Data, first: true),
-                    GetConditionParameter(item2.Data, first: true))
-                && AreConditionParametersEqual(
-                    GetConditionParameter(item1.Data, first: false),
-                    GetConditionParameter(item2.Data, first: false))
+            return ConditionComparison.AreConditionParametersEqual(
+                    ConditionComparison.GetConditionParameter(item1.Data, first: true),
+                    ConditionComparison.GetConditionParameter(item2.Data, first: true))
+                && ConditionComparison.AreConditionParametersEqual(
+                    ConditionComparison.GetConditionParameter(item1.Data, first: false),
+                    ConditionComparison.GetConditionParameter(item2.Data, first: false))
                 && AreAlignmentStringsEqual(
                     parameters1.StringParameter1,
                     parameters2.StringParameter1)
@@ -174,94 +145,5 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
                 value1 ?? string.Empty,
                 value2 ?? string.Empty,
                 StringComparison.Ordinal);
-
-        private static bool AreConditionDataEqual(IConditionDataGetter data1, IConditionDataGetter data2)
-        {
-            if (data1.Function != data2.Function
-                || data1.RunOnType != data2.RunOnType
-                || !data1.Reference.FormKey.Equals(data2.Reference.FormKey)
-                || data1.RunOnTypeIndex != data2.RunOnTypeIndex
-                || data1.UseAliases != data2.UseAliases
-                || data1.UsePackageData != data2.UsePackageData)
-            {
-                return false;
-            }
-
-            return AreConditionParametersEqual(
-                    GetConditionParameter(data1, first: true),
-                    GetConditionParameter(data2, first: true))
-                && AreConditionParametersEqual(
-                    GetConditionParameter(data1, first: false),
-                    GetConditionParameter(data2, first: false));
-        }
-
-        private static object? GetConditionParameter(IConditionDataGetter data, bool first)
-        {
-            // Mutagen 0.54.4's GetEventData implementation leaves the generic getter
-            // parameters on ConditionData unimplemented. Its concrete getter exposes the
-            // same CTDA values, so use those without weakening parameter comparisons.
-            if (data is IGetEventDataConditionDataGetter eventData)
-            {
-                return first
-                    ? (int)((uint)eventData.Function << 16) | (int)eventData.Member
-                    : eventData.Record;
-            }
-
-            var parameters = (IConditionParametersGetter)data;
-            return first ? parameters.Parameter1 : parameters.Parameter2;
-        }
-
-        private static bool AreConditionParametersEqual(object? parameter1, object? parameter2)
-        {
-            if (ReferenceEquals(parameter1, parameter2)) return true;
-            if (parameter1 == null || parameter2 == null) return false;
-
-            if (parameter1 is float a && parameter2 is float b)
-                return FloatComparison.AreEqual(a, b);
-
-            if (parameter1 is IFormLinkGetter formLink1 && parameter2 is IFormLinkGetter formLink2)
-            {
-                return formLink1.FormKey.Equals(formLink2.FormKey);
-            }
-
-            if (TryGetFormLinkOrIndexValue(parameter1, out var formLinkOrIndex1)
-                && TryGetFormLinkOrIndexValue(parameter2, out var formLinkOrIndex2))
-            {
-                return formLinkOrIndex1.UsesLink == formLinkOrIndex2.UsesLink
-                    && (formLinkOrIndex1.UsesLink
-                        ? formLinkOrIndex1.FormKey.Equals(formLinkOrIndex2.FormKey)
-                        : formLinkOrIndex1.Index == formLinkOrIndex2.Index);
-            }
-
-            return parameter1.Equals(parameter2);
-        }
-
-        private static bool TryGetFormLinkOrIndexValue(
-            object parameter,
-            out (bool UsesLink, FormKey FormKey, uint? Index) value)
-        {
-            var type = parameter.GetType();
-            var formLinkOrIndexInterface = type.GetInterfaces().FirstOrDefault(interfaceType =>
-                interfaceType.IsGenericType
-                && interfaceType.GetGenericTypeDefinition() == typeof(IFormLinkOrIndexGetter<>));
-            if (formLinkOrIndexInterface == null)
-            {
-                value = default;
-                return false;
-            }
-
-            var usesLink = (bool)formLinkOrIndexInterface
-                .GetMethod(nameof(IFormLinkOrIndexGetter<IMajorRecordGetter>.UsesLink))!
-                .Invoke(parameter, null)!;
-            var index = (uint?)formLinkOrIndexInterface
-                .GetProperty(nameof(IFormLinkOrIndexGetter<IMajorRecordGetter>.Index))!
-                .GetValue(parameter);
-            var link = formLinkOrIndexInterface
-                .GetProperty(nameof(IFormLinkOrIndexGetter<IMajorRecordGetter>.Link))!
-                .GetValue(parameter) as IFormLinkGetter;
-
-            value = (usesLink, link?.FormKey ?? FormKey.Null, index);
-            return true;
-        }
     }
 }

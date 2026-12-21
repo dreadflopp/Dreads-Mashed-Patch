@@ -1,8 +1,7 @@
 using DreadsMashedPatch.PropertyHandlers.General;
 using System;
 using System.Linq;
-using System.Collections;
-using System.Collections.Concurrent;
+using DreadsMashedPatch.AssetForwarding;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Synthesis;
 using Mutagen.Bethesda.Skyrim;
@@ -17,9 +16,6 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
 {
     public abstract class AbstractRecordHandler : IRecordHandler
     {
-        private static readonly ConcurrentDictionary<string, byte> EmittedFormatterWarnings = new(StringComparer.Ordinal);
-        private static readonly ConcurrentDictionary<string, byte> AuditedFormatterTypes = new(StringComparer.Ordinal);
-
         protected static IReadOnlySet<string> EmptyAtomicOwnershipTriggerProperties { get; } =
             new HashSet<string>(StringComparer.Ordinal);
 
@@ -42,7 +38,8 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
             IReadOnlyList<IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter>> recordContexts,
             IPatcherState<ISkyrimMod, ISkyrimModGetter> state)
         {
-            return PropertyForwardingCoordination.None;
+            return AssetForwardingPolicy.Coordinate(
+                GetType(), PropertyHandlers, recordContexts, state, AtomicOwnershipTriggerProperties);
         }
 
         /// <summary>
@@ -57,123 +54,8 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
             return false;
         }
 
-        private static bool IsLikelyTypeNameString(string text)
-        {
-            if (string.IsNullOrWhiteSpace(text))
-            {
-                return false;
-            }
-
-            // Common generic/runtime type-name shapes.
-            return text.Contains("System.Collections.Generic.", StringComparison.Ordinal)
-                || text.Contains("Mutagen.Bethesda.", StringComparison.Ordinal)
-                || text.Contains("`1[", StringComparison.Ordinal)
-                || text.Contains("`2[", StringComparison.Ordinal);
-        }
-
-        private static bool IsLowFidelityFormat(object? value, string formatted)
-        {
-            if (value == null)
-            {
-                return false;
-            }
-
-            if (value is string)
-            {
-                return false;
-            }
-
-            // Do not call value.ToString() here: formatter auditing must be observational and
-            // some generated/runtime values have unsafe or low-fidelity ToString implementations.
-            var runtimeType = value.GetType();
-            var isBareRuntimeTypeName = string.Equals(formatted, runtimeType.FullName, StringComparison.Ordinal)
-                || string.Equals(formatted, runtimeType.Name, StringComparison.Ordinal)
-                || string.Equals(formatted, runtimeType.ToString(), StringComparison.Ordinal);
-            if (isBareRuntimeTypeName && IsLikelyTypeNameString(formatted))
-            {
-                return true;
-            }
-
-            // Enumerable payloads should usually not format to bare type names.
-            if (value is IEnumerable && IsLikelyTypeNameString(formatted))
-            {
-                return true;
-            }
-
-            return false;
-        }
-
-        private string FormatForLogWithWarning(
-            string propertyName,
-            IPropertyHandler handler,
-            object? value,
-            string stage,
-            bool deepDiveRecord)
-        {
-            var formatted = handler.FormatValue(value);
-            EmitLowFidelityWarning(propertyName, handler, value, formatted, stage);
-
-            return LoggingSettings.ForLog(formatted, deepDiveRecord);
-        }
-
-        private static void EmitLowFidelityWarning(
-            string propertyName,
-            IPropertyHandler handler,
-            object? value,
-            string formatted,
-            string stage)
-        {
-            if (!IsLowFidelityFormat(value, formatted))
-            {
-                return;
-            }
-
-            var warningKey = $"{handler.GetType().FullName}|{propertyName}|{value!.GetType().FullName}";
-            if (EmittedFormatterWarnings.TryAdd(warningKey, 0))
-            {
-                LogCollector.AddWarning(propertyName, $"[{propertyName}] {stage}: formatter returned a type-name fallback: {formatted}. Consider overriding FormatValue in {handler.GetType().Name}.");
-            }
-        }
-
-        private static void AuditFormatterWarnings(
-            IReadOnlyList<IModContext<ISkyrimMod, ISkyrimModGetter, IMajorRecord, IMajorRecordGetter>> recordContexts,
-            IReadOnlyDictionary<string, IPropertyHandler> propertyHandlers)
-        {
-            foreach (var (propertyName, handler) in propertyHandlers)
-            {
-                var auditedRuntimeTypes = new HashSet<Type>();
-                foreach (var context in recordContexts)
-                {
-                    var value = handler.GetValue(context.Record);
-                    if (value == null || !auditedRuntimeTypes.Add(value.GetType()))
-                    {
-                        continue;
-                    }
-
-                    var auditKey = $"{handler.GetType().FullName}|{propertyName}|{value.GetType().FullName}";
-                    if (!AuditedFormatterTypes.TryAdd(auditKey, 0))
-                    {
-                        continue;
-                    }
-
-                    try
-                    {
-                        var formatted = handler.FormatValue(value);
-                        EmitLowFidelityWarning(
-                            propertyName,
-                            handler,
-                            value,
-                            formatted,
-                            $"formatter audit ({context.ModKey})");
-                    }
-                    catch (Exception ex)
-                    {
-                        LogCollector.AddWarning(propertyName, $"{context.Record.FormKey}: [{propertyName}] formatter audit ({context.ModKey}): FormatValue threw {ex.GetType().Name}: {ex.Message}");
-                    }
-                }
-            }
-        }
-
+        private static string FormatForLog(IPropertyHandler handler, object? value, bool deepDiveRecord) =>
+            LoggingSettings.ForLog(handler.FormatValue(value), deepDiveRecord);
 
         /// <summary>
         /// Initialize the property contexts for the record
@@ -191,6 +73,9 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
                 PropertyContexts[propertyName] = propertyContext;
                 handler.InitializeContext(originalContext, winningContext, propertyContext);
             }
+
+            // Asset groups select their members together, outside the ordinary property pass.
+            AssetForwardingPolicy.ResolveMemberContexts(GetType(), PropertyHandlers, PropertyContexts);
         }
 
         /// <summary>
@@ -312,8 +197,6 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
                     }
 
                     var hasBaselineEditorId = policySources.TryGetBaselineEditorId(winningContext.Record, out var baselineEditorId);
-                    // Formatter diagnostics are warnings, so they must not depend on Detailed logging.
-                    AuditFormatterWarnings(recordContexts, PropertyHandlers);
 
                     Console.WriteLine($"Record contexts: {recordContexts.Length}");
                     Console.WriteLine($"Winning context: {winningContext.ModKey}");
@@ -331,7 +214,7 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
                         var winningValue = handler.GetValue(winningContext.Record);
                         if (detailedRecord)
                         {
-                            LogCollector.Add(propName, $"[{propName}] Original: {FormatForLogWithWarning(propName, handler, originalValue, "initial original", deepDiveRecord)}, Winning: {FormatForLogWithWarning(propName, handler, winningValue, "initial winning", deepDiveRecord)}");
+                            LogCollector.Add(propName, $"[{propName}] Original: {FormatForLog(handler, originalValue, deepDiveRecord)}, Winning: {FormatForLog(handler, winningValue, deepDiveRecord)}");
                         }
                     }
                     if (LogCollector.HasLogs())
@@ -371,7 +254,7 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
                             var mod = state.LoadOrder[context.ModKey].Mod;
                             if (detailedRecord)
                             {
-                                LogCollector.Add(propName, $"[{propName}] Processing mod: {context.ModKey} with value: {FormatForLogWithWarning(propName, handler, handler.GetValue(context.Record), "forward-pass context value", deepDiveRecord)} with masters: {(mod != null ? string.Join(", ", mod.MasterReferences.Select(m => m.Master.FileName)) : "")}");
+                                LogCollector.Add(propName, $"[{propName}] Processing mod: {context.ModKey} with value: {FormatForLog(handler, handler.GetValue(context.Record), deepDiveRecord)} with masters: {(mod != null ? string.Join(", ", mod.MasterReferences.Select(m => m.Master.FileName)) : "")}");
                             }
 
                             handler.UpdatePropertyContext(context, state, propContext);
@@ -456,7 +339,7 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
                         {
                             LogCollector.AddDecisionAudit(
                                 propertyName,
-                                $"[{propertyName}]     {context.ModKey}: {FormatForLogWithWarning(propertyName, handler, value, $"context {context.ModKey}", deepDiveRecord)}");
+                                $"[{propertyName}]     {context.ModKey}: {FormatForLog(handler, value, deepDiveRecord)}");
                         }
 
                         if (deepDiveRecord && handler is IDiagnosticDiffPropertyHandler diagnosticDiff)
@@ -490,14 +373,14 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
                             {
                                 LogCollector.AddDecisionAudit(
                                     propertyName,
-                                    $"[{propertyName}]   Computed: {FormatForLogWithWarning(propertyName, handler, forwardValue, "final-decision forward", deepDiveRecord)}");
+                                    $"[{propertyName}]   Computed: {FormatForLog(handler, forwardValue, deepDiveRecord)}");
                             }
                         }
                         else
                         {
-                            LogCollector.AddDecisionAudit(propertyName, $"[{propertyName}]   Original value: {FormatForLogWithWarning(propertyName, handler, originalValue, "final-decision original", deepDiveRecord)}");
-                            LogCollector.AddDecisionAudit(propertyName, $"[{propertyName}]   Winning value: {FormatForLogWithWarning(propertyName, handler, winningValue, "final-decision winning", deepDiveRecord)}");
-                            LogCollector.AddDecisionAudit(propertyName, $"[{propertyName}]   Computed value: {FormatForLogWithWarning(propertyName, handler, forwardValue, "final-decision forward", deepDiveRecord)}");
+                            LogCollector.AddDecisionAudit(propertyName, $"[{propertyName}]   Original value: {FormatForLog(handler, originalValue, deepDiveRecord)}");
+                            LogCollector.AddDecisionAudit(propertyName, $"[{propertyName}]   Winning value: {FormatForLog(handler, winningValue, deepDiveRecord)}");
+                            LogCollector.AddDecisionAudit(propertyName, $"[{propertyName}]   Computed value: {FormatForLog(handler, forwardValue, deepDiveRecord)}");
                         }
                         LogCollector.AddDecisionAudit(
                             propertyName,
@@ -616,7 +499,7 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
                     {
                         var value = handler is INestedAssetPropertyHandler nested
                             ? nested.RestrictToTarget(record, selectedValue) : selectedValue;
-                        if (LogCollector.IsDetailedMode) Console.WriteLine($"[{propertyName}] Applying value: {FormatForLogWithWarning(propertyName, handler, value, "apply", deepDiveRecord: LogCollector.IsDeepDiveMode)}, Type: {value?.GetType()}");
+                        if (LogCollector.IsDetailedMode) Console.WriteLine($"[{propertyName}] Applying value: {FormatForLog(handler, value, deepDiveRecord: LogCollector.IsDeepDiveMode)}, Type: {value?.GetType()}");
                         using var diagnostics = new PatchDiagnostics(record.FormKey);
                         handler.SetValue(record, value);
                         diagnostics.Report.ThrowIfFailed();

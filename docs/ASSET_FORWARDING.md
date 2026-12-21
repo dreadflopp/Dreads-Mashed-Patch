@@ -81,8 +81,13 @@ there is no test-only mutable override of the constants.
 
 ## One selection path, existing copy paths
 
-Every participating record overrides existing initialization and final
-coordination hooks. Initialization creates normal typed contexts, then
+For every record type in AssetGroupCatalog, AbstractRecordHandler initializes
+and coordinates the declared groups. Records without groups follow ordinary
+forwarding. PlacedNpc and PlacedObject extend both base methods because interior
+placement also depends on the selected parent cell. AssetForwardingPolicyTests
+covers group membership, selection and independent property forwarding.
+
+Initialization creates normal typed contexts, then
 ResolveMemberContexts marks grouped member contexts resolved. Those members
 therefore have **no independent forward-pass decision**. Non-members retain their
 previous algorithms. Getters, equality, setters, null handling and generated

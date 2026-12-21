@@ -7,7 +7,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$handlersRoot = Join-Path $repoRoot "DreadsMashedPatch/RecordHandlers"
+$handlersRoot = Join-Path $repoRoot "DreadsMashedPatch/RecordHandlers/ByRecord"
 $decompiledRoot = Join-Path $repoRoot "DecompiledMutagen/Mutagen.Bethesda.Skyrim/Mutagen/Bethesda/Skyrim"
 $registrationPattern = '\{\s*"(?<property>[^"]+)"\s*,\s*new\s+(?<handler>[A-Za-z0-9_.]+)'
 $candidates = [System.Collections.Generic.List[object]]::new()
@@ -71,7 +71,12 @@ function Get-BinaryControlFlowEvidence {
     }
 }
 
-foreach ($sourcePath in Get-ChildItem -LiteralPath $handlersRoot -Filter '*RecordHandler.cs' -File | Sort-Object Name) {
+$handlerFiles = @(Get-ChildItem -LiteralPath $handlersRoot -Filter '*RecordHandler.cs' -File | Sort-Object Name)
+if ($handlerFiles.Count -eq 0) {
+    throw "No record handlers found in $handlersRoot"
+}
+
+foreach ($sourcePath in $handlerFiles) {
     $source = Get-Content -LiteralPath $sourcePath.FullName -Raw
     $recordName = $sourcePath.BaseName -replace 'RecordHandler$', ''
     foreach ($match in [regex]::Matches($source, $registrationPattern)) {

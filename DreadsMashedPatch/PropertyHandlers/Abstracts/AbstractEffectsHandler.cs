@@ -1,3 +1,4 @@
+using DreadsMashedPatch.PropertyHandlers.Comparisons;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Plugins.Records;
 
@@ -73,7 +74,7 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
                 && (a is null || b is null ? a is null && b is null
                     : FloatComparison.AreEqual(a.Magnitude, b.Magnitude)
                         && a.Area == b.Area && a.Duration == b.Duration)
-                && NestedConditionComparison.AreEqual(item1.Conditions, item2.Conditions);
+                && ConditionComparison.AreSequencesEqual(item1.Conditions, item2.Conditions);
         }
 
         protected override IEffectGetter CopyItemForForwardContext(IEffectGetter item)

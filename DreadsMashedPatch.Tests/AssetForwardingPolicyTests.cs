@@ -104,7 +104,7 @@ public sealed partial class AssetForwardingPolicyTests : IDisposable
     }
 
     [Fact]
-    public void EveryDeclaredGroupHasRegisteredDisjointMembersAndActivePolicyHooks()
+    public void EveryDeclaredGroupHasRegisteredDisjointMembers()
     {
         foreach (var type in typeof(AbstractRecordHandler).Assembly.GetTypes()
                      .Where(type => !type.IsAbstract && typeof(AbstractRecordHandler).IsAssignableFrom(type)))
@@ -122,9 +122,28 @@ public sealed partial class AssetForwardingPolicyTests : IDisposable
                     Assert.True(members.Add(key), $"{type.Name}: duplicate owner for {key}");
                 }
             }
-            foreach (var hook in new[] { "InitializePropertyContexts", "CoordinateForwardedProperties" })
-                Assert.Equal(type, type.GetMethod(hook, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.DeclaringType);
         }
+    }
+
+    private sealed class StaticProbe : StaticRecordHandler
+    {
+        public bool IsResolved(string property) => PropertyContexts[property].IsResolved;
+    }
+
+    [Fact]
+    public void SharedAssetPolicyResolvesGeometryAndStillForwardsIndependentChanges()
+    {
+        var (_, original, earlier, winner, _) = Versions(ForwardingRule.Meshes);
+        ((Static)earlier).MaxAngle = 30;
+        var handler = new StaticProbe();
+
+        var saved = Assert.Single(Run(handler, new PatcherConfiguration(), original, earlier, winner).Statics);
+
+        Assert.True(handler.IsResolved("ModelAndBounds"));
+        Assert.True(handler.IsResolved("Lod"));
+        Assert.Equal(30f, saved.MaxAngle);
+        var model = handler.PropertyHandlers["ModelAndBounds"];
+        Assert.True(model.AreValuesEqual(model.GetValue(earlier), model.GetValue(saved)));
     }
 
     public static IEnumerable<object[]> FamilyCases() => Enum.GetValues<ForwardingRule>()

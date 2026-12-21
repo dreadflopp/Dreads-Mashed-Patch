@@ -202,17 +202,17 @@ def aggregate_policy(code, root, paths, reg, source):
     audio = {
         "MUSC.Data": (
             "GeneratedCopyReflectionPropertyHandler",
-            "General/AggregateComparison",
+            "Comparisons/AggregateComparison",
             "DuckingDecibel",
         ),
         "REVB.DecayHfRatio": (
             "ReverbDataHandler",
-            "ReverbParameters/ReverbDataHandler",
+            "ByRecord/ReverbParameters/ReverbDataHandler",
             "DecayHfRatio",
         ),
         "SNDR.StaticAttenuation": (
             "SoundDescriptorVolumeHandler",
-            "SoundDescriptor/BnamHandlers",
+            "ByRecord/SoundDescriptor/BnamHandlers",
             "StaticAttenuation",
         ),
     }.get(key)
@@ -230,7 +230,7 @@ def aggregate_policy(code, root, paths, reg, source):
             return "bound", "stored integer hundredths"
         return "verify", "check audio owner and storage"
     if code == "EFSH" and paths == [":Single"]:
-        shader = source_text("PropertyHandlers/EffectShader/EffectShaderDataHandler.cs")
+        shader = source_text("PropertyHandlers/ByRecord/EffectShader/EffectShaderDataHandler.cs")
         if (
             f"{root} = false" in shader
             and f"FloatComparison.AreEqual(value1.{root}, value2.{root})" in shader
@@ -239,9 +239,9 @@ def aggregate_policy(code, root, paths, reg, source):
         return "verify", "check shader mask and key"
     if code in {"VOLI", "TREE", "PROJ"} and paths in ([":Single"], ["?:Single"]):
         path = {
-            "VOLI": "VolumetricLighting/LightingPresetHandler",
-            "TREE": "Tree/TreeDataHandler",
-            "PROJ": "Projectile/ProjectileAtomicGroupHandlers",
+            "VOLI": "ByRecord/VolumetricLighting/LightingPresetHandler",
+            "TREE": "ByRecord/Tree/TreeDataHandler",
+            "PROJ": "ByRecord/Projectile/ProjectileAtomicGroupHandlers",
         }[code]
         body = source_text(f"PropertyHandlers/{path}.cs")
         member = {
@@ -280,7 +280,7 @@ def aggregate_policy(code, root, paths, reg, source):
     )
     if not delegate:
         return None
-    body = source_text("PropertyHandlers/General/AggregateComparison.cs")
+    body = source_text("PropertyHandlers/Comparisons/AggregateComparison.cs")
     method = delegate[1]
     definition = body.partition(f"bool {method}(")[2].partition(";")[0]
     phoneme = body.partition("bool PhonemeEqual(")[2].partition(";")[0]
@@ -455,7 +455,7 @@ def classify_root(code, root, paths, reg, source):
         # Keep partial migrations visible if any reviewed binding disappears.
         general = (
             ROOT
-            / "DreadsMashedPatch/PropertyHandlers/General/AmbientColorsComparison.cs"
+            / "DreadsMashedPatch/PropertyHandlers/Comparisons/AmbientColorsComparison.cs"
         )
         scale = (
             general.exists()
@@ -464,7 +464,7 @@ def classify_root(code, root, paths, reg, source):
         )
         if code == "CELL":
             body = (
-                ROOT / "DreadsMashedPatch/PropertyHandlers/Cell/LightingHandler.cs"
+                ROOT / "DreadsMashedPatch/PropertyHandlers/ByRecord/Cell/LightingHandler.cs"
             ).read_text()
             wired = "AmbientColorsComparison.AreEqual" in body and all(
                 f"FloatComparison.AreEqual(value1.{leaf}, value2.{leaf})" in body
@@ -516,10 +516,11 @@ def queue(folder, tes):
             ]
         if pending:
             filename = files[getter]
-            source = source_text("RecordHandlers/" + filename)
+            handler_path = "RecordHandlers/ByRecord/" + filename
+            source = source_text(handler_path)
             group, reason = classify_root(code, root, pending, reg, source)
             lines = ",".join(dict.fromkeys(re.findall(r":(\d+)", reg)))
-            where = "RecordHandlers/" + filename + (":" + lines if lines else "")
+            where = handler_path + (":" + lines if lines else "")
             owners = list(dict.fromkeys(re.findall(r"(\w+):\d+", reg)))
             evidence = ", ".join(owners[:3])
             if len(owners) > 3:
@@ -548,14 +549,14 @@ def queue(folder, tes):
                 f"{getter} {kind} {comparer}",
             )
     reviewed_sites = {
-        ("RecordHandlers/RaceRecordHandler.cs", "-"): "aggregate-site",
-        ("PropertyHandlers/Cell/MaxHeightDataHandler.cs", "AreValuesEqual"): "raw-site",
+        ("RecordHandlers/ByRecord/RaceRecordHandler.cs", "-"): "aggregate-site",
+        ("PropertyHandlers/ByRecord/Cell/MaxHeightDataHandler.cs", "AreValuesEqual"): "raw-site",
         (
             "PropertyHandlers/General/ReferenceGroupHandlers.cs",
             "AreValuesEqual",
         ): "geometry-site",
         (
-            "PropertyHandlers/General/SimpleReflectionPropertyHandler.cs",
+            "PropertyHandlers/Reflection/SimpleReflectionPropertyHandler.cs",
             "AreValuesEqual",
         ): "geometry-site",
     }
@@ -609,7 +610,7 @@ def queue(folder, tes):
         elif file.endswith(
             (
                 "/AbstractConditionsHandler.cs",
-                "/NestedConditionComparison.cs",
+                "/ConditionComparison.cs",
                 "/AbstractEffectsHandler.cs",
                 "/AbstractInventoryItemsHandler.cs",
                 "/AbstractScriptListPropertyHandler.cs",
