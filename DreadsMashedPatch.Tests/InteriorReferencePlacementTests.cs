@@ -30,6 +30,44 @@ public sealed class InteriorReferencePlacementTests : IDisposable
     public void Dispose() => CoverageTestHistory.Reset();
 
     [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 0)]
+    [InlineData(false, 2)]
+    [InlineData(true, 2)]
+    public void LocationAdditionAloneSurvivesAnUnauthorizedReversion(bool npc, int cell)
+    {
+        var original = Mine with { Cell = cell };
+        using var h = new History(npc, [original, original with { Location = Location(0) }, original],
+            editMod: (_, mod) => mod.EnumerateMajorRecords<ICell>().Single(c => c.FormKey == Cell(cell))
+                .Location.SetTo(Location(0)));
+        h.Run(fullPipeline: true);
+        AssertPlacement(h.Reload(), Cell(cell), original.X, Location(0));
+    }
+
+    [Fact]
+    public void ForwardedLocationCountsAsAnotherChangeForEditorId()
+    {
+        using var h = new History(false, [Mine, Mine with { Location = Location(0) }, Mine],
+            edit: (i, actor) => actor.EditorID = i == 1 ? "EarlierName" : "OriginalName");
+        h.Run();
+        var saved = Actor(h.Reload());
+        Assert.Equal("EarlierName", saved.EditorID);
+        Assert.Equal(Location(0), saved.LocationReference.FormKey);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ExplicitWinningLocationReversionStillRequiresPermission(bool npc)
+    {
+        using var h = new History(npc, [Mine, Mine with { Location = Location(1) }, Mine with { Location = Location(0) }],
+            editMod: (i, mod) => mod.EnumerateMajorRecords<ICell>().Single(c => c.FormKey == Cell(0))
+                .Location.SetTo(Location(i == 1 ? 1 : 0)));
+        h.Run();
+        Assert.Equal(Location(1), Actor(h.Reload()).LocationReference.FormKey);
+    }
+
+    [Theory]
     [InlineData(false, false)]
     [InlineData(false, true)]
     [InlineData(true, false)]

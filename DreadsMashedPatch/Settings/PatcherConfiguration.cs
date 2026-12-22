@@ -48,6 +48,20 @@ public sealed class PatcherConfiguration
 
     public static List<VirtualMasterRule> CreateDefaultCompatibilityRules() =>
     [
+        Rule("Summermyst - Enchantments of Skyrim.esp", "Unofficial Skyrim Special Edition Patch.esp"),
+        Rule("Mannaz - Integrated Races of Skyrim.esp", "Wintersun - Faiths of Skyrim.esp"),
+        // Butterflies.esp removes plants that butterflies can land on.
+        // USMP adds two new plants. Safer to not let it add those plants.
+        Rule("Butterflies.esp", "Unofficial Skyrim Modders Patch.esp"),
+        // Allow users to determine precedence between Valravn and Madmen
+        // through load order by granting mutual reversion permissions.
+        Rule("Valravn - Integrated Combat of Skyrim.esp", "Madmen.esp"),
+        Rule("Madmen.esp",
+            "Valravn - Integrated Combat of Skyrim.esp",
+            "BladeAndBlunt.esp",
+            "cutting room floor.esp"),
+        Rule("RoM - Ghosts of the Tribunal Patch.esp", "unofficial skyrim creation club content patch.esl"),
+        Rule("RSChildren.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("Navigator-NavFixes.esl", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("SurvivalModeImproved.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         // Hidden Pockets replaces both Survival Mode variants of Extra Pockets (00096592).
@@ -120,7 +134,6 @@ public sealed class PatcherConfiguration
         Rule("Masterwork - The Staff of Sheogorath.esp", "Unofficial Skyrim Creation Club Content Patch.esl"),
         Rule("Masterwork - Umbra.esp", "Unofficial Skyrim Creation Club Content Patch.esl"),
         Rule("Starfrost.esp", "Unofficial Skyrim Creation Club Content Patch.esl"),
-        Rule("MadMen.esp", "cutting room floor.esp", "BladeAndBlunt.esp"),
         Rule("StarfrostInjuries.esp", "Apothecary.esp"),
         Rule("BS Bruma - CC Curios Patch.esp", "BSHeartland - Unofficial Fixes.esp"),
         Rule("Civil War Overhaul.esp", "Simple Better Civil War Soldiers.esp"),
