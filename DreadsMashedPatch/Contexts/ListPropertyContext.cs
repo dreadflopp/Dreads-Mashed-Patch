@@ -38,6 +38,9 @@ namespace DreadsMashedPatch.Contexts
             ForwardPresenceOwnerMod = forwardPresenceOwnerMod;
         }
 
+        // Baseline row IDs equal their positions. Later columns use the aligner's occurrence IDs.
+        internal virtual void ObserveColumn(string source, IReadOnlyList<T> rows, int[]? rowIds) { }
+
         public object? GetForwardValue()
         {
             if (ForwardValueContexts == null) return null;

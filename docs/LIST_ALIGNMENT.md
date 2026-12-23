@@ -76,6 +76,30 @@ For conditions aligned in rows `x, y, z`, a value edit `x=-1` reuses row `x`;
 a protected `z<200` stays in row `z`; a removed `y` is a gap. The patch writes
 `x=-1, z<200`, rather than moving the protected row ahead of the edited one.
 
+### Preserving OR groups
+
+[ConditionListContext](../DreadsMashedPatch/Contexts/ConditionListContext.cs) records
+the ordered occurrence IDs in each source group, including singletons. OR joins
+the current row to the next. A final OR has no following row in its source.
+Context replacement on an atomic ownership reset also discards these groups.
+
+[ConditionGroupResolver](../DreadsMashedPatch/PropertyHandlers/Collections/ConditionGroupResolver.cs)
+checks only changed, independently merged top-level condition lists with OR
+evidence. Run it once after the forward pass because each new column reorders
+the active rows. Preserve intact source groups. For an interrupted group, require
+one distinct source sequence whose IDs and OR flags survive in order. Only
+cross AND rows that their owner supplied independently. Reorder a local list
+so fallback cannot leak a partial repair. Leave values, placement ownership,
+removals and reversion history untouched.
+
+If a group lacks a unique repair, keep the effective winner's list. A fallback
+can discard independent edits. Report one Run Log warning per registered
+property, prioritizing fallback over repair over mixed AND/OR. Always warn on
+fallback. For repairs and intact mixed groups, warn only if the final value
+differs from the winner. Count only links between rows. These checks cover
+grouping by occurrence, without inferring gameplay intent or detecting
+contradictions between intact groups. Nested lists remain part of the parent value.
+
 ## How xEdit aligns arrays
 
 Skyrim xEdit marks alignable arrays with record-definition sort keys. In the

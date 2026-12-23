@@ -97,6 +97,8 @@ Curated rules are included by default. **Import** replaces the current rules, **
 
 Deep-dive fields accept one value per line, commas, or semicolons. The **Run Log** tab shows progress, warnings, and errors; the complete log is saved to `%LOCALAPPDATA%\DreadsMashedPatch\Logs\DreadsMashedPatch-current.log` (inside the prefix on Proton). Settings are saved in `%LOCALAPPDATA%\DreadsMashedPatch`.
 
+The Run Log reports when the patcher combines conditions using both AND and OR, restores an OR group, or keeps the winning plugin’s list because the grouping is ambiguous. Review the named record and plugins in xEdit using the [condition rules](docs/record-patching/README.md#condition-groups).
+
 ## Supported and unsupported records
 
 - [Supported record types and patching descriptions](docs/record-patching/INDEX.md): the complete list, with links to each record's property rules and limits, including types disabled by default.

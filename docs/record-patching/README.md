@@ -70,6 +70,20 @@ Null and empty are not interchangeable everywhere. Some handlers track presence;
 | Other script adapters | Forward normally as grouped values. INFO, PACK and PERK select whole adapters. QUST and SCEN expose presence and child fields separately; their VMAD-only groups keep metadata, scripts and bindings together. Record structure retains its own ownership rules. Their record notes describe the gates and ownership rules. Papyrus unused bytes do not determine script equality; copying preserves destination unused values where its policy supports that. |
 | Form identity and general record metadata | Not independent merge decisions. This includes version-control and runtime/registration members. Record-specific omissions appear in the tables. |
 
+## Condition groups
+
+An OR connects a condition to the next row. If one plugin adds a requirement and another adds an exception, their order matters. For example, suppose a spell checks for a non-Dwarven target **OR** a special perk. Inserting a ghost check between those rows can make the perk mandatory even against ordinary living targets.
+
+The Run Log shows at most one warning per merged condition list, even with debug mode off. Use the record and plugin names to check the result in xEdit.
+
+| Warning | What happened |
+|---|---|
+| Combined conditions using both AND and OR | The patcher changed a list that uses both operators. The groups stayed intact. Check whether each exception applies to the intended requirements. |
+| Restored an OR group | The patcher moved independent requirements after an interrupted OR group. The checks and flags stayed intact. Verify that the result matches the intended gameplay. |
+| Ambiguous OR grouping | The patcher could not identify a unique grouping and kept the winning plugin’s entire condition list. This can leave out changes from other plugins. Other fields still follow their own rules. |
+
+Only operators between rows count. Ordinary changes to AND-only or OR-only lists stay quiet. Conditions inside effects, message buttons and other nested entries stay with their parent entries.
+
 ## Placed-reference state and placement
 
 ACHR and REFR support moves between interior cells: the containing cell, position and rotation are selected together under normal addition/reversion permissions. Scale is independent, so a size-only edit cannot undo an accepted move. Cell-only moves count even when the coordinates match.

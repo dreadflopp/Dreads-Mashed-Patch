@@ -1,3 +1,5 @@
+using DreadsMashedPatch.Contexts;
+using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.Diagnostics;
 using DreadsMashedPatch.Output;
 using DreadsMashedPatch.RecordHandlers.ByRecord;
@@ -296,9 +298,8 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
 
                         var originalValue = handler.GetValue(originalContext.Record);
                         var winningValue = handler.GetValue(winningContext.Record);
-                        var forwardValue = coordination.ForwardValues.TryGetValue(propertyName, out var coordinatedValue)
-                            ? coordinatedValue
-                            : propertyContext.GetForwardValue();
+                        var coordinated = coordination.ForwardValues.TryGetValue(propertyName, out var coordinatedValue);
+                        var forwardValue = coordinated ? coordinatedValue : propertyContext.GetForwardValue();
                         if (propertyName == "EditorID" && hasBaselineEditorId)
                         {
                             // EditorID preservation uses the latest official baseline.
@@ -306,6 +307,23 @@ namespace DreadsMashedPatch.RecordHandlers.Abstracts
                         }
                         var spatialMove = propertyName == "Placement" && coordination.OverrideContext != null;
                         var shouldForward = spatialMove || !handler.AreValuesEqual(forwardValue, winningValue);
+
+                        if (shouldForward && !coordinated
+                            && propertyContext is ConditionListContext { HasOr: true, IsResolved: false } conditions)
+                        {
+                            var resolution = ConditionGroupResolver.Resolve(conditions, forwardValue, winningValue,
+                                winningContext.ModKey.ToString());
+                            forwardValue = resolution.Value;
+                            shouldForward = !handler.AreValuesEqual(forwardValue, winningValue);
+                            // A fallback needs review even when the winner needs no override.
+                            if (resolution.Warning != null && (shouldForward || resolution.UsedWinner))
+                            {
+                                var record = winningContext.Record;
+                                LogCollector.AddWarning(propertyName,
+                                    $"{record.FormKey} ({record.EditorID ?? "no EditorID"}) {propertyName} — "
+                                    + $"{resolution.Warning} Review the resulting logic in xEdit.");
+                            }
+                        }
 
                         if (shouldForward)
                         {

@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.AssetForwarding;
 using System.Collections;
@@ -60,9 +61,12 @@ public sealed class CollectionSemanticsManifestTests
         foreach (var registration in DiscoverCollectionRegistrations().Where(item =>
                      item.MergeMode is not ("Atomic" or "Specialized")))
         {
-            Assert.StartsWith(
-                "ListPropertyContext",
-                registration.Handler.CreatePropertyContext().GetType().Name);
+            var listType = GetHandledValueType(registration.Handler.GetType())!;
+            var itemType = Assert.Single(listType.GetGenericArguments());
+            var expected = itemType == typeof(Mutagen.Bethesda.Skyrim.IConditionGetter)
+                ? typeof(ConditionListContext)
+                : typeof(ListPropertyContext<>).MakeGenericType(itemType);
+            Assert.IsType(expected, registration.Handler.CreatePropertyContext());
         }
     }
 

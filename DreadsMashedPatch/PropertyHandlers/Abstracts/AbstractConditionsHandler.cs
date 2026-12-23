@@ -1,3 +1,4 @@
+using DreadsMashedPatch.Contexts;
 using DreadsMashedPatch.Diagnostics;
 using DreadsMashedPatch.PropertyHandlers.Collections;
 using DreadsMashedPatch.PropertyHandlers.Reflection;
@@ -15,6 +16,8 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
         private static readonly bool ConditionsCanBeNull =
             ReflectionPropertyResolver.Find(typeof(TRecordGetter), "Conditions") is { } property
             && ReflectionPropertyResolver.IsNullable(property);
+
+        protected override ListPropertyContext<IConditionGetter> CreateListContext() => new ConditionListContext();
 
         public override string PropertyName => "Conditions";
         protected override bool CanBeNull => ConditionsCanBeNull;

@@ -80,7 +80,7 @@ Archetype copies the selected subtype whole. Type, ActorValue and AssociationKey
 | `Archetype` | Select each whole value separately. |
 | `Keywords`, `CounterEffects` | Merge rows by key. |
 | `Sounds` | Merge aligned Type/Sound pairs in declaration order, preserving duplicate entries. |
-| `Conditions` | Merge aligned rows in order. |
+| `Conditions` | Merge aligned rows in order and preserve [OR groups](README.md#condition-groups). |
 | `Unknown1` | Not independently forwarded. |
 
 Grouped properties follow the [shared forwarding behavior](assets.md). Each group has one decision; the other listed properties retain their separate rules.

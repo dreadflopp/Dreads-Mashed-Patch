@@ -36,6 +36,7 @@ Evidence links in the tables point to the relevant record registration; shared b
 
 | Surface | Actual decision boundary / limitation |
 |---|---|
+| Top-level aligned conditions | [OR groups](../LIST_ALIGNMENT.md#preserving-or-groups) use occurrence IDs so identical alternatives remain distinct. QUST dialog and event lists have separate contexts. Structural resets, priority snapshots and nested parent ownership still take precedence. |
 | `EditorID` | Registered in every concrete handler. Shared policy above. |
 | Record-header flags | All 131 handlers register only the composite `MajorRecordFlagsRaw` header path. It merges owned bits from base, common Skyrim and applicable record-specific enums with one owner per bit; alias setters cannot reintroduce selected clears. |
 | Composite header path | Every header uses the approved integer flag handler. Applicable inherited GLOB and PHZD enums are included; NAVM bit 31 retains its unsigned bit pattern. Bits outside the configured mask remain winner-owned. |

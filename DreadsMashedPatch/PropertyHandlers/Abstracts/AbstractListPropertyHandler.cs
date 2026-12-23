@@ -62,9 +62,11 @@ public abstract class AbstractListPropertyHandler<T> : IPropertyHandler<List<T>>
 
         if (Semantics == ListSemantics.AlignedOrdered)
         {
+            var modName = context.ModKey.ToString();
             var declaredAlignmentRows = AlignCurrentList(listPropertyContext, recordItems);
+            listPropertyContext.ObserveColumn(modName, recordItems, declaredAlignmentRows);
             ProcessAlignedItems(
-                context.ModKey.ToString(),
+                modName,
                 recordMod,
                 recordItems,
                 declaredAlignmentRows,
@@ -788,6 +790,9 @@ public abstract class AbstractListPropertyHandler<T> : IPropertyHandler<List<T>>
             }
         }
 
+        if (Semantics == ListSemantics.AlignedOrdered && originalList != null)
+            listPropertyContext.ObserveColumn(ownerMod, originalList, null);
+
         // Original ownership/removal state must remain immutable for reversion
         // detection. Every semantic gets independent context objects; handlers that
         // mutate item fields in place override CopyItemForForwardContext as well.
@@ -895,8 +900,14 @@ public abstract class AbstractListPropertyHandler<T> : IPropertyHandler<List<T>>
         }
     }
 
+    protected virtual ListPropertyContext<T> CreateListContext() => new();
+
     IPropertyContext IPropertyHandler.CreatePropertyContext()
-        => new ListPropertyContext<T> { CanBeNull = CanBeNull };
+    {
+        var context = CreateListContext();
+        context.CanBeNull = CanBeNull;
+        return context;
+    }
 
     public virtual string FormatValue(object? value)
     {
