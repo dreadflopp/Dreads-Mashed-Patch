@@ -146,6 +146,71 @@ public sealed class ScriptAdapterMetadataTests : IDisposable
         });
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void BowOfShadowsRuleAllowsRoMToReplaceTheEditedScriptAndEbonyKeyword(bool useRule)
+    {
+        const string rom = "RoM - Bow of Shadows Patch.esp";
+        const string unofficial = "unofficial skyrim creation club content patch.esl";
+        const string romScript = "ROM_CCBGS038_Invisibility_Script";
+        var settings = new PatcherConfiguration();
+        if (!useRule) settings.CompatibilityRules.RemoveAll(rule => rule.TargetMod == rom);
+        PatcherSettings.Apply(settings);
+
+        var skyrim = new SkyrimMod(OriginalKey, SkyrimRelease.SkyrimSE);
+        var ebony = new FormKey(OriginalKey, 0x01E71E);
+        var daedric = new FormKey(OriginalKey, 0x01E71F);
+        foreach (var key in new[] { ebony, daedric })
+            skyrim.Keywords.Add(new Keyword(key, SkyrimRelease.SkyrimSE));
+
+        string[] plugins = [
+            "ccBGSSSE038-BowofShadows.esl", unofficial, rom,
+            "NPCs React To Invisibility - Bow of Shadows Patch.esp"
+        ];
+        var mods = plugins.Select(name => new SkyrimMod(ModKey.FromNameAndExtension(name), SkyrimRelease.SkyrimSE)).ToArray();
+        var effect = new FormKey(mods[0].ModKey, 0x800);
+        var bow = new FormKey(mods[0].ModKey, 0x807);
+        var edited = Adapter(5, 2, 1);
+        edited.Scripts[0].Properties.RemoveAt(0);
+        var replacement = Adapter(5, 2, 3);
+        replacement.Scripts[0].Name = romScript;
+        VirtualMachineAdapter[] adapters = [Adapter(5, 2, 1), edited, replacement, edited.DeepCopy()];
+        for (var i = 0; i < mods.Length; i++)
+        {
+            mods[i].ModHeader.MasterReferences.Add(new MasterReference { Master = OriginalKey });
+            if (i > 0) mods[i].ModHeader.MasterReferences.Add(new MasterReference { Master = mods[0].ModKey });
+            mods[i].MagicEffects.Add(new MagicEffect(effect, SkyrimRelease.SkyrimSE) { VirtualMachineAdapter = adapters[i] });
+        }
+
+        // RoM wins the weapon. Only the magic effect has a later override copying the earlier edit.
+        for (var i = 0; i < 3; i++)
+            mods[i].Weapons.Add(new Weapon(bow, SkyrimRelease.SkyrimSE)
+            {
+                BasicStats = new WeaponBasicStats(),
+                Keywords = i == 0 ? [] : [new FormLink<IKeywordGetter>(i == 1 ? ebony : daedric)]
+            });
+        using var state = CreateState([skyrim, .. mods]);
+
+        var report = Program.RunPatchWithReport(state);
+
+        Assert.True(report.Succeeded);
+        Assert.Empty(report.SkippedRecords);
+        RoundTrip(state.PatchMod, output =>
+        {
+            var scripts = Assert.Single(output.MagicEffects).VirtualMachineAdapter!.Scripts;
+            var selected = Assert.Single(scripts, entry => entry.Name == romScript);
+            Assert.Equal(3, selected.Properties.Count);
+            Assert.Equal(useRule ? 1 : 2, scripts.Count);
+            if (!useRule) Assert.Contains(scripts, entry => entry.Name == "TestScript");
+
+            if (useRule) Assert.Empty(output.Weapons);
+            var weapon = output.Weapons.SingleOrDefault() ?? mods[2].Weapons.Single();
+            FormKey[] expected = useRule ? [daedric] : [ebony, daedric];
+            Assert.Equal(expected, weapon.Keywords!.Select(link => link.FormKey));
+        });
+    }
+
     [Fact]
     public void MetadataOnlyDifferencesDoNotCreateAnIndependentMergeDecision()
     {

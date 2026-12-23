@@ -48,6 +48,10 @@ public sealed class PatcherConfiguration
 
     public static List<VirtualMasterRule> CreateDefaultCompatibilityRules() =>
     [
+        // Adding rule for Growl makes the mashed patch ignore some spelling/case corrections from ussep
+        // but without the rule, unwanted changes from ussep will be included in the mashed patch.
+        Rule("Growl - Werebeasts of Skyrim.esp", "Unofficial Skyrim Special Edition Patch.esp"),
+        Rule("Odin - Skyrim Magic Overhaul.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("Summermyst - Enchantments of Skyrim.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("Mannaz - Integrated Races of Skyrim.esp", "Wintersun - Faiths of Skyrim.esp"),
         // Butterflies.esp removes plants that butterflies can land on.
@@ -60,11 +64,11 @@ public sealed class PatcherConfiguration
             "Valravn - Integrated Combat of Skyrim.esp",
             "BladeAndBlunt.esp",
             "cutting room floor.esp"),
+        Rule("RoM - Bow of Shadows Patch.esp", "unofficial skyrim creation club content patch.esl"),
         Rule("RoM - Ghosts of the Tribunal Patch.esp", "unofficial skyrim creation club content patch.esl"),
         Rule("RSChildren.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("Navigator-NavFixes.esl", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("SurvivalModeImproved.esp", "Unofficial Skyrim Special Edition Patch.esp"),
-        // Hidden Pockets replaces both Survival Mode variants of Extra Pockets (00096592).
         Rule("Ordinator - Perks of Skyrim.esp", "ccQDRSSE001-SurvivalMode.esl"),
         Rule("King-Priest.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("Window Shadows Ultimate.esp", "Unofficial Skyrim Special Edition Patch.esp"),
