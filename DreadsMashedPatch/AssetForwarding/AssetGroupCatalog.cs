@@ -301,8 +301,10 @@ public static class AssetGroupCatalog
                 new("MaleFaceTextures", ForwardingRule.Textures, "HeadData.Male.FaceTextures"),
                 new("FemaleFaceTextures", ForwardingRule.Textures, "HeadData.Female.FaceTextures"),
                 new("TintDefinitions", ForwardingRule.Textures, "HeadData.Male.Tints", "HeadData.Female.Tints", "NumberOfTintsInList"),
-                new("MaleRig", ForwardingRule.Animations, "SkeletalModel.Male", "BehaviorGraph.Male"),
-                new("FemaleRig", ForwardingRule.Animations, "SkeletalModel.Female", "BehaviorGraph.Female"),
+                new("MaleSkeleton", ForwardingRule.Animations, "SkeletalModel.Male"),
+                new("MaleBehaviorGraph", ForwardingRule.Animations, "BehaviorGraph.Male"),
+                new("FemaleSkeleton", ForwardingRule.Animations, "SkeletalModel.Female"),
+                new("FemaleBehaviorGraph", ForwardingRule.Animations, "BehaviorGraph.Female"),
                 new("BodyPartReference", ForwardingRule.Animations, "BodyPartData"),
             ],
             [typeof(RegionRecordHandler)] =

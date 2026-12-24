@@ -62,7 +62,7 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
         winner.Template.SetTo(new FormKey(WinnerKey, 0xA02));
         winner.Race.SetTo(new FormKey(WinnerKey, 0xA03));
         winner.WornArmor.SetTo(new FormKey(WinnerKey, 0xA04));
-        const NpcConfiguration.Flag unknown = (NpcConfiguration.Flag)0x80;
+        const NpcConfiguration.Flag unknown = (NpcConfiguration.Flag)0x200;
         winner.Configuration.Flags = NpcConfiguration.Flag.Invulnerable | unknown;
 
         var patch = Run(new NpcRecordHandler(), original, earlier, winner);
@@ -82,6 +82,8 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
     }
 
     [Theory]
+    [InlineData("Race", false, false)]
+    [InlineData("Race", true, false)]
     [InlineData("Height", false, false)]
     [InlineData("Height", true, false)]
     [InlineData("HairColor", false, false)]
@@ -97,16 +99,17 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
             Height = 0.98f, Weight = 20, FaceMorph = new NpcFaceMorph()
         };
         original.Configuration.Flags = originalAnimation ? NpcConfiguration.Flag.OppositeGenderAnims : 0;
+        original.Race.SetTo(new FormKey(OriginalKey, 0xA04));
         var face = original.DeepCopy();
         face.HeadParts.Add(new FormLink<IHeadPartGetter>(new FormKey(OriginalKey, 0xA00)));
         face.FaceMorph!.NoseLongVsShort = 2;
         face.TintLayers.Add(new TintLayer { Index = 1, Preset = 2 });
-        face.Race.SetTo(new FormKey(OriginalKey, 0xA01));
         face.WornArmor.SetTo(new FormKey(OriginalKey, 0xA02));
         face.Weight = 70;
         face.Configuration.Flags |= NpcConfiguration.Flag.Female;
         var edit = original.DeepCopy();
-        if (field == "Height") edit.Height = 1.05f;
+        if (field == "Race") edit.Race.SetTo(new FormKey(OriginalKey, 0xA01));
+        else if (field == "Height") edit.Height = 1.05f;
         else if (field == "HairColor") edit.HairColor.SetTo(new FormKey(OriginalKey, 0xA03));
         else edit.Configuration.Flags ^= NpcConfiguration.Flag.OppositeGenderAnims;
 
@@ -121,7 +124,7 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
         Assert.Equal(face.HeadParts.Select(part => part.FormKey), result.HeadParts.Select(part => part.FormKey));
         Assert.Equal(2, result.FaceMorph!.NoseLongVsShort);
         Assert.Equal((short?)2, Assert.Single(result.TintLayers).Preset);
-        Assert.Equal(face.Race.FormKey, result.Race.FormKey);
+        Assert.Equal(edit.Race.FormKey, result.Race.FormKey);
         Assert.Equal(face.WornArmor.FormKey, result.WornArmor.FormKey);
         Assert.Equal(70, result.Weight);
         Assert.True(result.Configuration.Flags.HasFlag(NpcConfiguration.Flag.Female));
@@ -236,6 +239,7 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
         color.HairColor.SetTo(new FormKey(OriginalKey, 0xA00));
         color.FaceMorph!.NoseLongVsShort = 2;
         var face = original.DeepCopy();
+        face.Race.SetTo(new FormKey(OriginalKey, 0xA01));
 
         var patch = Run(new NpcRecordHandler(), original, color, face);
         using var stream = new MemoryStream();
@@ -245,6 +249,7 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
         var saved = Assert.Single(overlay.Npcs);
         Assert.Equal(2, saved.FaceMorph!.NoseLongVsShort);
         Assert.Equal(color.HairColor.FormKey, saved.HairColor.FormKey);
+        Assert.Equal(face.Race.FormKey, saved.Race.FormKey);
     }
 
     [Theory]
@@ -281,11 +286,146 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
     }
 
     [Theory]
+    [InlineData("None", false)]
+    [InlineData("None", true)]
+    [InlineData("Declared", false)]
+    [InlineData("Virtual", false)]
+    public void GhorbashStealthFlagAloneRequiresPermissionToRevert(string permission, bool initiallySet)
+    {
+        var original = new Npc(new FormKey(OriginalKey, 0x13B81), SkyrimRelease.SkyrimSE);
+        original.Configuration.Level = initiallySet ? new NpcLevel { Level = 12 } : new PcLevelMult { LevelMult = 1 };
+        original.Configuration.Flags = NpcConfiguration.Flag.AutoCalcStats | NpcConfiguration.Flag.Unique;
+        if (initiallySet) original.Configuration.Flags |= NpcConfiguration.Flag.DoesntAffectStealthMeter;
+        var usmp = original.DeepCopy();
+        usmp.Configuration.Flags ^= NpcConfiguration.Flag.DoesntAffectStealthMeter;
+
+        // Skyrim, USSEP, USMP, RFOS, Orcish Orc Strongholds. Only USMP changes ACBS.
+        if (permission == "Virtual")
+            PatcherSettings.Apply(new PatcherConfiguration
+            {
+                CompatibilityRules = [new VirtualMasterRule
+                {
+                    TargetMod = "Restoration.esp", VirtualMasters = [WinnerKey.ToString()]
+                }]
+            });
+
+        var patch = Run(new NpcRecordHandler(), mods =>
+        {
+            if (permission == "Declared")
+                mods[4].ModHeader.MasterReferences.Add(new MasterReference { Master = WinnerKey });
+        }, original, original.DeepCopy(), usmp, original.DeepCopy(), original.DeepCopy());
+
+        if (permission != "None")
+        {
+            Assert.Empty(patch.Npcs);
+            return;
+        }
+
+        Assert.Equal(usmp.Configuration.Flags, Assert.Single(patch.Npcs).Configuration.Flags);
+        using var stream = new MemoryStream();
+        patch.WriteToBinary(stream);
+        stream.Position = 0;
+        using var overlay = SkyrimMod.CreateFromBinaryOverlay(stream, SkyrimRelease.SkyrimSE, PatchKey);
+        var saved = Assert.Single(overlay.Npcs).Configuration;
+        Assert.Equal(usmp.Configuration.Flags, saved.Flags);
+        if (initiallySet)
+            Assert.Equal(12, Assert.IsAssignableFrom<INpcLevelGetter>(saved.Level).Level);
+        else
+            Assert.Equal(1f, Assert.IsAssignableFrom<IPcLevelMultGetter>(saved.Level).LevelMult);
+    }
+
+    [Fact]
+    public void NpcGameplayBitsKeepSeparateOwnersAndPreserveUnmanagedFlags()
+    {
+        var original = new Npc(RecordKey, SkyrimRelease.SkyrimSE);
+        var earlier = original.DeepCopy();
+        earlier.Configuration.Flags = NpcConfiguration.Flag.DoesntAffectStealthMeter;
+        var later = original.DeepCopy();
+        later.Configuration.Flags = NpcConfiguration.Flag.DoesNotBleed | NpcConfiguration.Flag.Summonable |
+            NpcConfiguration.Flag.IsGhost | NpcConfiguration.Flag.SimpleActor;
+        var winner = original.DeepCopy();
+        winner.Configuration.Flags = NpcConfiguration.Flag.Unique | (NpcConfiguration.Flag)0x200;
+        winner.Configuration.TemplateFlags = NpcConfiguration.TemplateFlag.Stats;
+
+        var result = Assert.Single(Run(new NpcRecordHandler(), mods =>
+        {
+            // The final plugin may restore stealth, but has no authority over the later edits.
+            mods[3].ModHeader.MasterReferences.Add(new MasterReference { Master = EarlierKey });
+        }, original, earlier, later, winner).Npcs);
+
+        Assert.Equal(winner.Configuration.Flags | NpcConfiguration.Flag.DoesNotBleed |
+            NpcConfiguration.Flag.Summonable | NpcConfiguration.Flag.IsGhost, result.Configuration.Flags);
+        Assert.Equal(winner.Configuration.TemplateFlags, result.Configuration.TemplateFlags);
+    }
+
+    [Theory]
+    [InlineData(NpcConfiguration.Flag.IsCharGenFacePreset)]
+    [InlineData(NpcConfiguration.Flag.Respawn)]
+    [InlineData(NpcConfiguration.Flag.Unique)]
+    [InlineData(NpcConfiguration.Flag.AutoCalcStats)]
+    [InlineData(NpcConfiguration.Flag.Invulnerable)]
+    public void NpcGameplayFlagCanBeSetAndClearedWithoutTakingOtherFields(NpcConfiguration.Flag flag)
+    {
+        foreach (bool initiallySet in new[] { false, true })
+        {
+            var original = new Npc(RecordKey, SkyrimRelease.SkyrimSE);
+            original.Configuration.Flags = NpcConfiguration.Flag.Essential | (initiallySet ? flag : 0);
+            var edit = original.DeepCopy();
+            edit.Configuration.Flags ^= flag;
+            var winner = original.DeepCopy();
+            winner.Weight = 73;
+            winner.Configuration.Flags |= NpcConfiguration.Flag.SimpleActor | NpcConfiguration.Flag.LoopedAudio |
+                NpcConfiguration.Flag.LoopedScript | NpcConfiguration.Flag.UseTemplate;
+
+            var saved = Assert.Single(Run(new NpcRecordHandler(), original, edit, winner).Npcs);
+            Assert.Equal(winner.Configuration.Flags ^ flag, saved.Configuration.Flags);
+            Assert.Equal(winner.Weight, saved.Weight);
+        }
+    }
+
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 0)]
+    [InlineData(true, 17)]
+    public void NpcBleedoutForwardsOneAuthoredPairAndSurvivesSerialization(bool enabled, short threshold)
+    {
+        var original = new Npc(RecordKey, SkyrimRelease.SkyrimSE);
+        original.Configuration.BleedoutOverride = 17;
+        var edit = original.DeepCopy();
+        edit.Configuration.BleedoutOverride = threshold;
+        if (enabled) edit.Configuration.Flags |= NpcConfiguration.Flag.BleedoutOverride;
+        var winner = original.DeepCopy();
+        winner.Configuration.Flags |= NpcConfiguration.Flag.Protected | NpcConfiguration.Flag.Unique;
+        var patch = Run(new NpcRecordHandler(), original, edit, winner);
+
+        using var stream = new MemoryStream();
+        patch.WriteToBinary(stream);
+        stream.Position = 0;
+        using var overlay = SkyrimMod.CreateFromBinaryOverlay(stream, SkyrimRelease.SkyrimSE, PatchKey);
+        var saved = Assert.Single(overlay.Npcs).Configuration;
+        Assert.Equal(winner.Configuration.Flags | edit.Configuration.Flags, saved.Flags);
+        Assert.Equal(threshold, saved.BleedoutOverride);
+    }
+
+    [Fact]
+    public void NpcBleedoutNeverCombinesAnEarlierEnabledBitWithALaterDisabledThreshold()
+    {
+        var original = new Npc(RecordKey, SkyrimRelease.SkyrimSE);
+        var edit = original.DeepCopy();
+        edit.Configuration.Flags = NpcConfiguration.Flag.BleedoutOverride;
+        edit.Configuration.BleedoutOverride = 12;
+        var winner = original.DeepCopy();
+        winner.Configuration.BleedoutOverride = 42;
+
+        Assert.Empty(Run(new NpcRecordHandler(), original, edit, winner).Npcs);
+    }
+
+    [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void NpcAppearanceAnimationAndProtectionWritersPreserveDisjointBits(bool reverse)
+    public void NpcConfigurationWritersPreserveDisjointBits(bool reverse)
     {
-        const NpcConfiguration.Flag unknown = (NpcConfiguration.Flag)0x80;
+        const NpcConfiguration.Flag unknown = (NpcConfiguration.Flag)0x200;
         var source = new Npc(RecordKey, SkyrimRelease.SkyrimSE) { Height = 0.8f };
         source.Configuration.Flags = NpcConfiguration.Flag.Female | NpcConfiguration.Flag.Essential |
             NpcConfiguration.Flag.OppositeGenderAnims;
@@ -300,15 +440,22 @@ public sealed class AppearanceAndTreeForwardingTests : IDisposable
             ["Appearance"] = snapshot,
             ["Height"] = 1.1f,
             ["Configuration.Flags.OppositeGenderAnims"] = (NpcConfiguration.Flag)0,
+            ["Configuration.Flags.Gameplay"] = NpcConfiguration.Flag.DoesntAffectStealthMeter | NpcConfiguration.Flag.Invulnerable,
+            ["Bleedout"] = new NpcBleedoutValue(true, 23),
             ["Configuration.Flags"] = ProtectionStatus.Protected
         };
 
         handler.ApplyForwardedProperties(target, reverse ? values.Reverse().ToDictionary(pair => pair.Key, pair => pair.Value) : values);
 
         Assert.Equal(1.1f, target.Height);
-        Assert.Equal(NpcConfiguration.Flag.Female | NpcConfiguration.Flag.Protected | NpcConfiguration.Flag.Invulnerable | unknown,
+        Assert.Equal(NpcConfiguration.Flag.Female | NpcConfiguration.Flag.Protected | NpcConfiguration.Flag.Invulnerable |
+            NpcConfiguration.Flag.DoesntAffectStealthMeter | NpcConfiguration.Flag.BleedoutOverride | unknown,
             target.Configuration.Flags);
         Assert.Equal(NpcConfiguration.Flag.Female, snapshot.AppearanceFlags);
+        var gameplay = handler.PropertyHandlers["Configuration.Flags.Gameplay"];
+        Assert.Equal("None", gameplay.FormatValue(gameplay.GetValue(source)));
+        Assert.Equal("DoesntAffectStealthMeter, Invulnerable", gameplay.FormatValue(gameplay.GetValue(target)));
+        Assert.Equal(23, target.Configuration.BleedoutOverride);
         Assert.DoesNotContain("OppositeGenderAnims", appearance.FormatValue(snapshot));
         Assert.DoesNotContain("Essential", appearance.FormatValue(snapshot));
     }

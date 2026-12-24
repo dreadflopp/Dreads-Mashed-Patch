@@ -173,7 +173,7 @@ ARMA, scope, skeletal, morph, stage or LOD meshes.
 | HDPT | HeadPartMeshHandler replaces the appearance handler completely. Meshes owns model, TRI pairs, ExtraParts, type, texture/color overrides and IsExtraPart/UseSolidTint. | Mesh/morph/rendering data needs one definition. ValidRaces and Playable/Male/Female flags remain independent link/approved flag decisions. ExtraParts comparison ignores sorting and retains duplicates; morph order stays significant. |
 | EYES | Icon uses Textures. The specialized path comparer remains; the getter accepts IEyesGetter. | xEdit labels ICON Texture, not an inventory icon. Mutable-only getter detection previously lost binary-overlay values. Name and flags remain ordinary. |
 | RACE | Shared catalog selection replaces RaceAppearanceHandler. Per-gender RaceHeadDataHandler uses typed HeadData masks for Shape, Mesh, FaceTextures and Tints. HeadShape combines both Shape slices, MorphRace and clamps under Appearance. | Models use Meshes; Skin is a Meshes selector; BodyData is the EGT Textures aggregate. Face details/default texture use Textures. Both tint lists and authored NumberOfTintsInList use one Textures source. Choices merge by FormKey; flags, height, weight and gameplay retain ordinary rules. |
-| NPC_ | Existing masked face snapshot stays under separate Appearance. | HairColor has no resource gate and uses the ordinary nullable FormLink handler. Height and OppositeGenderAnims retain separate scalar/animation decisions. |
+| NPC_ | Existing masked face snapshot stays under separate Appearance. | Race uses ordinary form-link forwarding independently of the face. HairColor has no resource gate and uses the ordinary nullable FormLink handler. Height and OppositeGenderAnims retain separate scalar/animation decisions. |
 
 RACE’s parent/gender presence follows the QUEST VMAD gating pattern: apply presence
 first, suppress children of absent containers, preserve sibling fields on every
@@ -201,8 +201,10 @@ no compatibility layer is needed for these unpublished branch settings.
 ## Animation and skeleton boundaries
 
 The Animations rule controls references and resource selectors, not every field
-related to actor motion. RACE has MaleRig and FemaleRig: each combines that gender’s
-SkeletalModel and BehaviorGraph. BodyPartReference selects BodyPartData separately.
+related to actor motion. RACE uses four single-member Animations groups for the male and female
+SkeletalModel and BehaviorGraph values. Each uses ordinary change and reversion
+rules so a carried graph fix cannot claim ownership of a reverted skeleton or vice versa.
+BodyPartReference selects BodyPartData separately.
 AttackRace, Attacks, MovementTypeNames and MovementTypes retain their existing
 ordinary field/SortedKeyed handlers; numeric combat/speed edits cannot claim rig
 ownership. The NPC OppositeGenderAnims selector remains separate from appearance.
@@ -213,8 +215,9 @@ types just like GenderedItemHandler. All ARMA call sites migrated to the same fo
 type adapter; their flag/link/value behavior is retained. Copy selected and opposite
 sides through the typed copier, preserving nullable genders and avoiding mutable
 source sharing. A fully cleared optional SkeletalModel wrapper normalizes to null;
-BehaviorGraph retains its required wrapper. Old whole-gender rig registrations and
-SkeletonAndBehavior are removed, not kept as parallel selection paths.
+BehaviorGraph retains its required wrapper. The binary regression
+`RaceSkeletonsAndBehaviorGraphsForwardIndependentlyThroughBinaryOutput` covers
+ArgonianRaceVampire (Skyrim.esm 0008883A) and the reverse case on the male side.
 
 IDLE IdleReference includes only Filename and AnimationEvent. Conditions and legacy
 DATA fields retain ordinary forwarding, including approved flag handling. xEdit
@@ -240,7 +243,7 @@ keeps idle lists with flags/timer and a derived count. Schema boundaries justify
 these forwarding scopes; they do not validate deployed HKX/NIF compatibility.
 
 Regression entry points in AssetForwardingPolicyTests: RaceGameplayEditsCannotTakeOwnershipOfRigReferences,
-RaceGameplayAndRigGroupsForwardNormally, RaceGenderRigPairsSelectIndependentlyThroughBinaryOutput,
+RaceGameplayAndRigGroupsForwardNormally,
 RaceRigOverlayCopiesAreDetachedAndCanClearOneGender, IdleLegacyDataCannotSelectTheFilenameAndEvent,
 OrdinaryIdleFlagsPreserveWinnerUnknownBitsThroughBinaryReload,
 IdleMarkerAnimationPackageIsSeparateFromItsMarkerMesh,
@@ -266,7 +269,7 @@ The boundary is a resource reference plus data required to interpret that refere
 | SPGD / LENS | ParticleTexture travels with NumSubtexturesX/Y. Ordered flare sprites retain ID, texture and per-sprite DATA. | SPGD type/motion/density/size and LENS global ColorInfluence/FadeDistanceRadiusScale are ordinary. |
 | WATR | Each noise layer's path/UV scale is independent. FlowTexture owns flow-normal path, map scale and approved surface-flag mask. | Wind, amplitude, falloff, damage and remaining water behaviour. |
 | CELL / WRLD / CLMT / WTHR textures | Paired water paths, HD LOD maps, sun/glare, world-map image/framing and indexed cloud textures/layer rows retain their local image interpretation. | Water record selection and unrelated world/climate/weather data remain ordinary. |
-| RACE / IDLE / IDLM / PACK / NPC_ animation | Per-gender rig, body-part selector, event/file, idle choice packages and animation gender keep the documented resource-selector boundaries. | Combat, movement tuning, legacy IDLE DATA and conditions stay ordinary. |
+| RACE / IDLE / IDLM / PACK / NPC_ animation | Independent skeletons and behavior graphs, body-part selector, event/file, idle choice packages and animation gender keep the documented resource-selector boundaries. | Combat, movement tuning, legacy IDLE DATA and conditions stay ordinary. |
 | SNDR / MUST | SoundFiles+Type+LoopAndRumble; music track/finale, type, duration/loop/cues and ordered palette choices retain file-specific playback interpretation. | SNDR pitch/volume/routing/category/alternate/subtitle and all audio conditions/priority stay ordinary. |
 | VMAD / QUST / SCEN / PERK | Script attachments/properties and adapter-specific metadata/fragment bindings only. Existing structural reset and validation remain specialized. | Quest stages/aliases/objectives/conditions, scene actors/actions/phases and perk tree/effects are outside the resource switch. |
 | Icon pairs / REGN / BOOK | Only paired Icons, including inherited region Icons; REGN Sounds.Sounds rows use Sounds and Sounds.Music uses Music. | REGN grasses, objects, weather, map text, entry presence/flags/priority stay ordinary. Complete translated BookText, including embedded markup, stays ordinary: no invented parser or partial prose substitution. |
@@ -310,8 +313,8 @@ TREE to appear exactly once with all four members and expanded CNAM fields.
 ## Disjoint flag ownership
 
 Use approved masked setters/comparers. WEAP HasScope belongs only to Scope, while
-remaining Data.Flags keep their ordinary handler. RACE FaceGenHead uses the ordinary approved race flag handler. NPC appearance, OppositeGenderAnims and
-protection masks retain disjoint ownership.
+remaining Data.Flags keep their ordinary handler. RACE FaceGenHead uses the ordinary approved race flag handler. NPC appearance, OppositeGenderAnims, protection and
+[gameplay flags](DEVELOPMENT.md#npc-acbs-flags) retain disjoint ownership.
 
 WATR separates CausesDamage from EnableFlowmap/BlendNormals using typed adapters
 around the approved masked flag handler. Rendering flags select with FlowTexture;

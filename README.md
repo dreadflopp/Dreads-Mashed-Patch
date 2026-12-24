@@ -53,6 +53,8 @@ Enable the record families you want patched. Search by name or the four-characte
 
 Dialogue records (**DIAL, DLBR, INFO, DLVW**), navigation meshes (**NAVM**), and AI packages (**PACK**) start disabled. Dialogue and navigation data need coordinated changes; packages also have a known writer ordering issue. Read their [patching descriptions](docs/record-patching/INDEX.md) before enabling them.
 
+[Material objects (**MATO**)](docs/record-patching/visuals.md#mato-materialobject) also start disabled because patching them may affect snow shaders. Existing settings may still have MATO enabled. If enabled, inspect the patch’s MATO overrides in xEdit.
+
 ### Priority Mods
 
 Enter one full plugin filename per line, including `.esp`, `.esm`, or `.esl`. For records edited by a listed plugin, its complete record takes priority over property merging. If several listed plugins edit the same record, the one **lowest in this list** wins. For example, use this when a compatibility patch's complete result should take precedence.

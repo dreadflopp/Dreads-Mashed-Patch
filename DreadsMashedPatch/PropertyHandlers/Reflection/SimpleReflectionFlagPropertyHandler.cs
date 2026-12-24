@@ -303,17 +303,17 @@ namespace DreadsMashedPatch.PropertyHandlers.Reflection
             return (TFlag)Enum.ToObject(typeof(TFlag), result);
         }
 
-        public string FormatValue(object? value)
+        public override string FormatValue(object? value)
         {
-            if (value == null) return "null";
-            if (value is not TFlag flags) return value.ToString() ?? "null";
+            if (_includedFlags == null || value is not TFlag flags) return base.FormatValue(value);
 
-            var setFlags = Enum.GetValues<TFlag>()
+            // Source records contain the entire field, while the computed value contains only owned bits.
+            var setFlags = _includedFlags
                 .Where(f => Convert.ToInt64(f) != 0 && IsFlagSet(flags, f))
-                .Select(f => f.ToString())
+                .Select(FormatFlag)
                 .ToList();
 
-            return setFlags.Count > 0 ? string.Join(", ", setFlags) : flags.ToString();
+            return setFlags.Count > 0 ? string.Join(", ", setFlags) : "None";
         }
 
     }

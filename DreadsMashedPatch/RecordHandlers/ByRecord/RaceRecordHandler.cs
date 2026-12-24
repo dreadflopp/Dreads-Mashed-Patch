@@ -20,7 +20,7 @@ namespace DreadsMashedPatch.RecordHandlers.ByRecord;
 
 // Head shape keeps parts/morph definitions and clamps together; tint count travels with both lists.
 // Parent/gender presence gates child writes, and typed masked copies preserve sibling selections.
-// Each gender owns a skeleton/behavior pair; combat and movement edits cannot claim rig ownership.
+// Each skeleton and behavior graph has its own forwarding history.
 // Skill boosts use xEdit Skill keys rather than physical slots; AttackData needs generated overlay copies.
 public class RaceRecordHandler : AbstractRecordHandler
 {

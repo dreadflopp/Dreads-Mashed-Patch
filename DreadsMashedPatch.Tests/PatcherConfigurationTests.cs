@@ -11,7 +11,7 @@ public sealed class PatcherConfigurationTests
 {
 
     [Fact]
-    public void DefaultsPreserveForwardingPoliciesAndDisableStructurallyRiskyRecordTypes()
+    public void DefaultsPreserveForwardingPoliciesAndDisableRiskyRecordTypes()
     {
         var settings = new PatcherConfiguration();
 
@@ -22,6 +22,7 @@ public sealed class PatcherConfigurationTests
                 typeof(IDialogResponsesGetter).FullName!,
                 typeof(IDialogTopicGetter).FullName!,
                 typeof(IDialogViewGetter).FullName!,
+                typeof(IMaterialObjectGetter).FullName!,
                 typeof(INavigationMeshGetter).FullName!,
                 typeof(IPackageGetter).FullName!
             },

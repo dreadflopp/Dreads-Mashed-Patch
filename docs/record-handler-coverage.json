@@ -17438,329 +17438,339 @@
         "SourceLine": 25
       },
       {
-        "Key": "HairColor",
+        "Key": "Race",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
         "SourceLine": 26
       },
       {
+        "Key": "HairColor",
+        "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
+        "SourceLine": 27
+      },
+      {
         "Key": "Height",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 27
+        "SourceLine": 28
       },
       {
         "Key": "Configuration.Flags.OppositeGenderAnims",
         "HandlerType": "SimpleReflectionFlagPropertyHandler",
-        "SourceLine": 29
+        "SourceLine": 30
+      },
+      {
+        "Key": "Configuration.Flags.Gameplay",
+        "HandlerType": "SimpleReflectionFlagPropertyHandler",
+        "SourceLine": 32
       },
       {
         "Key": "TemplateAndTraits",
         "HandlerType": "TemplateAndTraitsHandler",
-        "SourceLine": 31
+        "SourceLine": 45
       },
       {
         "Key": "Name",
         "HandlerType": "TranslatedStringReflectionPropertyHandler",
-        "SourceLine": 32
+        "SourceLine": 46
       },
       {
         "Key": "MajorRecordFlagsRaw",
         "HandlerType": "MajorRecordFlagsRawHandler",
-        "SourceLine": 33
+        "SourceLine": 47
       },
       {
         "Key": "DeathItem",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 34
+        "SourceLine": 48
       },
       {
         "Key": "CombatOverridePackageList",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 35
+        "SourceLine": 49
       },
       {
         "Key": "SpectatorOverridePackageList",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 36
+        "SourceLine": 50
       },
       {
         "Key": "Configuration.Flags",
         "HandlerType": "ProtectionFlagsHandler",
-        "SourceLine": 37
+        "SourceLine": 51
       },
       {
         "Key": "Configuration.MagickaOffset",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 38
+        "SourceLine": 52
       },
       {
         "Key": "Configuration.StaminaOffset",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 39
+        "SourceLine": 53
       },
       {
         "Key": "Configuration.Level",
         "HandlerType": "NpcLevelHandler",
-        "SourceLine": 40
+        "SourceLine": 54
       },
       {
         "Key": "Configuration.CalcMinLevel",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 41
+        "SourceLine": 55
       },
       {
         "Key": "Configuration.CalcMaxLevel",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 42
+        "SourceLine": 56
       },
       {
         "Key": "Configuration.SpeedMultiplier",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 43
+        "SourceLine": 57
       },
       {
         "Key": "Configuration.DispositionBase",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 44
+        "SourceLine": 58
       },
       {
         "Key": "Configuration.TemplateFlags",
         "HandlerType": "SimpleReflectionFlagPropertyHandler",
-        "SourceLine": 45
+        "SourceLine": 59
       },
       {
         "Key": "Configuration.HealthOffset",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 47
+        "SourceLine": 61
       },
       {
-        "Key": "Configuration.BleedoutOverride",
-        "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 48
+        "Key": "Bleedout",
+        "HandlerType": "NpcBleedoutHandler",
+        "SourceLine": 62
       },
       {
         "Key": "EditorID",
         "HandlerType": "EditorIDHandler",
-        "SourceLine": 49
+        "SourceLine": 63
       },
       {
         "Key": "Class",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 50
+        "SourceLine": 64
       },
       {
         "Key": "AIData.Aggression",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 51
+        "SourceLine": 65
       },
       {
         "Key": "AIData.Confidence",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 52
+        "SourceLine": 66
       },
       {
         "Key": "AIData.EnergyLevel",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 53
+        "SourceLine": 67
       },
       {
         "Key": "AIData.Responsibility",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 54
+        "SourceLine": 68
       },
       {
         "Key": "AIData.Mood",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 55
+        "SourceLine": 69
       },
       {
         "Key": "AIData.Assistance",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 56
+        "SourceLine": 70
       },
       {
         "Key": "AIData.AggroRadiusBehavior",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 57
+        "SourceLine": 71
       },
       {
         "Key": "AIData.Warn",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 58
+        "SourceLine": 72
       },
       {
         "Key": "AIData.WarnOrAttack",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 59
+        "SourceLine": 73
       },
       {
         "Key": "AIData.Attack",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 60
+        "SourceLine": 74
       },
       {
         "Key": "ObserveDeadBodyOverridePackageList",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 61
+        "SourceLine": 75
       },
       {
         "Key": "Factions",
         "HandlerType": "FactionHandler",
-        "SourceLine": 62
+        "SourceLine": 76
       },
       {
         "Key": "Packages",
         "HandlerType": "SimpleReflectionListPropertyHandler",
-        "SourceLine": 63
+        "SourceLine": 77
       },
       {
         "Key": "ActorEffect",
         "HandlerType": "SimpleReflectionListPropertyHandler",
-        "SourceLine": 64
+        "SourceLine": 78
       },
       {
         "Key": "VirtualMachineAdapter",
         "HandlerType": "VirtualMachineAdapterHandler",
-        "SourceLine": 65
+        "SourceLine": 79
       },
       {
         "Key": "Items",
         "HandlerType": "ItemHandler",
-        "SourceLine": 66
+        "SourceLine": 80
       },
       {
         "Key": "Keywords",
         "HandlerType": "KeywordListHandler",
-        "SourceLine": 67
+        "SourceLine": 81
       },
       {
         "Key": "PlayerSkills.Health",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 68
+        "SourceLine": 82
       },
       {
         "Key": "PlayerSkills.Magicka",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 69
+        "SourceLine": 83
       },
       {
         "Key": "PlayerSkills.Stamina",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 70
+        "SourceLine": 84
       },
       {
         "Key": "PlayerSkills.FarAwayModelDistance",
         "HandlerType": "PlayerSkillsFarAwayModelDistanceHandler",
-        "SourceLine": 71
+        "SourceLine": 85
       },
       {
         "Key": "PlayerSkills.GearedUpWeapons",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 72
+        "SourceLine": 86
       },
       {
         "Key": "PlayerSkills.SkillValues",
         "HandlerType": "PlayerSkillsSkillValuesHandler",
-        "SourceLine": 73
+        "SourceLine": 87
       },
       {
         "Key": "PlayerSkills.SkillOffsets",
         "HandlerType": "PlayerSkillsSkillOffsetsHandler",
-        "SourceLine": 74
+        "SourceLine": 88
       },
       {
         "Key": "Destructible",
         "HandlerType": "ProjectedPropertyHandler",
-        "SourceLine": 75
+        "SourceLine": 89
       },
       {
         "Key": "Destructible.StageModels",
         "HandlerType": "NestedAssetPropertyHandler",
-        "SourceLine": 76
+        "SourceLine": 90
       },
       {
         "Key": "ObjectBounds",
         "HandlerType": "ObjectBoundsHandler",
-        "SourceLine": 77
+        "SourceLine": 91
       },
       {
         "Key": "Voice",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 78
+        "SourceLine": 92
       },
       {
         "Key": "ShortName",
         "HandlerType": "TranslatedStringReflectionPropertyHandler",
-        "SourceLine": 79
+        "SourceLine": 93
       },
       {
         "Key": "NAM5",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 80
+        "SourceLine": 94
       },
       {
         "Key": "SoundLevel",
         "HandlerType": "SimpleReflectionPropertyHandler",
-        "SourceLine": 81
+        "SourceLine": 95
       },
       {
         "Key": "AttackRace",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 82
+        "SourceLine": 96
       },
       {
         "Key": "DefaultOutfit",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 83
+        "SourceLine": 97
       },
       {
         "Key": "FarAwayModel",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 84
+        "SourceLine": 98
       },
       {
         "Key": "Attacks",
         "HandlerType": "AttacksHandler",
-        "SourceLine": 85
+        "SourceLine": 99
       },
       {
         "Key": "GuardWarnOverridePackageList",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 86
+        "SourceLine": 100
       },
       {
         "Key": "Perks",
         "HandlerType": "PerksHandler",
-        "SourceLine": 87
+        "SourceLine": 101
       },
       {
         "Key": "CombatStyle",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 88
+        "SourceLine": 102
       },
       {
         "Key": "GiftFilter",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 89
+        "SourceLine": 103
       },
       {
         "Key": "SleepingOutfit",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 90
+        "SourceLine": 104
       },
       {
         "Key": "DefaultPackageList",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 91
+        "SourceLine": 105
       },
       {
         "Key": "CrimeFaction",
         "HandlerType": "SimpleReflectionFormLinkPropertyHandler",
-        "SourceLine": 92
+        "SourceLine": 106
       },
       {
         "Key": "Sound",
         "HandlerType": "SoundHandler",
-        "SourceLine": 93
+        "SourceLine": 107
       }
     ],
     "Properties": [
@@ -17861,6 +17871,7 @@
         "Status": "AggregateCovered",
         "HandlerKeys": [
           "Configuration.Flags.OppositeGenderAnims",
+          "Configuration.Flags.Gameplay",
           "Configuration.Flags",
           "Configuration.MagickaOffset",
           "Configuration.StaminaOffset",
@@ -17870,8 +17881,7 @@
           "Configuration.SpeedMultiplier",
           "Configuration.DispositionBase",
           "Configuration.TemplateFlags",
-          "Configuration.HealthOffset",
-          "Configuration.BleedoutOverride"
+          "Configuration.HealthOffset"
         ],
         "NestedLeaves": [
           "Configuration.BleedoutOverride",
@@ -18206,13 +18216,11 @@
       {
         "Name": "Race",
         "Type": "IFormLinkGetter\u003CIRaceGetter\u003E",
-        "Status": "AggregateCovered",
+        "Status": "Covered",
         "HandlerKeys": [
-          "Appearance"
-        ],
-        "NestedLeaves": [
           "Race"
         ],
+        "NestedLeaves": [],
         "Reason": null
       },
       {
@@ -18356,7 +18364,311 @@
         "Reason": null
       }
     ],
-    "Error": null
+    "Error": null,
+    "FlagBits": [
+      {
+        "Name": "Configuration.Flags.Female",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Appearance"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.Essential",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.IsCharGenFacePreset",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags.Gameplay"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.Respawn",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags.Gameplay"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.AutoCalcStats",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags.Gameplay"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.Unique",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags.Gameplay"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.DoesntAffectStealthMeter",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags.Gameplay"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.UseTemplate",
+        "Type": "ACBS bit",
+        "Status": "IntentionalExclusion",
+        "HandlerKeys": [],
+        "NestedLeaves": [],
+        "Reason": "Keep the winning bit. It varies independently of TPLT and the inheritance flags, so neither is a reliable source for this bit."
+      },
+      {
+        "Name": "Configuration.Flags.Protected",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.Summonable",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags.Gameplay"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.DoesNotBleed",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags.Gameplay"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.BleedoutOverride",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Bleedout"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.OppositeGenderAnims",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags.OppositeGenderAnims"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.SimpleActor",
+        "Type": "ACBS bit",
+        "Status": "IntentionalExclusion",
+        "HandlerKeys": [],
+        "NestedLeaves": [],
+        "Reason": "Keep the winning actor setup. No independently authored transition was found to validate mixing this mode with a different face and animation setup."
+      },
+      {
+        "Name": "Configuration.Flags.LoopedScript",
+        "Type": "ACBS bit",
+        "Status": "IntentionalExclusion",
+        "HandlerKeys": [],
+        "NestedLeaves": [],
+        "Reason": "Keep the winning bit. Both xEdit and CommonLibSSE mark the script interpretation as uncertain."
+      },
+      {
+        "Name": "Configuration.Flags.LoopedAudio",
+        "Type": "ACBS bit",
+        "Status": "IntentionalExclusion",
+        "HandlerKeys": [],
+        "NestedLeaves": [],
+        "Reason": "Keep the winning bit. Both xEdit and CommonLibSSE mark the audio interpretation as uncertain."
+      },
+      {
+        "Name": "Configuration.Flags.IsGhost",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags.Gameplay"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.Flags.Invulnerable",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.Flags.Gameplay"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.Traits",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "TemplateAndTraits"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.Stats",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.Factions",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.SpellList",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.AIData",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.AIPackages",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.ModelAnimation",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.BaseData",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.Inventory",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.Script",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.DefPackList",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.AttackData",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      },
+      {
+        "Name": "Configuration.TemplateFlags.Keywords",
+        "Type": "ACBS bit",
+        "Status": "Covered",
+        "HandlerKeys": [
+          "Configuration.TemplateFlags"
+        ],
+        "NestedLeaves": [],
+        "Reason": null
+      }
+    ]
   },
   {
     "Handler": "ObjectEffectRecordHandler.cs",

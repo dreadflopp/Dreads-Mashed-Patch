@@ -306,6 +306,11 @@
                                 </TextBlock>
                                 <TextBlock TextWrapping="Wrap"
                                            Margin="0,1">
+                                    <Run FontWeight="SemiBold" Text="Material objects (MATO)"/>
+                                    <Run Text=" may affect snow shaders. If enabled, compare the patch’s MATO overrides with your snow mod in xEdit."/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap"
+                                           Margin="0,1">
                                     <Run FontWeight="SemiBold" Text="Navigation meshes (NAVM)"/>
                                 </TextBlock>
                                 <TextBlock TextWrapping="Wrap"

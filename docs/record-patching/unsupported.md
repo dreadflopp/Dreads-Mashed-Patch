@@ -31,4 +31,4 @@ Some supported records also use indirect routes:
 | ACHR / REFR | Placed NPC/object handlers, independently queried even beneath cells. |
 | CELL / WRLD children | Supported child major records are queried separately; child containers are not atomic property lists. Enclosing groups can be created by override copying. |
 
-DIAL, DLBR, INFO, DLVW, NAVM and PACK are **disabled by default**, not unsupported. Their behavior when enabled is in the [index](INDEX.md).
+DIAL, DLBR, INFO, DLVW, MATO, NAVM and PACK are **disabled by default**, not unsupported. Their behavior when enabled is in the [index](INDEX.md).

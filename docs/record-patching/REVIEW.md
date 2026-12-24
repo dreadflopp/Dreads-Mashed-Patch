@@ -131,8 +131,15 @@ tests cover both load orders, separate ownership, declared/virtual-master restor
 normal grouped forwarding and binary output; help tests keep the displayed groups disjoint.
 These tests do not establish visible recoloring of custom hair or FaceGen assets.
 
-Race and Female remain together with the face as a conservative compatibility policy,
-not a serialization requirement or a guarantee against blackface. Exact evidence:
+NPC Race (RNAM) uses the shared form-link handler so a face overhaul can preserve a
+custom race required by dialogue conditions. For example, Extended Cut checks
+`EC_SS_ThoronRace` in combat dialogue for `000A84:ccBGSSSE025-AdvDSGS.esm`.
+The appearance masks, group membership and preview exclude Race.
+`NpcIndependentEditAndFaceOverhaulCombineInEitherOrder` exercises both orders.
+Female stays with the face because tint definitions are gendered. A separately
+selected race can still change tint interpretation and default head parts.
+The patcher cannot reconcile a mismatched FaceGen mesh or tint texture.
+
 [xEdit 93cc0bc, wbTintLayerToStr](https://github.com/TES5Edit/TES5Edit/blob/93cc0bc5a1251936c3c7859eee3150eda12a62d7/Core/wbDefinitionsTES5.pas#L1922-L2015)
 resolves tint indices from RNAM and ACBS Female; its bundled
 [Reuse faces script](https://github.com/TES5Edit/TES5Edit/blob/93cc0bc5a1251936c3c7859eee3150eda12a62d7/Build/Edit%20Scripts/Skyrim%20-%20Reuse%20faces.pas#L86-L105)
@@ -146,8 +153,8 @@ investigation did not justify a change to them.
 
 | Record | Shared selection | Specialized behavior and reason |
 |---|---|---|
-| NPC_ | Configurable asset policy; opted-in atomic ownership and declared/virtual-master restoration. HairColor uses ordinary forwarding through the shared nullable form-link handler, without an asset gate; Height uses the existing scalar handler; OppositeGenderAnims has an animation-family policy and its own approved masked flag handler. | Face fields, Race, Female, Weight and WornArmor retain generated masked copying as one coherent value. Height/hair-color/animation edits do not replace or take ownership of that face. Appearance, animation and protection writers own disjoint flag masks. |
-| RACE | HeadShape selects both genders’ head parts/morph definitions, MorphRace and clamps under the separate Appearance rule. Meshes and Textures own narrower resource slices; preset/hair-color lists and flags use ordinary forwarding. | Male/female rig pairs and BodyPartData use separate animation-scope decisions; combat and movement rows retain ordinary reconciliation. Typed masked HeadData copying preserves sibling decisions. Parent/gender presence is applied first and gates child writes; tint lists retain their authored shared count. See [resource decisions](../ASSET_FORWARDING.md#character-resource-boundaries-and-migration-decisions). |
+| NPC_ | Configurable asset policy; opted-in atomic ownership and declared/virtual-master restoration. HairColor uses ordinary forwarding through the shared nullable form-link handler, without an asset gate; Height uses the existing scalar handler; OppositeGenderAnims has an animation-family policy and its own approved masked flag handler. | Face fields, Female, Weight and WornArmor retain generated masked copying as one coherent value. Race, height, hair color and animation edits do not replace or take ownership of that face. Appearance, animation, protection and gameplay writers own disjoint flag masks. |
+| RACE | HeadShape selects both genders’ head parts/morph definitions, MorphRace and clamps under the separate Appearance rule. Meshes and Textures own narrower resource slices; preset/hair-color lists and flags use ordinary forwarding. | Male and female skeletons, male and female behavior graphs and BodyPartData use separate animation-scope decisions; combat and movement rows retain ordinary reconciliation. Typed masked HeadData copying preserves sibling decisions. Parent/gender presence is applied first and gates child writes; tint lists retain their authored shared count. See [resource decisions](../ASSET_FORWARDING.md#character-resource-boundaries-and-migration-decisions). |
 | HDPT | Meshes controls model, type, extra parts, morph files, texture/color and rendering flags. Eligibility flags and ValidRaces remain ordinary. | Keep model and morph resources together. ExtraParts equality ignores sorting; morph-file order remains significant. |
 | TREE | ForwardTreeGroups defaults false and resolves model/bounds, TreeData, scripts and header flags from the effective winner. Enabling it selects one TreeAssets group independently of the fixed resource classifications; name and harvesting retain ordinary policies. | Preserve full CNAM, including eight floats represented as 32 Unknown bytes. There is no model-filename/geometry-owner heuristic to infer compatibility with wind data or same-path mesh replacers. Priority snapshots still take precedence. |
 
@@ -221,8 +228,8 @@ gender mesh packages versus skin/gameplay, HDPT resources versus eligibility, EY
 binary-overlay texture access, and RACE shape/mesh/texture/choice separation with
 absent-parent gating. TREE tests cover its sole group, independence from all mesh/script
 toggle combinations, complete script-list selection, latest wind/model coupling,
-retained bounds provenance and expanded UI help. Animation regressions cover per-gender
-rig selection and detached overlay copies, independent combat/movement and legacy
+retained bounds provenance and expanded UI help. Animation regressions cover independent
+skeleton and behavior graph selection and detached overlay copies, independent combat/movement and legacy
 IDLE fields, IDLM/PACK ordered idle packages, and nullable/unknown marker flags. Settings tests verify that saved resource/appearance keys cannot disable normal forwarding, serialization omits those keys, and the separate tree setting survives JSON/Copy/runtime snapshots. All property groups retain their existing selection/copying boundaries; no compatibility aliases remain. Future control restoration notes are in the architecture guide.
 
 Reference-scope regressions also cover REGN grass content and independent icon/audio gates, destruction gameplay versus stage meshes, keyed BPTD limb resources, EFSH atlas fields versus ordinary effects, ordinary camera/impact/sound/particle/water/material tuning, reversed write order and parent/row removal. Overlay/reload checks verify detached stage-model and limb-model data. BookText remains ordinary translated markup. The resource scope inventory and retained dependencies are consolidated in the architecture guide.

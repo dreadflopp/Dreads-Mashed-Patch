@@ -19,7 +19,7 @@ public sealed class NpcAppearanceHandler : AbstractPropertyHandler<NpcAppearance
     public IReadOnlySet<string> GroupedProperties { get; } = new HashSet<string>(StringComparer.Ordinal)
     {
         "HeadParts", "FaceMorph", "FaceParts", "TintLayers", "HeadTexture", "TextureLighting",
-        "Race", "Weight", "WornArmor", "Configuration.Flags.Female"
+        "Weight", "WornArmor", "Configuration.Flags.Female"
     };
     private static readonly Mutagen.Bethesda.Skyrim.Npc.TranslationMask CopyMask = CreateMask(forCopy: true);
     private static readonly Mutagen.Bethesda.Skyrim.Npc.TranslationMask EqualityMask = CreateMask(forCopy: false);
@@ -28,7 +28,7 @@ public sealed class NpcAppearanceHandler : AbstractPropertyHandler<NpcAppearance
     {
         HeadParts = forCopy, FaceMorph = forCopy, FaceParts = true, TintLayers = forCopy,
         HeadTexture = true, TextureLighting = true,
-        Race = true, Weight = forCopy, WornArmor = true
+        Weight = forCopy, WornArmor = true
     };
 
     private static readonly TintLayer.TranslationMask TintNonFloats = new(true) { InterpolationValue = false };
@@ -76,7 +76,7 @@ public sealed class NpcAppearanceHandler : AbstractPropertyHandler<NpcAppearance
             ? $"RGB({color.R}, {color.G}, {color.B})"
             : "null";
         var female = (appearance.AppearanceFlags & NpcConfiguration.Flag.Female) != 0;
-        return $"Race={npc.Race.FormKey}, HeadParts=[{string.Join(", ", npc.HeadParts.Select(part => part.FormKey))}], " +
+        return $"HeadParts=[{string.Join(", ", npc.HeadParts.Select(part => part.FormKey))}], " +
                $"TintLayers={DiagnosticValueFormatter.Format(npc.TintLayers)}, " +
                $"FaceMorph={DiagnosticValueFormatter.Format(npc.FaceMorph)}, " +
                $"FaceParts={DiagnosticValueFormatter.Format(npc.FaceParts)}, " +

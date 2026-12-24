@@ -35,8 +35,9 @@ public sealed class AssetRuleHelpCatalogTests
     {
         var npc = Find(ForwardingRule.Appearance, typeof(NpcRecordHandler), "Appearance");
         Assert.Contains("NPC_ — NPC", npc.RecordTypes);
-        foreach (var field in new[] { "HeadParts", "FaceMorph", "TintLayers", "Race", "Weight", "Configuration.Flags.Female" })
+        foreach (var field in new[] { "HeadParts", "FaceMorph", "TintLayers", "Weight", "Configuration.Flags.Female" })
             Assert.Contains(field, npc.Properties);
+        Assert.DoesNotContain("Race", npc.Properties);
         Assert.DoesNotContain("HairColor", npc.Properties);
         Assert.DoesNotContain(AssetRuleHelpCatalog.Families.Values.SelectMany(entries => entries), entry =>
             entry.RecordHandlers.Contains(typeof(NpcRecordHandler)) && entry.Members.Contains("HairColor"));
@@ -61,11 +62,14 @@ public sealed class AssetRuleHelpCatalogTests
     [Fact]
     public void AnimationHelpSeparatesRigsFromGameplayAndIncludesIdleSelections()
     {
-        var male = Find(ForwardingRule.Animations, typeof(RaceRecordHandler), "MaleRig");
-        var female = Find(ForwardingRule.Animations, typeof(RaceRecordHandler), "FemaleRig");
-        Assert.Equal(new[] { "SkeletalModel.Male", "BehaviorGraph.Male" }, male.Members);
-        Assert.Equal(new[] { "SkeletalModel.Female", "BehaviorGraph.Female" }, female.Members);
-        Assert.Contains("AlternateTextures", male.Properties);
+        foreach (var gender in new[] { "Male", "Female" })
+        {
+            var skeleton = Find(ForwardingRule.Animations, typeof(RaceRecordHandler), $"{gender}Skeleton");
+            var graph = Find(ForwardingRule.Animations, typeof(RaceRecordHandler), $"{gender}BehaviorGraph");
+            Assert.Equal($"SkeletalModel.{gender}", Assert.Single(skeleton.Members));
+            Assert.Equal($"BehaviorGraph.{gender}", Assert.Single(graph.Members));
+            Assert.Contains("AlternateTextures", graph.Properties);
+        }
         var raceEntries = AssetRuleHelpCatalog.Families[nameof(ForwardingRule.Animations)]
             .Where(entry => entry.RecordHandlers.Contains(typeof(RaceRecordHandler)));
         Assert.Equal(new[] { "BodyPartData", "BehaviorGraph.Female", "BehaviorGraph.Male", "SkeletalModel.Female", "SkeletalModel.Male" }.Order(),

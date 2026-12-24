@@ -26,9 +26,9 @@ retain their ordinary decisions. Expand **Record types and grouped properties**
 beneath this option to see its members. Record Types controls whether each record
 family is processed.
 
-Appearance remains grouped: NPC face fields, race, sex, weight and skin select
+NPC face fields, sex, weight and skin select
 together, and RACE head-part/morph definitions select with their morph race and
-clamps. HairColor and Height retain their independent ordinary decisions. Armor,
+clamps. NPC Race, HairColor and Height each follow ordinary forwarding rules. Armor,
 head-part and eye resources retain their narrower groups.
 
 A mesh can need its alternate textures or texture override to render correctly,
@@ -84,7 +84,7 @@ that file-content ambiguity.
 | Weather clouds | Complete indexed cloud texture and layer configuration together. |
 | Sky/world images | Paired sun/glare and HD LOD maps; world map image/framing; local water texture paths. Water record selection remains ordinary. These are separate groups. |
 | Lens flares | Ordered sprite textures and per-sprite settings. Global colour influence and fade-distance scale remain independent. |
-| Animation | Each RACE gender’s skeleton/behavior pair; a separate BodyPartData reference; IDLE filename/event pair; IDLM ordered idles/flags/timer; complete PACK idle selection; NPC OppositeGenderAnims. RACE combat/movement tuning and IDLE legacy DATA retain ordinary forwarding. |
+| Animation | Independent RACE skeletons and behavior graphs for each gender, plus a separate BodyPartData reference; IDLE filename/event pair; IDLM ordered idles/flags/timer; complete PACK idle selection; NPC OppositeGenderAnims. RACE combat/movement tuning and IDLE legacy DATA retain ordinary forwarding. |
 | Sound | Complete clip sequence with descriptor type and looping. Pitch, volume, routing, category, alternate descriptor, subtitle String, priority and conditions remain independent. REGN sound references and each row's selection flags/chance use Sounds; music selection uses Music. |
 | Music | Track type, track/finale, timing, loops, cues and palette tracks. Conditions remain independent. |
 | Scripts | Existing complete entry/adapter rules and VMAD-only bindings. Record structure retains its existing ownership boundaries and validation. |

@@ -620,19 +620,20 @@ public sealed partial class AssetForwardingPolicyTests : IDisposable
     }
 
     [Fact]
-    public void RaceGenderRigPairsSelectIndependentlyThroughBinaryOutput()
+    public void RaceSkeletonsAndBehaviorGraphsForwardIndependentlyThroughBinaryOutput()
     {
         var original = RigRace();
         var earlier = original.DeepCopy();
-        earlier.SkeletalModel!.Male = Skeleton("male_b.nif");
+        // ArgonianRaceVampire (0008883A): the winner carries the graph fix but
+        // restores the original skeleton. Exercise the reverse case on the male side.
+        earlier.SkeletalModel!.Female = Skeleton("skeletonSaxhleel.nif");
+        earlier.BehaviorGraph.Female = Behavior("DefaultFemale.hkx");
+        earlier.SkeletalModel.Male = Skeleton("male_b.nif");
         earlier.BehaviorGraph.Male = Behavior("male_b.hkx");
         var winner = original.DeepCopy();
-        winner.SkeletalModel!.Female = Skeleton("female_c.nif");
-        winner.BehaviorGraph.Female = Behavior("female_c.hkx");
-        var config = new PatcherConfiguration();
-        config.Forwarding.EditorIdPolicy = EditorIdForwardingPolicy.StandardForwarding;
-        earlier.EditorID = "Earlier";
-        var patch = Run(new RaceRecordHandler(), config, original, earlier, winner);
+        winner.BehaviorGraph.Female = Behavior("DefaultFemale.hkx");
+        winner.SkeletalModel!.Male = Skeleton("male_b.nif");
+        var patch = Run(new RaceRecordHandler(), new PatcherConfiguration(), original, earlier, winner);
         using var stream = new MemoryStream();
         patch.WriteToBinary(stream);
         stream.Position = 0;
@@ -640,8 +641,8 @@ public sealed partial class AssetForwardingPolicyTests : IDisposable
         var saved = Assert.Single(overlay.Races);
         Assert.Equal("male_b.nif", saved.SkeletalModel!.Male!.File.GivenPath);
         Assert.Equal("male_b.hkx", saved.BehaviorGraph.Male!.File.GivenPath);
-        Assert.Equal("female_c.nif", saved.SkeletalModel.Female!.File.GivenPath);
-        Assert.Equal("female_c.hkx", saved.BehaviorGraph.Female!.File.GivenPath);
+        Assert.Equal("skeletonSaxhleel.nif", saved.SkeletalModel.Female!.File.GivenPath);
+        Assert.Equal("DefaultFemale.hkx", saved.BehaviorGraph.Female!.File.GivenPath);
     }
 
     [Theory]

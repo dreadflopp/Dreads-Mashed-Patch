@@ -33,6 +33,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\tools\RecordHandlerCoverage\NpcFlagCoverage.cs" Link="Coverage\NpcFlagCoverage.cs" />
     <None Include="..\docs\collection-semantics-manifest.json"
           Link="collection-semantics-manifest.json"
           CopyToOutputDirectory="PreserveNewest" />

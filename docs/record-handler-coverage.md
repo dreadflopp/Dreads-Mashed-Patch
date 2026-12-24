@@ -1,8 +1,8 @@
 # Record handler property coverage audit
 
-Generated: 2026-12-21 12:32:34 +01:00
+Generated: 2026-12-24 07:14:32 +01:00
 
-This is a static registration audit. `Covered` is an exact registration, `AggregateCovered` is inferred from a specialized handler implementation, `Partial` indicates nested/split handling, and `MissingCandidate` has no detected handler. Reviewed aliases and non-property surfaces are classified through the tracked overrides file.
+The registration audit also probes each named NPC ACBS flag and template flag through the live comparers and setters. Each bit requires one owner or an explicit exclusion. `Covered` indicates an exact registration or one verified bit owner. `AggregateCovered` is inferred from a specialized handler implementation. `Partial` indicates nested handling, conflicting bit owners or a failed bit write. `MissingCandidate` has no detected handler. Reviewed aliases and non-property surfaces are classified through the tracked overrides file.
 
 Direct and inherited record/aspect properties are compared, including `EditorID`, `MajorRecordFlagsRaw`, `SkyrimMajorRecordFlags`, and `MajorFlags` aliases. Common major-record identity/version/runtime interfaces are excluded; their header properties remain audited. Registration coverage does not establish complete nested comparison, setter behavior or binary preservation.
 
@@ -97,7 +97,7 @@ Strict verification: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File sc
 | MusicTrackRecordHandler.cs | IMusicTrackGetter | 11 | 0 | 0 | 0 | 1 |  |
 | MusicTypeRecordHandler.cs | IMusicTypeGetter | 6 | 0 | 0 | 0 | 1 |  |
 | NavigationMeshRecordHandler.cs | INavigationMeshGetter | 6 | 0 | 0 | 0 | 2 |  |
-| NpcRecordHandler.cs | INpcGetter | 34 | 13 | 0 | 0 | 2 |  |
+| NpcRecordHandler.cs | INpcGetter | 62 | 12 | 0 | 0 | 6 |  |
 | ObjectEffectRecordHandler.cs | IObjectEffectGetter | 14 | 0 | 0 | 0 | 2 |  |
 | OutfitRecordHandler.cs | IOutfitGetter | 3 | 0 | 0 | 0 | 1 |  |
 | PackageRecordHandler.cs | IPackageGetter | 21 | 0 | 0 | 0 | 10 |  |
@@ -972,6 +972,37 @@ Getter: `INpcGetter`
 |---|---|---|---|---|---|
 | `MajorFlags` | `MajorFlag` | AliasOrDuplicate |  | MajorFlags | Owned by the single MajorRecordFlagsRaw handler, which combines base, common Skyrim and configured record-specific bits and preserves unknown winner bits. |
 | `SkyrimMajorRecordFlags` | `SkyrimMajorRecordFlag` | AliasOrDuplicate |  | SkyrimMajorRecordFlags | Owned by the single MajorRecordFlagsRaw handler, which combines base, common Skyrim and configured record-specific bits and preserves unknown winner bits. |
+| `Configuration.Flags.Female` | `ACBS bit` | Covered | Appearance |  |  |
+| `Configuration.Flags.Essential` | `ACBS bit` | Covered | Configuration.Flags |  |  |
+| `Configuration.Flags.IsCharGenFacePreset` | `ACBS bit` | Covered | Configuration.Flags.Gameplay |  |  |
+| `Configuration.Flags.Respawn` | `ACBS bit` | Covered | Configuration.Flags.Gameplay |  |  |
+| `Configuration.Flags.AutoCalcStats` | `ACBS bit` | Covered | Configuration.Flags.Gameplay |  |  |
+| `Configuration.Flags.Unique` | `ACBS bit` | Covered | Configuration.Flags.Gameplay |  |  |
+| `Configuration.Flags.DoesntAffectStealthMeter` | `ACBS bit` | Covered | Configuration.Flags.Gameplay |  |  |
+| `Configuration.Flags.UseTemplate` | `ACBS bit` | IntentionalExclusion |  |  | Keep the winning bit. It varies independently of TPLT and the inheritance flags, so neither is a reliable source for this bit. |
+| `Configuration.Flags.Protected` | `ACBS bit` | Covered | Configuration.Flags |  |  |
+| `Configuration.Flags.Summonable` | `ACBS bit` | Covered | Configuration.Flags.Gameplay |  |  |
+| `Configuration.Flags.DoesNotBleed` | `ACBS bit` | Covered | Configuration.Flags.Gameplay |  |  |
+| `Configuration.Flags.BleedoutOverride` | `ACBS bit` | Covered | Bleedout |  |  |
+| `Configuration.Flags.OppositeGenderAnims` | `ACBS bit` | Covered | Configuration.Flags.OppositeGenderAnims |  |  |
+| `Configuration.Flags.SimpleActor` | `ACBS bit` | IntentionalExclusion |  |  | Keep the winning actor setup. No independently authored transition was found to validate mixing this mode with a different face and animation setup. |
+| `Configuration.Flags.LoopedScript` | `ACBS bit` | IntentionalExclusion |  |  | Keep the winning bit. Both xEdit and CommonLibSSE mark the script interpretation as uncertain. |
+| `Configuration.Flags.LoopedAudio` | `ACBS bit` | IntentionalExclusion |  |  | Keep the winning bit. Both xEdit and CommonLibSSE mark the audio interpretation as uncertain. |
+| `Configuration.Flags.IsGhost` | `ACBS bit` | Covered | Configuration.Flags.Gameplay |  |  |
+| `Configuration.Flags.Invulnerable` | `ACBS bit` | Covered | Configuration.Flags.Gameplay |  |  |
+| `Configuration.TemplateFlags.Traits` | `ACBS bit` | Covered | TemplateAndTraits |  |  |
+| `Configuration.TemplateFlags.Stats` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
+| `Configuration.TemplateFlags.Factions` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
+| `Configuration.TemplateFlags.SpellList` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
+| `Configuration.TemplateFlags.AIData` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
+| `Configuration.TemplateFlags.AIPackages` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
+| `Configuration.TemplateFlags.ModelAnimation` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
+| `Configuration.TemplateFlags.BaseData` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
+| `Configuration.TemplateFlags.Inventory` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
+| `Configuration.TemplateFlags.Script` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
+| `Configuration.TemplateFlags.DefPackList` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
+| `Configuration.TemplateFlags.AttackData` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
+| `Configuration.TemplateFlags.Keywords` | `ACBS bit` | Covered | Configuration.TemplateFlags |  |  |
 
 ## ObjectEffectRecordHandler.cs
 
@@ -1490,7 +1521,7 @@ Getter: `IWorldspaceGetter`
 - **MusicTrackRecordHandler.cs**: `EditorID`, `MajorRecordFlagsRaw`, `Type`, `Duration`, `FadeOut`, `TrackFilename`, `FinaleFilename`, `LoopData`, `CuePoints`, `Conditions`, `Tracks`
 - **MusicTypeRecordHandler.cs**: `EditorID`, `MajorRecordFlagsRaw`, `Flags`, `Data`, `FadeDuration`, `Tracks`
 - **NavigationMeshRecordHandler.cs**: `EditorID`, `MajorRecordFlagsRaw`, `Data`, `ONAM`, `PNAM`, `NNAM`
-- **NpcRecordHandler.cs**: `Appearance`, `HairColor`, `Height`, `Configuration.Flags.OppositeGenderAnims`, `TemplateAndTraits`, `Name`, `MajorRecordFlagsRaw`, `DeathItem`, `CombatOverridePackageList`, `SpectatorOverridePackageList`, `Configuration.Flags`, `Configuration.MagickaOffset`, `Configuration.StaminaOffset`, `Configuration.Level`, `Configuration.CalcMinLevel`, `Configuration.CalcMaxLevel`, `Configuration.SpeedMultiplier`, `Configuration.DispositionBase`, `Configuration.TemplateFlags`, `Configuration.HealthOffset`, `Configuration.BleedoutOverride`, `EditorID`, `Class`, `AIData.Aggression`, `AIData.Confidence`, `AIData.EnergyLevel`, `AIData.Responsibility`, `AIData.Mood`, `AIData.Assistance`, `AIData.AggroRadiusBehavior`, `AIData.Warn`, `AIData.WarnOrAttack`, `AIData.Attack`, `ObserveDeadBodyOverridePackageList`, `Factions`, `Packages`, `ActorEffect`, `VirtualMachineAdapter`, `Items`, `Keywords`, `PlayerSkills.Health`, `PlayerSkills.Magicka`, `PlayerSkills.Stamina`, `PlayerSkills.FarAwayModelDistance`, `PlayerSkills.GearedUpWeapons`, `PlayerSkills.SkillValues`, `PlayerSkills.SkillOffsets`, `Destructible`, `Destructible.StageModels`, `ObjectBounds`, `Voice`, `ShortName`, `NAM5`, `SoundLevel`, `AttackRace`, `DefaultOutfit`, `FarAwayModel`, `Attacks`, `GuardWarnOverridePackageList`, `Perks`, `CombatStyle`, `GiftFilter`, `SleepingOutfit`, `DefaultPackageList`, `CrimeFaction`, `Sound`
+- **NpcRecordHandler.cs**: `Appearance`, `Race`, `HairColor`, `Height`, `Configuration.Flags.OppositeGenderAnims`, `Configuration.Flags.Gameplay`, `TemplateAndTraits`, `Name`, `MajorRecordFlagsRaw`, `DeathItem`, `CombatOverridePackageList`, `SpectatorOverridePackageList`, `Configuration.Flags`, `Configuration.MagickaOffset`, `Configuration.StaminaOffset`, `Configuration.Level`, `Configuration.CalcMinLevel`, `Configuration.CalcMaxLevel`, `Configuration.SpeedMultiplier`, `Configuration.DispositionBase`, `Configuration.TemplateFlags`, `Configuration.HealthOffset`, `Bleedout`, `EditorID`, `Class`, `AIData.Aggression`, `AIData.Confidence`, `AIData.EnergyLevel`, `AIData.Responsibility`, `AIData.Mood`, `AIData.Assistance`, `AIData.AggroRadiusBehavior`, `AIData.Warn`, `AIData.WarnOrAttack`, `AIData.Attack`, `ObserveDeadBodyOverridePackageList`, `Factions`, `Packages`, `ActorEffect`, `VirtualMachineAdapter`, `Items`, `Keywords`, `PlayerSkills.Health`, `PlayerSkills.Magicka`, `PlayerSkills.Stamina`, `PlayerSkills.FarAwayModelDistance`, `PlayerSkills.GearedUpWeapons`, `PlayerSkills.SkillValues`, `PlayerSkills.SkillOffsets`, `Destructible`, `Destructible.StageModels`, `ObjectBounds`, `Voice`, `ShortName`, `NAM5`, `SoundLevel`, `AttackRace`, `DefaultOutfit`, `FarAwayModel`, `Attacks`, `GuardWarnOverridePackageList`, `Perks`, `CombatStyle`, `GiftFilter`, `SleepingOutfit`, `DefaultPackageList`, `CrimeFaction`, `Sound`
 - **ObjectEffectRecordHandler.cs**: `EditorID`, `MajorRecordFlagsRaw`, `Name`, `ObjectBounds`, `EnchantmentCost`, `CastType`, `EnchantmentAmount`, `TargetType`, `EnchantType`, `ChargeTime`, `BaseEnchantment`, `WornRestrictions`, `Effects`, `Flags`
 - **OutfitRecordHandler.cs**: `EditorID`, `MajorRecordFlagsRaw`, `Items`
 - **PackageRecordHandler.cs**: `EditorID`, `MajorRecordFlagsRaw`, `VirtualMachineAdapter`, `Flags`, `Type`, `InterruptOverride`, `PreferredSpeed`, `InterruptFlags`, `ScheduleMonth`, `ScheduleDayOfWeek`, `ScheduleDate`, `ScheduleHour`, `ScheduleMinute`, `ScheduleDurationInMinutes`, `Conditions`, `IdleAnimations`, `CombatStyle`, `OwnerQuest`, `OnBegin`, `OnEnd`, `OnChange`

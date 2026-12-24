@@ -1009,6 +1009,30 @@
   },
   {
     "handler": "NpcRecordHandler.cs",
+    "property": "Configuration.Flags.UseTemplate",
+    "status": "IntentionalExclusion",
+    "reason": "Keep the winning bit. It varies independently of TPLT and the inheritance flags, so neither is a reliable source for this bit."
+  },
+  {
+    "handler": "NpcRecordHandler.cs",
+    "property": "Configuration.Flags.SimpleActor",
+    "status": "IntentionalExclusion",
+    "reason": "Keep the winning actor setup. No independently authored transition was found to validate mixing this mode with a different face and animation setup."
+  },
+  {
+    "handler": "NpcRecordHandler.cs",
+    "property": "Configuration.Flags.LoopedScript",
+    "status": "IntentionalExclusion",
+    "reason": "Keep the winning bit. Both xEdit and CommonLibSSE mark the script interpretation as uncertain."
+  },
+  {
+    "handler": "NpcRecordHandler.cs",
+    "property": "Configuration.Flags.LoopedAudio",
+    "status": "IntentionalExclusion",
+    "reason": "Keep the winning bit. Both xEdit and CommonLibSSE mark the audio interpretation as uncertain."
+  },
+  {
+    "handler": "NpcRecordHandler.cs",
     "property": "AIData.Unused",
     "status": "SerializationState",
     "reason": "Unused AIDT storage is binary padding rather than an independent xEdit semantic field."

@@ -173,26 +173,36 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 
 ## NPC_ — Npc
 
-Configuration.Flags selects only Essential/Protected together; other configuration bits are retained by the setter. Essential wins if both are set. The default permits protection upgrades and requires ownership permission for downgrades; HighestWins and ordinary forwarding are alternatives. Level is one fixed/player-level value. Factions and Perks match by reference and require permission for rank changes. Items use the shared CONT/NPC inventory rules: they match by item reference, reserve unchanged duplicate rows before matching remaining occurrences, and handle count, extra-data presence, condition and coherent owner data with permission checks. Source snapshots and output rows are complete independent generated copies. Attacks match by AttackEvent.
+The patcher selects Essential and Protected together as one protection state. Essential wins if both are set. The default permits protection upgrades and requires ownership permission for downgrades; HighestWins and ordinary forwarding are alternatives. Level is one fixed/player-level value. Factions and Perks match by reference and require permission for rank changes. Items use the shared CONT/NPC inventory rules: they match by item reference, reserve unchanged duplicate rows before matching remaining occurrences, and handle count, extra-data presence, condition and coherent owner data with permission checks. Source snapshots and output rows are complete independent generated copies. Attacks match by AttackEvent.
 
 | Properties | How they are patched |
 |---|---|
+| `Race` | Select the race independently of the face using ordinary change and reversion rules. |
 | `Height` | Select independently through ordinary change/reversion rules, comparing with the actual original height rather than assuming 1.0. |
 | `HairColor` | Select the color-record reference independently through ordinary change/reversion rules, separately from the appearance group. |
 | `TemplateAndTraits`: `Template`, template `Traits` | Select the template pointer and Traits bit as one value through ordinary change/reversion rules. Other template bits remain independent. |
-| `Name`, `DeathItem`, `CombatOverridePackageList`, `SpectatorOverridePackageList`, `Configuration.MagickaOffset`, `Configuration.StaminaOffset`, `Configuration.CalcMinLevel`, `Configuration.CalcMaxLevel`, `Configuration.SpeedMultiplier`, `Configuration.DispositionBase`, `Configuration.HealthOffset`, `Configuration.BleedoutOverride`, `Class`, `AIData.Aggression`, `AIData.Confidence`, `AIData.EnergyLevel`, `AIData.Responsibility`, `AIData.Mood`, `AIData.Assistance`, `AIData.AggroRadiusBehavior`, `AIData.Warn`, `AIData.WarnOrAttack`, `AIData.Attack`, `ObserveDeadBodyOverridePackageList`, `PlayerSkills.Health`, `PlayerSkills.Magicka`, `PlayerSkills.Stamina`, `PlayerSkills.FarAwayModelDistance`, `PlayerSkills.GearedUpWeapons`, `Voice`, `ShortName`, `NAM5`, `SoundLevel`, `AttackRace`, `DefaultOutfit`, `FarAwayModel`, `GuardWarnOverridePackageList`, `CombatStyle`, `GiftFilter`, `SleepingOutfit`, `DefaultPackageList`, `CrimeFaction` | Select each value separately. |
+| `Name`, `DeathItem`, `CombatOverridePackageList`, `SpectatorOverridePackageList`, `Configuration.MagickaOffset`, `Configuration.StaminaOffset`, `Configuration.CalcMinLevel`, `Configuration.CalcMaxLevel`, `Configuration.SpeedMultiplier`, `Configuration.DispositionBase`, `Configuration.HealthOffset`, `Class`, `AIData.Aggression`, `AIData.Confidence`, `AIData.EnergyLevel`, `AIData.Responsibility`, `AIData.Mood`, `AIData.Assistance`, `AIData.AggroRadiusBehavior`, `AIData.Warn`, `AIData.WarnOrAttack`, `AIData.Attack`, `ObserveDeadBodyOverridePackageList`, `PlayerSkills.Health`, `PlayerSkills.Magicka`, `PlayerSkills.Stamina`, `PlayerSkills.FarAwayModelDistance`, `PlayerSkills.GearedUpWeapons`, `Voice`, `ShortName`, `NAM5`, `SoundLevel`, `AttackRace`, `DefaultOutfit`, `FarAwayModel`, `GuardWarnOverridePackageList`, `CombatStyle`, `GiftFilter`, `SleepingOutfit`, `DefaultPackageList`, `CrimeFaction` | Select each value separately. |
 | `Configuration.TemplateFlags` | Merge registered bits except `Traits`, handled by TemplateAndTraits. |
 | `Configuration.Level`, `Sound` | Select each whole value separately. |
 | `ObjectBounds` | Keep the effective winner's bounds; no independent forwarding. |
-| `Configuration.Flags` | Select Essential/Protected together. Female stays with Appearance; OppositeGenderAnims is selected independently; other bits retain the winning state. |
+| `Configuration.Flags` | Female stays with Appearance. Essential and Protected follow the protection policy above. OppositeGenderAnims follows the animation rule. PC Level Mult follows the selected level. |
+| Is CharGen Face Preset, Respawn, Auto-calc stats, Unique, Doesn’t affect stealth meter, Summonable, Doesn’t bleed, Is Ghost, Invulnerable | Merge each flag separately. A plugin restoring a flag to its original state needs the plugin that changed it as a master or virtual master. |
+| Bleedout Override | Select the enable flag and the numeric threshold together, including a threshold of zero. |
+| Use Template, Simple Actor, Looped Script, Looped Audio and unnamed bits | Keep the winning state. The Use Template flag is separate from the template reference and inheritance settings. |
 | `PlayerSkills.SkillValues`, `PlayerSkills.SkillOffsets` | Select each whole collection separately. |
 | `Factions`, `ActorEffect`, `Items`, `Keywords`, `Attacks`, `Perks` | Merge rows by key. |
 | `Packages` | Merge aligned rows in order. |
 | `AIData.Unused`, `PlayerSkills.Unused`, `PlayerSkills.Unused2` | Serialization/unused state; no independent decision. |
 
-Appearance selects the complete group listed below, including race, sex, weight and skin. It does not merge face parts or tint layers. Head-part/tint-layer sorting alone is not an edit; complete entry contents and duplicate counts remain significant. Appearance forwards normally: an unrelated later override carrying the original appearance cannot erase an earlier change without reversion permission. Traits and its template pointer use the same atomic selection rules; protection and other gameplay fields continue through their own rules. This preserves the selected record data but does not generate or validate FaceGen assets.
+Auto-calc stats can come from a different plugin than the selected class, level or skills. The patcher does not recalculate stats. Invulnerable follows the ordinary flag rules even when a protection policy is configured for Essential and Protected.
+
+For example, if a follower mod enables **Doesn’t affect stealth meter** and a later face overhaul carries the original unchecked flag, the patch keeps the flag enabled unless the overhaul has permission to revert the follower mod. The face can still come from the overhaul.
+
+Appearance selects the complete group listed below, including sex, weight and skin. It does not merge face parts or tint layers. Head-part/tint-layer sorting alone is not an edit; complete entry contents and duplicate counts remain significant. Appearance forwards normally: an unrelated later override carrying the original appearance cannot erase an earlier change without reversion permission. Traits and its template pointer use the same atomic selection rules; protection and other gameplay fields continue through their own rules. This preserves the selected record data but does not generate or validate FaceGen assets.
 
 Height, HairColor and OppositeGenderAnims can come from different mods than the selected face. An edit to only one of these fields cannot replace the face or take ownership of it. Height keeps its ordinary ownership rules.
+
+Race can affect dialogue conditions and abilities. A face overhaul that carries the original race can therefore keep its face while an earlier custom race survives. Check that the selected head parts and tint layers work with that race and that the winning FaceGen mesh and tint texture match the intended face.
 
 HairColor selects its own color-record reference through ordinary change/reversion rules, separately from the Appearance group. The race’s available hair colors are a list of color-record references, not an index used by the NPC’s HairColor field. Selecting a color reference does not guarantee that every custom hairstyle or FaceGen mesh will display it.
 
@@ -262,9 +272,10 @@ lists and NumberOfTintsInList select the same authored source. Race presets and 
 hair colors merge as independent FormKey lists for each gender. HeadData and gender
 presence have a separate structural decision; an absent parent suppresses child writes.
 
-Each gender’s skeleton and behavior graph select together as a group,
-independently of the other gender. BodyPartData has its own reference decision under
-that classification. AttackRace and the keyed attack/movement collections use ordinary
+Male and female skeletons and behavior graphs forward independently. This lets
+a skeleton replacer coexist with a behavior graph fix. Check compatibility when
+different mods supply a custom creature’s skeleton and graph. BodyPartData also
+forwards independently. AttackRace and the keyed attack/movement collections use ordinary
 forwarding alongside those groups. The patcher does not validate
 attack-event names against behavior files or body-part node names against skeletons.
 
@@ -280,8 +291,10 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 | `MaleFaceTextures` (Textures) | `HeadData.Male.FaceTextures` | Normal | Use the existing complete-value or collection policy. |
 | `FemaleFaceTextures` (Textures) | `HeadData.Female.FaceTextures` | Normal | Use the existing complete-value or collection policy. |
 | `TintDefinitions` (Textures) | `HeadData.Male.Tints`, `HeadData.Female.Tints`, `NumberOfTintsInList` | Normal | Select one complete source snapshot through the shared change/reversion rules. |
-| `MaleRig` (Animations) | `SkeletalModel.Male`, `BehaviorGraph.Male` | Normal | Select one complete source snapshot through the shared change/reversion rules. |
-| `FemaleRig` (Animations) | `SkeletalModel.Female`, `BehaviorGraph.Female` | Normal | Select one complete source snapshot through the shared change/reversion rules. |
+| `MaleSkeleton` (Animations) | `SkeletalModel.Male` | Normal | Select the complete skeleton model independently. |
+| `MaleBehaviorGraph` (Animations) | `BehaviorGraph.Male` | Normal | Select the complete behavior graph independently. |
+| `FemaleSkeleton` (Animations) | `SkeletalModel.Female` | Normal | Select the complete skeleton model independently. |
+| `FemaleBehaviorGraph` (Animations) | `BehaviorGraph.Female` | Normal | Select the complete behavior graph independently. |
 | `BodyPartReference` (Animations) | `BodyPartData` | Normal | Use the existing complete-value or collection policy. |
 
 

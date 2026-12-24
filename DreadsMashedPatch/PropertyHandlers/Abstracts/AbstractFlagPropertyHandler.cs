@@ -7,6 +7,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Cache;
 using Noggog;
 using DreadsMashedPatch.Contexts;
+using DreadsMashedPatch.PropertyHandlers.Formatting;
 using DreadsMashedPatch.PropertyHandlers.Interfaces;
 using DreadsMashedPatch.Contexts.Interfaces;
 
@@ -186,6 +187,8 @@ namespace DreadsMashedPatch.PropertyHandlers.Abstracts
 
             flagPropertyContext.IsResolved = false;
         }
+
+        public virtual string FormatValue(object? value) => DiagnosticValueFormatter.Format(value);
 
         protected virtual string FormatFlag(TFlag flag)
         {

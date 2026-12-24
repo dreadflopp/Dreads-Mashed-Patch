@@ -159,6 +159,8 @@ Grouped properties follow the [shared forwarding behavior](assets.md). Each grou
 
 ## MATO — Material Object
 
+**Disabled by default.** Combining values from different plugins may affect snow shaders. If you enable MATO, open the generated patch in xEdit and compare its snow material overrides with the plugin you want to control snow rendering. Check `HasSnow`, `Flags` and `ProjectionVector` together, then verify the result in game.
+
 The NIF model forwards as its own mesh group. DNAMs, material falloff, UV/projection parameters, normal dampening, colour, HasSnow and approved Flags forwarding retain their ordinary decisions. Opaque DNAM bytes are not interpreted as texture references.
 
 | Properties | How they are patched |

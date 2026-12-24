@@ -1,3 +1,5 @@
+using DreadsMashedPatch.RecordHandlers.ByRecord;
+using RecordHandlerCoverage;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
@@ -98,7 +100,31 @@ foreach (var sourcePath in handlerFiles.OrderBy(Path.GetFileName))
             usedOverrideKeys))
         .ToList();
 
-    reports.Add(new HandlerReport(Path.GetFileName(sourcePath), getterName, registrations, propertyReports, null));
+    List<PropertyReport>? flagBits = null;
+    if (getterType == typeof(INpcGetter))
+    {
+        flagBits = [];
+        foreach (var bit in NpcFlagCoverage.Inspect(new NpcRecordHandler().PropertyHandlers))
+        {
+            var key = OverrideKey(Path.GetFileName(sourcePath), bit.Path);
+            var status = bit.Error != null ? CoverageStatus.Partial
+                : bit.Owners.Count == 1 ? CoverageStatus.Covered : CoverageStatus.MissingCandidate;
+            var reason = bit.Error;
+            if (status == CoverageStatus.MissingCandidate && coverageOverrides.TryGetValue(key, out var exclusion)
+                && exclusion.Status == CoverageStatus.IntentionalExclusion)
+            {
+                usedOverrideKeys.Add(key);
+                status = exclusion.Status;
+                reason = exclusion.Reason;
+            }
+
+            if (status is CoverageStatus.MissingCandidate or CoverageStatus.Partial)
+                Console.Error.WriteLine($"{bit.Path}: {reason ?? "No forwarding owner or documented exclusion."}");
+            flagBits.Add(new PropertyReport(bit.Path, "ACBS bit", status, bit.Owners, [], reason));
+        }
+    }
+
+    reports.Add(new HandlerReport(Path.GetFileName(sourcePath), getterName, registrations, propertyReports, null, flagBits));
 }
 
 Directory.CreateDirectory(Path.GetDirectoryName(markdownOutput)!);
@@ -116,8 +142,8 @@ foreach (var unusedOverride in unusedOverrides)
     Console.Error.WriteLine($"Unused coverage override: {unusedOverride.Replace('\0', '.')}");
 }
 
-var missingCount = reports.Sum(report => report.Properties.Count(property => property.Status == CoverageStatus.MissingCandidate));
-var partialCount = reports.Sum(report => report.Properties.Count(property => property.Status == CoverageStatus.Partial));
+var missingCount = reports.Sum(report => report.AllProperties.Count(property => property.Status == CoverageStatus.MissingCandidate));
+var partialCount = reports.Sum(report => report.AllProperties.Count(property => property.Status == CoverageStatus.Partial));
 Console.WriteLine($"Audited {reports.Count} handlers: {missingCount} missing candidates, {partialCount} partial candidates.");
 Console.WriteLine($"Markdown report: {markdownOutput}");
 if (jsonOutput is not null)
@@ -435,7 +461,7 @@ static string BuildMarkdown(List<HandlerReport> reports)
     builder.AppendLine();
     builder.AppendLine($"Generated: {DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss zzz}");
     builder.AppendLine();
-    builder.AppendLine("This is a static registration audit. `Covered` is an exact registration, `AggregateCovered` is inferred from a specialized handler implementation, `Partial` indicates nested/split handling, and `MissingCandidate` has no detected handler. Reviewed aliases and non-property surfaces are classified through the tracked overrides file.");
+    builder.AppendLine("The registration audit also probes each named NPC ACBS flag and template flag through the live comparers and setters. Each bit requires one owner or an explicit exclusion. `Covered` indicates an exact registration or one verified bit owner. `AggregateCovered` is inferred from a specialized handler implementation. `Partial` indicates nested handling, conflicting bit owners or a failed bit write. `MissingCandidate` has no detected handler. Reviewed aliases and non-property surfaces are classified through the tracked overrides file.");
     builder.AppendLine();
     builder.AppendLine("Direct and inherited record/aspect properties are compared, including `EditorID`, `MajorRecordFlagsRaw`, `SkyrimMajorRecordFlags`, and `MajorFlags` aliases. Common major-record identity/version/runtime interfaces are excluded; their header properties remain audited. Registration coverage does not establish complete nested comparison, setter behavior or binary preservation.");
     builder.AppendLine();
@@ -447,11 +473,11 @@ static string BuildMarkdown(List<HandlerReport> reports)
     builder.AppendLine("|---|---|---:|---:|---:|---:|---:|---|");
     foreach (var report in reports)
     {
-        var classified = report.Properties.Count(property => property.Status is CoverageStatus.RuntimeOrNavigation or CoverageStatus.SerializationState or CoverageStatus.AliasOrDuplicate or CoverageStatus.IntentionalExclusion);
+        var classified = report.AllProperties.Count(property => property.Status is CoverageStatus.RuntimeOrNavigation or CoverageStatus.SerializationState or CoverageStatus.AliasOrDuplicate or CoverageStatus.IntentionalExclusion);
         builder.AppendLine($"| {Escape(report.Handler)} | {Escape(report.Getter ?? "-")} | {Count(report, CoverageStatus.Covered)} | {Count(report, CoverageStatus.AggregateCovered)} | {Count(report, CoverageStatus.Partial)} | {Count(report, CoverageStatus.MissingCandidate)} | {classified} | {Escape(report.Error ?? string.Empty)} |");
     }
 
-    foreach (var report in reports.Where(report => report.Error is not null || report.Properties.Any(property => property.Status is not CoverageStatus.Covered and not CoverageStatus.AggregateCovered)))
+    foreach (var report in reports.Where(report => report.Error is not null || report.FlagBits != null || report.Properties.Any(property => property.Status is not CoverageStatus.Covered and not CoverageStatus.AggregateCovered)))
     {
         builder.AppendLine();
         builder.AppendLine($"## {report.Handler}");
@@ -466,7 +492,7 @@ static string BuildMarkdown(List<HandlerReport> reports)
 
         builder.AppendLine("| Property | Type | Status | Possible handler keys | Nested leaves | Reason |");
         builder.AppendLine("|---|---|---|---|---|---|");
-        foreach (var property in report.Properties.Where(property => property.Status is not CoverageStatus.Covered and not CoverageStatus.AggregateCovered))
+        foreach (var property in report.Properties.Where(property => property.Status is not CoverageStatus.Covered and not CoverageStatus.AggregateCovered).Concat(report.FlagBits ?? []))
         {
             builder.AppendLine($"| `{Escape(property.Name)}` | `{Escape(property.Type)}` | {property.Status} | {Escape(string.Join(", ", property.HandlerKeys))} | {Escape(string.Join("<br>", property.NestedLeaves))} | {Escape(property.Reason ?? string.Empty)} |");
         }
@@ -483,7 +509,7 @@ static string BuildMarkdown(List<HandlerReport> reports)
     return builder.ToString();
 }
 
-static int Count(HandlerReport report, CoverageStatus status) => report.Properties.Count(property => property.Status == status);
+static int Count(HandlerReport report, CoverageStatus status) => report.AllProperties.Count(property => property.Status == status);
 
 static string Escape(string value) => value.Replace("|", "\\|").Replace("\r", " ").Replace("\n", " ");
 
@@ -502,7 +528,12 @@ public enum CoverageStatus
 public sealed record HandlerRegistration(string Key, string HandlerType, int SourceLine);
 public sealed record CoverageOverride(string Handler, string Property, CoverageStatus Status, string Reason);
 public sealed record PropertyReport(string Name, string Type, CoverageStatus Status, List<string> HandlerKeys, List<string> NestedLeaves, string? Reason);
-public sealed record HandlerReport(string Handler, string? Getter, List<HandlerRegistration> Registrations, List<PropertyReport> Properties, string? Error);
+public sealed record HandlerReport(string Handler, string? Getter, List<HandlerRegistration> Registrations, List<PropertyReport> Properties, string? Error,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] List<PropertyReport>? FlagBits = null)
+{
+    [JsonIgnore]
+    public IEnumerable<PropertyReport> AllProperties => Properties.Concat(FlagBits ?? []);
+}
 
 internal static class HandlerGroupOwnership
 {

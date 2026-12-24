@@ -10,7 +10,7 @@ Status values:
 - Indirect: Represented by another record type, without a separate major-record route.
 - N/A: Structural plugin/group surface.
 
-DIAL, DLBR, INFO, DLVW, NAVM and PACK are wired but disabled by default. See [unsupported records](record-patching/unsupported.md) for exclusion reasons and the distinction between references and target contents.
+DIAL, DLBR, INFO, DLVW, MATO, NAVM and PACK are wired but disabled by default. See [unsupported records](record-patching/unsupported.md) for exclusion reasons and the distinction between references and target contents.
 
 Notes:
 

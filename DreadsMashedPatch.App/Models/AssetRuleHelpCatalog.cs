@@ -45,7 +45,8 @@ public static class AssetRuleHelpCatalog
                 if (group.Family == ForwardingRule.Animations)
                     notes = group.Name switch
                     {
-                        "MaleRig" or "FemaleRig" => "Select one gender's skeleton and behavior graph together. The other gender, attacks and movement tuning have their own decisions.",
+                        "MaleSkeleton" or "FemaleSkeleton" or "MaleBehaviorGraph" or "FemaleBehaviorGraph" =>
+                            "Each skeleton and behavior graph forwards independently. Check compatibility when different mods supply them.",
                         "BodyPartReference" => "Select the body-part definition reference independently of rig paths. Its node names still need a compatible skeleton.",
                         "IdleReference" => "Select the behavior filename and animation event together. Conditions and legacy DATA fields have separate decisions.",
                         "IdleSelection" when type == typeof(IdleMarkerRecordHandler) => "Select ordered idle references, flags and timer together. The marker mesh uses the mesh-reference rule.",

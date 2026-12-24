@@ -14,8 +14,8 @@ using System;
 
 namespace DreadsMashedPatch.RecordHandlers.ByRecord
 {
-    // Race, Female, weight and skin stay with the face to preserve its interpretation.
-    // Height, HairColor and OppositeGenderAnims have separate owners; their setters must preserve face fields.
+    // Female, weight and skin stay with the face to preserve its interpretation.
+    // Race, Height, HairColor and OppositeGenderAnims have separate owners; their setters must preserve face fields.
     // TemplateAndTraits selects the template pointer and Traits bit together. Inventory uses the shared
     // NPC/CONT snapshots, with NPC-specific ownership checks for both count and COED edits.
     public class NpcRecordHandler : AbstractRecordHandler
@@ -23,11 +23,25 @@ namespace DreadsMashedPatch.RecordHandlers.ByRecord
         public override Dictionary<string, IPropertyHandler> PropertyHandlers { get; } = new()
         {
             { "Appearance", new NpcAppearanceHandler() },
+            { "Race", new SimpleReflectionFormLinkPropertyHandler<IRaceGetter, INpc, INpcGetter>("Race") },
             { "HairColor", new SimpleReflectionFormLinkPropertyHandler<IColorRecordGetter, INpc, INpcGetter>("HairColor") },
             { "Height", new SimpleReflectionPropertyHandler<float, INpc, INpcGetter>("Height") },
-            // The key identifies the bit's context; reflection reads/writes its containing enum field.
+            // Both masks target ACBS. Only OppositeGenderAnims participates in AnimationChoice.
             { "Configuration.Flags.OppositeGenderAnims", new SimpleReflectionFlagPropertyHandler<NpcConfiguration.Flag, INpc, INpcGetter>(
                 "Configuration.Flags", preserveUnknownBits: true, includedFlags: [NpcConfiguration.Flag.OppositeGenderAnims]) },
+            { "Configuration.Flags.Gameplay", new SimpleReflectionFlagPropertyHandler<NpcConfiguration.Flag, INpc, INpcGetter>(
+                "Configuration.Flags", preserveUnknownBits: true, includedFlags:
+                [
+                    NpcConfiguration.Flag.IsCharGenFacePreset,
+                    NpcConfiguration.Flag.Respawn,
+                    NpcConfiguration.Flag.AutoCalcStats,
+                    NpcConfiguration.Flag.Unique,
+                    NpcConfiguration.Flag.DoesntAffectStealthMeter,
+                    NpcConfiguration.Flag.DoesNotBleed,
+                    NpcConfiguration.Flag.Summonable,
+                    NpcConfiguration.Flag.IsGhost,
+                    NpcConfiguration.Flag.Invulnerable
+                ]) },
             { "TemplateAndTraits", new TemplateAndTraitsHandler() },
             { "Name", new TranslatedStringReflectionPropertyHandler<INpc, INpcGetter>("Name") },
             { "MajorRecordFlagsRaw", new MajorRecordFlagsRawHandler(typeof(SkyrimMajorRecord.SkyrimMajorRecordFlag), typeof(Npc.MajorFlag)) },
@@ -45,7 +59,7 @@ namespace DreadsMashedPatch.RecordHandlers.ByRecord
             { "Configuration.TemplateFlags", new SimpleReflectionFlagPropertyHandler<NpcConfiguration.TemplateFlag, INpc, INpcGetter>("Configuration.TemplateFlags", preserveUnknownBits: true,
                 includedFlags: Enum.GetValues<NpcConfiguration.TemplateFlag>().Where(flag => flag != NpcConfiguration.TemplateFlag.Traits)) },
             { "Configuration.HealthOffset", new SimpleReflectionPropertyHandler<short, INpc, INpcGetter>("Configuration.HealthOffset") },
-            { "Configuration.BleedoutOverride", new SimpleReflectionPropertyHandler<short, INpc, INpcGetter>("Configuration.BleedoutOverride") },
+            { "Bleedout", new NpcBleedoutHandler() },
             { "EditorID", new EditorIDHandler() },
             { "Class", new SimpleReflectionFormLinkPropertyHandler<IClassGetter, INpc, INpcGetter>("Class") },
             { "AIData.Aggression", new SimpleReflectionPropertyHandler<Aggression, INpc, INpcGetter>("AIData.Aggression") },

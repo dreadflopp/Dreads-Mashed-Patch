@@ -1296,20 +1296,34 @@
         ]
       },
       {
-        "Name": "MaleRig",
+        "Name": "MaleSkeleton",
         "Family": "Animations",
         "ForwardByDefault": true,
         "Members": [
-          "SkeletalModel.Male",
+          "SkeletalModel.Male"
+        ]
+      },
+      {
+        "Name": "MaleBehaviorGraph",
+        "Family": "Animations",
+        "ForwardByDefault": true,
+        "Members": [
           "BehaviorGraph.Male"
         ]
       },
       {
-        "Name": "FemaleRig",
+        "Name": "FemaleSkeleton",
         "Family": "Animations",
         "ForwardByDefault": true,
         "Members": [
-          "SkeletalModel.Female",
+          "SkeletalModel.Female"
+        ]
+      },
+      {
+        "Name": "FemaleBehaviorGraph",
+        "Family": "Animations",
+        "ForwardByDefault": true,
+        "Members": [
           "BehaviorGraph.Female"
         ]
       },

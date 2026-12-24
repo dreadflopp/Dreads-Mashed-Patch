@@ -13,6 +13,7 @@ public sealed class PatcherConfiguration
     /// to disabled because independently forwarded fields can create combinations that
     /// no source plugin authored or, in the case of packages, cannot currently be
     /// written without reordering indexed data.
+    /// Material objects default to disabled because merged settings may affect snow shaders.
     /// Storing exclusions keeps newly added record families enabled by default after
     /// an application update.
     /// </summary>
@@ -22,6 +23,7 @@ public sealed class PatcherConfiguration
         typeof(IDialogBranchGetter).FullName!,
         typeof(IDialogResponsesGetter).FullName!,
         typeof(IDialogViewGetter).FullName!,
+        typeof(IMaterialObjectGetter).FullName!,
         typeof(INavigationMeshGetter).FullName!,
         typeof(IPackageGetter).FullName!
     };
@@ -48,6 +50,13 @@ public sealed class PatcherConfiguration
 
     public static List<VirtualMasterRule> CreateDefaultCompatibilityRules() =>
     [
+        Rule("Horsepower.esp", "Immersive Horses.esp"),
+        // A proper solution for conflicts between Sacrile and USMP needs a conflict resolution patch
+        // Reliquary of Myth is added to avoid mixing effects between the two mods.
+        Rule("Sacrilege - Minimalistic Vampires of Skyrim.esp", 
+            "Unofficial Skyrim Modders Patch.esp",
+            "Unofficial Skyrim Special Edition Patch.esp",
+            "Reliquary of Myth.esp"),
         // Adding rule for Growl makes the mashed patch ignore some spelling/case corrections from ussep
         // but without the rule, unwanted changes from ussep will be included in the mashed patch.
         Rule("Growl - Werebeasts of Skyrim.esp", "Unofficial Skyrim Special Edition Patch.esp"),
@@ -69,7 +78,10 @@ public sealed class PatcherConfiguration
         Rule("RSChildren.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("Navigator-NavFixes.esl", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("SurvivalModeImproved.esp", "Unofficial Skyrim Special Edition Patch.esp"),
-        Rule("Ordinator - Perks of Skyrim.esp", "ccQDRSSE001-SurvivalMode.esl"),
+        Rule("Ordinator - Perks of Skyrim.esp", 
+            "ccQDRSSE001-SurvivalMode.esl",
+            "Summermyst - Enchantments of Skyrim.esp",
+            "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("King-Priest.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("Window Shadows Ultimate.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("Dawnguard HQ.esp", "Unofficial Skyrim Special Edition Patch.esp", "castle volkihar rebuilt.esp"),
@@ -91,7 +103,12 @@ public sealed class PatcherConfiguration
             "Unofficial Skyrim Special Edition Patch.esp",
             "ccQDRSSE001-SurvivalMode.esl",
             "SurvivalModeImproved.esp"),
-        Rule("Reliquary of Myth.esp", "Unofficial Skyrim Special Edition Patch.esp"),
+        // Rules for Sacrilege avoids mixing effects with it.
+        // Use load order to choose who wins between Sacrilege and Reliquary of Myth.
+        Rule("Reliquary of Myth.esp", 
+            "Unofficial Skyrim Special Edition Patch.esp",
+            "Summermyst - Enchantments of Skyrim.esp",
+            "Sacrilege - Minimalistic Vampires of Skyrim.esp"),
         Rule("RoM - Dragon Priest Masks Pack.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("CraftingRevamped.esp", "Unofficial Skyrim Special Edition Patch.esp"),
         Rule("BBNoKillmoves.esp",
